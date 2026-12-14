@@ -1,0 +1,34 @@
+/* Shared fixed navigation; overrides legacy absolute positioning. */
+.header.hm-navigation {
+  position: fixed !important;
+  inset: 0 0 auto !important;
+  width: 100%;
+  z-index: 2000 !important;
+  background-color: transparent;
+  transition: background-color 400ms ease, backdrop-filter 400ms ease !important;
+}
+.header.hm-navigation.is-scrolled {
+  background-color: rgba(5, 5, 5, .88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.header.hm-navigation .header-link {
+  background-color: rgba(5, 5, 5, .22);
+  transition: transform 250ms cubic-bezier(.22,1,.36,1), box-shadow 550ms cubic-bezier(.22,1,.36,1), background-color 250ms ease, border-color 250ms ease !important;
+}
+.header.hm-navigation .header-link:hover,
+.header.hm-navigation .header-link.is-active {
+  background-color: #111;
+  border-color: #fff;
+}
+.header.hm-navigation .header-link:focus-visible,
+.header.hm-navigation .static-menu a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+.header.hm-navigation .static-menu a[aria-current="page"] { color: #ef8976; }
+html { scroll-padding-top: calc(var(--hm-header-height, 90px) + 12px); }
+@media (prefers-reduced-motion: reduce) {
+  .header.hm-navigation, .header.hm-navigation .header-link { transition: none !important; }
+  .header.hm-navigation .header-link:hover, .header.hm-navigation .header-link:active { transform: none; }
+}

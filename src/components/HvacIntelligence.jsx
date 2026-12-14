@@ -1,0 +1,740 @@
+import { hvacIntelligence as d } from "../data/hvacIntelligence.js";
+import { useRef, useState, useId, useEffect } from "react";
+import CompetitionEditorial from "./CompetitionEditorial";
+import "../styles/industry-intelligence.css";
+import SouthwestMap from "./SouthwestMap";
+
+// Formatters. Source data is in millions unless noted.
+const mil = (m) =>
+  m >= 1000 ? `$${(m / 1000).toFixed(2)}B` : `$${Math.round(m)}M`;
+const pct = (v) => `${v.toFixed(1)}%`;
+const bil = (b) => `$${b.toFixed(1)}B`;
+const change = (a, b) =>
+  `${a >= b ? "+" : ""}${((a / b - 1) * 100).toFixed(1)}%`;
+
+const firstYear = d.annual[0];
+const lastFull = d.annual.filter((x) => !x.preliminary).at(-1);
+
+const slideImages = [
+  "/images/hvac-image-2.webp",
+  "/images/hvac-image-4.webp",
+  "/images/hvac-image-5.webp",
+];
+
+const slides = [
+  {
+    title: "The advantage of eligibility.",
+    label: "Set-aside channels",
+    metric: pct(d.trade.fy2025SmallShare),
+    caption:
+      "FY2025 plumbing, heating and AC contractor obligations awarded to small businesses",
+    rows: d.setAsides,
+    format: mil,
+    sourceLabel: "USAspending · NAICS 238220",
+    sourceUrl: d.sources.usaspending,
+    dataContext: `Across FY2025 and FY2026 new awards to plumbing, heating and air-conditioning contractors, ${d.setAsideShareOfNewAwardDollars}% of obligations ran through a small-business set-aside or program once task orders are matched to their parent contracts. Total small business set-asides carried the most money, followed by SDVOSB set-asides, which dominate at the VA.
+    
+    Put another way, roughly $4 of every $5 in this trade was set aside for small businesses like yours. No special certification? The largest channel, total small business set-asides, only requires that your firm qualify as small for its NAICS code. And if you're service-disabled veteran-owned, the VA is close to home turf: SDVOSB set-asides alone carried about 71% of its trade-contractor dollars.`,
+    overview: `In this trade, small businesses aren't an afterthought. They're nearly the entire field. That means a qualified HVAC contractor is mostly competing against a small handful of other small firms for these dollars, not against national giants.
+
+That said, a set-aside only decides who is allowed to bid. It doesn't decide who wins, and plenty of certified firms have already discovered that registering in SAM and earning a certification by itself didn't bring in any more contracts than before.
+
+The value shows up when that eligibility is pointed at the right buyers, in the right channel, at the right time.`,
+    focus:
+      "Highmark matches your size status and certifications to the set-aside channels where they carry the most weight, whether that's SDVOSB work at the VA, 8(a) work on Air Force installations or total small business set-asides across civilian agencies. Then we put your capabilities in front of the people who make those decisions, building a business relationship, and before the solicitation posts.",
+    scope:
+      "NAICS 238220 includes plumbing. New-award obligations, FY2025 to FY2026; FY2026 preliminary. Orders inherit their parent contract's set-aside.",
+  },
+  {
+    title: "The advantage of recurrence.",
+    label: "Work mix",
+    metric: pct(d.maintenanceRepairShare),
+    caption:
+      "Share of FY2025 trade-contractor obligations spent on maintenance and repair",
+    rows: d.workMix,
+    format: pct,
+    sourceLabel: "USAspending · NAICS 238220 by service code",
+    sourceUrl: d.sources.usaspending,
+    dataContext: `Building maintenance and repair (${pct(d.workMix[0][1])}) and equipment maintenance and repair (${pct(d.workMix[1][1])}) together made up ${pct(d.maintenanceRepairShare)} of FY2025 federal trade-contractor obligations. New construction was only ${pct(d.workMix[2][1])}. Among HVAC-specific service awards, contracts between $100K and $5M were ${d.midBand.shareOfAwards}% of FY2025 new awards but ${d.midBand.shareOfDollars}% of new-award dollars.
+    
+    Put simply, most of this money pays for the work your service techs already do every week, not ground-up builds that take a general contractor's balance sheet. And most of the dollars land in contract sizes an established HVAC firm can realistically take on.`,
+    overview: `Federal HVAC isn't mainly a market of giant one-time construction projects. It's a market of chillers, boilers, air handlers and cooling towers that have to keep running, and the contracts that keep them running over a period of time.
+
+    Many of those contracts are written as a base year plus four option years. And unless your company does something wrong, chances are the government uses all given option years. One VA San Diego preventive maintenance contract covering 80 air handlers, for example, has about $2.15 million obligated so far against $4.41 million in potential value through 2029.
+
+    A five-year service contract has a five-year clock. Its incumbent, end date and value all sit in public records long before the next solicitation appears, which makes the next recompete something you can see coming and prepare for, as long as you know what to do and when.`,
+    focus:
+      "Highmark tracks expiring maintenance contracts, option periods and incumbents at the facilities you can actually serve, so your next pursuit is built around recurring revenue rather than one-time installs, and your proposal arrives ready before the recompete window opens.",
+    scope:
+      "Work mix: NAICS 238220 FY2025 obligations by PSC group. Award-size figures: PSCs J041, N041, Z1NB and Z2NB, FY2025 new awards, base-action obligations. Potential value includes unexercised options.",
+  },
+  {
+    title: "The advantage of necessity.",
+    label: "Aging infrastructure",
+    metric: `$${d.backlog.governmentwideFY2024B}B`,
+    caption:
+      "Governmentwide deferred maintenance and repair, FY2024 (estimated need, not funding)",
+    rows: d.backlog.dod,
+    format: bil,
+    sourceLabel: "GAO-26-108785; CRS IN12731",
+    sourceUrl: d.sources.gao,
+    dataContext: `GAO reports that federal deferred maintenance and repair grew from $${d.backlog.governmentwideFY2017B}B in FY2017 to $${d.backlog.governmentwideFY2024B}B in FY2024. The bars show the Department of Defense alone, which rose from $127.5B in FY2022 to $278.4B in FY2025 according to CRS. These are estimates of unmet need. They are not appropriations, and they are not HVAC-specific.
+    
+    Behind those numbers are real buildings, with however many likely inside your service area, running chillers, boilers and air handlers that have waited years for repair or replacement. When funding comes through, that backlog turns into work orders targeted on your behalf.`,
+    overview: `We all know mechanical systems don't stop aging when budgets get tight. GAO found failed air conditioning led soldiers at Fort Benning to sleep outdoors during extreme heat. The Justice Department's inspector general measured housing units at FCI Terre Haute between 79 and 89 degrees, with only 2 of 10 units air-conditioned.
+
+At the same time, the government's own maintenance workforce is stretched thin. DoD joint bases had only 68% to 97% of their maintenance positions filled, and the Bureau of Prisons reports it cannot attract employees with specialized HVAC skills.
+
+A backlog is not a purchase order. But when the money does arrive, a stretched in-house workforce means more of that work is likely to flow to known contractors already positioned to take it, perhaps just like your own company soon enough.`,
+    focus:
+      "Highmark separates backlog estimates, budget requests and real contract obligations, so you know which facilities and agencies are converting need into procurement, and you're positioned there when they do.",
+    scope:
+      "Backlog = estimated cost of unmet maintenance and repair, not funding or contract spending. Not HVAC-specific. DoD series from CRS IN12731.",
+  },
+];
+
+function Bars({ rows, format = mil }) {
+  const max = Math.max(...rows.map((r) => r[1]));
+  return (
+    <div className="hm-intel-bars">
+      {rows.map(([name, value]) => (
+        <div key={name} className="hm-intel-bar">
+          <div>
+            <span>{name}</span>
+            <strong>{format(value)}</strong>
+          </div>
+          <span className="hm-intel-track" aria-hidden="true">
+            <span style={{ width: `${(value / max) * 100}%` }} />
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function OpportunitySlide({ slide, index }) {
+  const [tab, setTab] = useState(0);
+  const id = useId();
+  const tabs = ["Market data", "Commercial context", "Highmark approach"];
+  function keys(e, i) {
+    let n;
+    if (e.key === "ArrowRight") n = (i + 1) % 3;
+    else if (e.key === "ArrowLeft") n = (i + 2) % 3;
+    else if (e.key === "Home") n = 0;
+    else if (e.key === "End") n = 2;
+    else return;
+    e.preventDefault();
+    e.stopPropagation();
+    setTab(n);
+    document.getElementById(`${id}-tab-${n}`)?.focus();
+  }
+  return (
+    <article className="hm-intel-slide" aria-label={slide.label}>
+      <div
+        className="hm-intel-photo"
+        style={{
+          backgroundImage: `linear-gradient(0deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.65) 45%,rgba(0,0,0,.4) 100%),url("${slideImages[index]}")`,
+        }}
+      >
+        <span className="hm-intel-index">
+          0{index + 1}. / {slide.label}
+        </span>
+        <div>
+          <h3>{slide.title}</h3>
+          <div className="hm-intel-big">{slide.metric}</div>
+          <p>{slide.caption}</p>
+        </div>
+      </div>
+      <div className="hm-intel-info">
+        <div
+          className="hm-intel-tabs"
+          role="tablist"
+          aria-label={`${slide.label} information`}
+        >
+          {tabs.map((name, i) => (
+            <button
+              type="button"
+              key={name}
+              id={`${id}-tab-${i}`}
+              role="tab"
+              aria-selected={tab === i}
+              aria-controls={`${id}-panel`}
+              tabIndex={tab === i ? 0 : -1}
+              onClick={() => setTab(i)}
+              onKeyDown={(e) => keys(e, i)}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
+        <div
+          id={`${id}-panel`}
+          role="tabpanel"
+          aria-labelledby={`${id}-tab-${tab}`}
+          tabIndex={0}
+          className="hm-intel-panel"
+        >
+          {tab === 0 ? (
+            <>
+              <Bars rows={slide.rows} format={slide.format} />
+              {slide.dataContext.split(/\n\s*\n/).map((paragraph, i) => (
+                <p className="hm-intel-data-context" key={i}>
+                  {paragraph.trim()}
+                </p>
+              ))}
+            </>
+          ) : (
+            <>
+              <h4>{tabs[tab]}</h4>
+              {(tab === 1 ? slide.overview : slide.focus)
+                .split(/\n\s*\n/)
+                .map((paragraph, i) => (
+                  <p key={i}>{paragraph.trim()}</p>
+                ))}
+            </>
+          )}
+        </div>
+        <div className="hm-intel-source">
+          <p>{slide.scope}</p>
+          <a href={slide.sourceUrl} target="_blank" rel="noreferrer">
+            {slide.sourceLabel} ↗
+          </a>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export default function HvacIntelligence({ industry }) {
+  const track = useRef(null);
+  const [active, setActive] = useState(0);
+
+  const activeRef = useRef(0);
+  useEffect(() => {
+    activeRef.current = active;
+  }, [active]);
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    let visible = false;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(el);
+    function onKey(e) {
+      if (!visible || e.defaultPrevented) return;
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      if (
+        e.target.closest?.("input, textarea, select, [contenteditable='true']")
+      )
+        return;
+      const next = Math.max(
+        0,
+        Math.min(
+          slides.length - 1,
+          activeRef.current + (e.key === "ArrowRight" ? 1 : -1),
+        ),
+      );
+      const child = el.children[next];
+      if (!child) return;
+      e.preventDefault();
+      el.scrollTo({
+        left: child.offsetLeft,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+    }
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      io.disconnect();
+    };
+  }, [industry]);
+
+  if (industry !== "hvac") return null;
+  function move(i) {
+    const el = track.current;
+    const child = el?.children[i];
+    if (!child) return;
+    el.scrollTo({
+      left: child.offsetLeft,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
+  }
+  function sync() {
+    const el = track.current;
+    if (!el) return;
+    if (el.scrollWidth - el.clientWidth - el.scrollLeft < 3) {
+      setActive(slides.length - 1);
+      return;
+    }
+    const distances = Array.from(el.children).map((c) =>
+      Math.abs(c.offsetLeft - el.scrollLeft),
+    );
+    setActive(distances.indexOf(Math.min(...distances)));
+  }
+  const c = d.competition;
+  return (
+    <>
+      <section
+        id="industry-market-intelligence"
+        className="hm-intel-overview"
+        aria-labelledby="hm-intel-title"
+      >
+        <div className="hm-intel-kicker">01. / Federal market intelligence</div>
+        <h2 id="hm-intel-title">
+          Your next major service contract
+          <br />
+          may not come from a property manager.
+        </h2>
+        <div className="hm-intel-intro-row">
+          <div className="hm-intel-intro">
+            <p>
+              As you are looking over the figures below, consider how many
+              federal buildings sit within your service area right now: military
+              bases, VA medical centers, federal prisons, research labs and
+              office buildings, each one running chillers, boilers and air
+              handlers that someone has to keep working...
+            </p>
+            <p className="hm-intel-pivot">
+              <small>...</small>And ask yourself who that someone is.
+            </p>
+          </div>
+          <SouthwestMap />
+        </div>
+        <div className="hm-intel-stat-grid">
+          <div>
+            <strong>{mil(d.trade.fy2025)}</strong>
+            <p>
+              FY2025 federal obligations to plumbing, heating and AC contractors
+            </p>
+            <p className="hm-intel-meaning">
+              Over a billion dollars flowed through the federal contracting
+              system to mechanical trade contractors in FY2025, and{" "}
+              {pct(d.trade.fy2025SmallShare)} of it went to small businesses.
+              The work your crews already do every day is work the federal
+              government buys every day.
+            </p>
+            <p className="hm-intel-meaning">
+              The question isn't whether the demand exists. It's whether your
+              business is positioned to meet it.
+            </p>
+          </div>
+          <div>
+            <strong>{change(lastFull.amount, firstYear.amount)}</strong>
+            <p>
+              Growth in HVAC-specific federal service obligations, FY
+              {firstYear.year} to FY{lastFull.year}
+            </p>
+            <p className="hm-intel-meaning">
+              Federal obligations for HVAC maintenance, repair, installation and
+              plant work grew from {mil(firstYear.amount)} to at least{" "}
+              {mil(lastFull.amount)} in nine years, a 9.3% annual pace against
+              5.9% for federal contracting overall.
+            </p>
+            <p className="hm-intel-meaning">
+              Preparation in govcon is not just smart work, it's critical. By
+              the time a given solicitation goes public, the window to get in
+              front of it has usually closed, and plenty of firms have learned
+              that lesson the hard way. We keep your company ahead of the
+              seemingly ever increasing flow of federal opportunities, and we
+              keep you positioned to win.
+            </p>
+          </div>
+          <div>
+            <strong>{c.medianOffers}</strong>
+            <p>
+              Median offers received on competed new federal HVAC awards, FY2025
+              to FY2026
+            </p>
+            <p className="hm-intel-meaning">
+              More than half of all competed new HVAC awards drew three offers
+              or fewer, and about 1 in 5 drew just one. These aren't crowded
+              auctions. They're small fields, where preparation and positioning
+              count for far more than they would anywhere near a commercial bid
+              board.
+            </p>
+          </div>
+        </div>
+
+        <CompetitionEditorial>
+          <p className="hm-intel-meaning">
+            Sometimes it isn't until one sees these figures laid out that the
+            size of the opportunity really comes into focus. Across{" "}
+            {c.n.toLocaleString()} competed new federal HVAC awards with a
+            reported offer count, {pct(c.threeOrFewerShare)} drew three offers
+            or fewer, and {pct(c.fiveOrFewerShare)} drew five or fewer.
+          </p>
+          <p className="hm-intel-meaning">
+            And knowing that most federal trade-contractor dollars run through
+            set-asides reserved for qualifying small businesses, one might begin
+            to appreciate the strategic value of an 8(a), WOSB, HUBZone or
+            SDVOSB certification. Not the certification on its own, as many
+            certified firms have already discovered, but the certification put
+            to work in the right sectors and marketed in the right ways.
+          </p>
+          <p className="hm-intel-meaning">
+            The market itself is wide open in another sense, too.{" "}
+            {c.distinctJ041Winners.toLocaleString()} different firms won new
+            federal HVAC repair awards in FY2025 and FY2026, and the ten largest
+            took only {pct(c.top10J041Share)} of the money. No small circle of
+            incumbents owns this market unlike certain others.
+          </p>
+          <p className="hm-intel-meaning">
+            Some of the thinnest fields, though, can easily sit where entry is
+            hardest: such as task orders reserved only for existing contract
+            holders, equipment maker service work and urgent small repairs.
+            Highmark knowing which corners are genuinely open to your business,
+            and which only look that way, and moreover how to approach them, is
+            where the real advantage lies.
+          </p>
+          <p className="hm-intel-meaning">
+            Sometimes the best path in can be a direct award. Sometimes it's a
+            position on the right multiple-award contract that becomes a new
+            stream of revenue, or a subcontract under the prime that already
+            holds a base's operations contract. Or perhaps what we discover
+            together calls for a different strategy entirely.
+          </p>
+          <p className="hm-intel-meaning">
+            Either way, this is precisely the kind of intelligence Highmark
+            exists to organize and put to work for your organization's benefit.
+          </p>
+        </CompetitionEditorial>
+
+        <div className="hm-intel-capture-context">
+          <p style={{ letterSpacing: -0.025 + "px" }}>
+            Imagine this right now: How differently might your next bid proposal
+            be received when the facility staff evaluating it already know your
+            crews, your response times and the equipment you service?
+          </p>
+          <p style={{ letterSpacing: 0.025 + "px", fontWeight: 500 }}>
+            Put simply, your proposal should never be the government's first
+            introduction to your business. It should be the continuation of a
+            conversation that began months earlier.
+          </p>
+        </div>
+        <div className="hm-intel-history">
+          <h3>
+            While you have been building your business, federal HVAC spending
+            has been building right alongside it.
+          </h3>
+
+          <p className="hm-intel-chart-context">
+            Put the past decade in visual perspective below. HVAC-specific
+            federal service obligations more than doubled between FY
+            {firstYear.year} and FY{lastFull.year}, while the number of awards
+            stayed roughly flat. Fewer, larger contracts mean each win carries
+            more weight than ever.
+          </p>
+
+          <p className="hm-intel-chart-context">
+            And this market keeps moving forward... with or without your bids.
+            What might someone in your shoes realistically stand to lose by
+            exploring their possibilities? Likely very little compared to what
+            one may stand to gain. And that's important.
+          </p>
+
+          <div
+            className="hm-intel-chart"
+            aria-label="HVAC-specific federal service obligations, millions of dollars"
+          >
+            {d.annual.map(({ year, amount, preliminary }) => (
+              <div
+                className={`hm-intel-column ${preliminary ? "proposed" : ""}`}
+                key={year}
+              >
+                <strong>{mil(amount)}</strong>
+                <span
+                  className="hm-intel-column-bar"
+                  style={{ height: `${(amount / 600) * 100}%` }}
+                />
+                <span>{year}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="hm-intel-history-close">
+          <strong>{change(lastFull.amount, firstYear.amount)}</strong>
+          <div>
+            <p>
+              Nominal change in HVAC-specific federal service obligations, FY
+              {firstYear.year} to FY{lastFull.year}.
+            </p>
+            <h3>Make the next chapter of your growth a deliberate one.</h3>
+          </div>
+        </div>
+        <br />
+        <p className="hm-intel-note">
+          <i>Sources:</i>{" "}
+          <a href={d.sources.usaspending} target="_blank" rel="noreferrer">
+            USAspending.gov, retrieved Dec. 11, 2026 ↗
+          </a>
+          <i>
+            . Contract obligations, nominal dollars. HVAC-specific services =
+            PSCs J041, N041, Z1NB and Z2NB, a floor that excludes HVAC work
+            coded by building type or bundled into base operations contracts.
+            NAICS 238220 includes plumbing. FY2026 preliminary due to DoD's
+            90-day reporting delay.
+          </i>
+        </p>
+      </section>
+      <section
+        className="hm-intel-opportunities"
+        aria-labelledby="hm-intel-op-title"
+      >
+        <div className="hm-intel-heading">
+          <div>
+            <div className="hm-intel-kicker">02. / Market composition</div>
+            <h2 id="hm-intel-op-title">
+              Some of your next customers may already be on your service route.
+            </h2>
+          </div>
+          <div className="hm-intel-controls">
+            <span aria-live="polite">0{active + 1} / 03</span>
+            <button
+              type="button"
+              disabled={active === 0}
+              onClick={() => move(active - 1)}
+              aria-label="Previous market panel"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              disabled={active === 2}
+              onClick={() => move(active + 1)}
+              aria-label="Next market panel"
+            >
+              →
+            </button>
+          </div>
+        </div>
+
+        <div className="hm-intel-scroll-hint">
+          <span>Explore the market</span>
+          <span>
+            <i>Use the scrollbar below or click the arrows above</i>
+            <span className="hm-intel-side-arrow"> →</span>
+          </span>
+        </div>
+
+        <div
+          ref={track}
+          className="hm-intel-carousel"
+          onScroll={sync}
+          tabIndex={0}
+          aria-label="Market intelligence panels"
+          onKeyDown={(e) => {
+            if (e.target !== e.currentTarget) return;
+            if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+              e.preventDefault();
+              move(
+                Math.max(
+                  0,
+                  Math.min(2, active + (e.key === "ArrowRight" ? 1 : -1)),
+                ),
+              );
+            }
+          }}
+        >
+          {slides.map((slide, index) => (
+            <OpportunitySlide key={slide.label} {...{ slide, index }} />
+          ))}
+        </div>
+        <div className="hm-intel-buyer-focus">
+          <div className="hm-intel-buyer-grid">
+            <h3>
+              The agencies with the biggest HVAC budgets aren't necessarily your
+              firm's best buyers.
+            </h3>
+            <div className="hm-intel-buyer-copy">
+              <Bars rows={d.agencies} format={mil} />
+              <p>
+                Defense and Veterans Affairs together accounted for about 76% of
+                FY2025 federal trade-contractor obligations. But some of the
+                most attractive buyers are far smaller: USDA's Agricultural
+                Research Service, Customs and Border Protection, GSA's Public
+                Buildings Service, the Bureau of Prisons and the National Park
+                Service each sent well over 90% of their recent HVAC and
+                trade-contractor dollars to small businesses.
+              </p>
+              <p>
+                Highmark identifies the specific facilities and buyers whose
+                requirements match your licenses, service radius, capacity and
+                certifications. And we form relationships with those facilities
+                and buyers on your behalf. That intersection is where your most
+                commercially attractive opportunities tend to emerge.
+              </p>
+            </div>
+          </div>
+          <div className="hm-intel-buyer-grid">
+            <h3>Closer to home.</h3>
+            <div className="hm-intel-buyer-copy">
+              <Bars rows={d.regions} format={mil} />
+              <p>
+                Federal trade-contractor obligations in the Southwest, FY2025
+                and FY2026 combined. Small businesses received more than 9 in 10
+                of those dollars in every region shown. Southern California is
+                by far the deepest pool, anchored by Navy, Air Force and VA
+                facilities, while Nevada and Utah are best pursued as part of a
+                wider Southwest territory rather than on their own.
+              </p>
+            </div>
+          </div>
+          <div className="hm-intel-buyer-close">
+            <p>
+              Knowing where the government spends its money is always
+              informative.
+            </p>
+
+            <p>
+              Knowing where your business is best positioned to win it is
+              actionable intelligence.
+            </p>
+
+            <p>
+              Business intelligence, transformed into power<small>...</small>{" "}
+              held under complete strategic control<small>...</small> and
+              exercised with total precision
+              <small>...</small>
+            </p>
+
+            <p>
+              <strong>
+                <b style={{ fontSize: "38.54px", fontWeight: "500" }}>
+                  This is where Highmark comes in.
+                </b>
+              </strong>
+            </p>
+          </div>
+        </div>
+      </section>
+      <section
+        className="hm-intel-position"
+        aria-labelledby="hm-intel-position-title"
+      >
+        <div className="hm-intel-kicker">03. / Competitive positioning</div>
+        <h2 id="hm-intel-position-title">
+          Same certification.
+          <br />
+          Same program.
+          <br />
+          Different results.
+        </h2>
+        <div className="hm-intel-position-grid">
+          <div className="hm-intel-position-lead">
+            <p>
+              Public contract records tell the story plainly. In FY2025 and
+              FY2026, 262 different firms in total won federal HVAC and
+              mechanical contracts set aside for service-disabled veteran-owned
+              small businesses. On paper, they look nearly interchangeable:
+              doing the same kind of work, having the same certifications, the
+              same size standard, competing for the same set-asides. Their
+              federal results couldn't be more different. The top five each won
+              between $14.6 million and $29.4 million in new awards. Half,
+              conversely, had won less than $282,000. And those are only the
+              firms that won anything at all. According to GAO, in a typical
+              year about 60% of 8(a) participants weren't awarded a single 8(a)
+              contract.
+            </p>
+            <p>
+              So what are the firms at the top doing that the rest aren't? It
+              isn't secret handshakes, or something "on paper". On paper, they
+              pretty much match in most ways as stated. What separates them,
+              however, is the positioning and preparation that happens (or
+              doesn't) long before the bid, out of view, in the places most
+              firms never think to look.
+            </p>
+            <p>
+              Perhaps you, too, are someone that's registered in SAM.gov and
+              earned an 8(a), WOSB, HUBZone or SDVOSB certification, and yet
+              were surprised to not be winning much more than before, if not
+              nearly at all in some cases. To be frank, eligibility alone
+              doesn't build a pipeline or make a proposal competitive. A
+              strategy designed to identify and pursue the right requirements
+              does.
+            </p>
+            <p>
+              The real difference between where your business is and where you
+              want it to be may not lie in having more technicians, more trucks
+              or another certification. It may lie in what your business does
+              with the advantages it already has, and how; such as, for example,
+              by winning any of the hundreds of service related contracts put
+              forth literally every day for bidding by the government, while the
+              right opportunities continue to surface as if under your
+              proverbial nose. Highmark keeps our eyes on the market for you,
+              and helps position not only your bids, but your company itself in
+              the eyes of the contracting officer and other key figures.
+            </p>
+          </div>
+          <div className="hm-intel-position-steps">
+            {[
+              [
+                "01.",
+                "The right requirements.",
+                "Qualify maintenance, repair and replacement requirements against your licenses, response radius, bonding capacity and certifications.",
+              ],
+              [
+                "02.",
+                "At the right times.",
+                "Track forecasts, expiring five-year service contracts and sources sought notices before the solicitation posts.",
+              ],
+              [
+                "03.",
+                "In the right contexts.",
+                "Know the facility, the incumbent and the set-aside channel, and decide whether to prime, team or subcontract.",
+              ],
+              [
+                "04.",
+                "In the right ways.",
+                "Price wage determinations correctly and translate your field experience into a compliant, differentiated proposal.",
+              ],
+            ].map(([number, title, body]) => (
+              <div key={number}>
+                <span>{number}</span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <p className="hm-intel-position-close">
+          Begin bringing those elements together with Highmark today. Give the
+          qualifications you have earned a strategy worthy of the business you
+          have so painstakingly built.
+        </p>
+      </section>
+      <section
+        className="hm-intel-cta"
+        style={{
+          backgroundImage: `linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.88)),url("/images/hvac-image-3.webp")`,
+        }}
+      >
+        <div>
+          <div className="hm-intel-kicker">04. / Your next opportunity</div>
+          <h2>
+            Imagine your federal results finally reflecting the capabilities of
+            the business you have built.
+          </h2>
+          <p>
+            Whether you have yet to win your first federal award or your
+            existing federal portfolio falls short of your ambitions, discover
+            how much of your competitive potential may already be within reach.
+          </p>
+          <a href="#inquiries">
+            Discover your competitive potential{" "}
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    </>
+  );
+}

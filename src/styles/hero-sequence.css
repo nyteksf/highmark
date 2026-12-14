@@ -1,0 +1,151 @@
+/* Shared scroll sequence. Scoped selectors override the legacy hero rules. */
+#home .hero-scroll-sequence {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  position: relative;
+  overflow: visible;
+  isolation: isolate;
+  --sculpture-center: 45vh;
+}
+#home .hero-scroll-sequence > .hero-section {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-width: 0;
+}
+#home .hero-scroll-sequence > .highmark-intro {
+  grid-area: 2 / 1;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 100svh;
+  padding: var(--hm-section-space) var(--hm-gutter);
+  background: #050505;
+}
+#home .hero-scroll-sequence > .hero-sculpture-stage {
+  grid-area: 1 / 1 / 3 / 2;
+  position: sticky;
+  align-self: start;
+  top: 0;
+  height: 75svh;
+  width: 100%;
+  z-index: 100;
+  pointer-events: none;
+  overflow: visible;
+}
+#home .hero-sculpture-stage > .sculpture {
+  position: absolute;
+  top: var(--sculpture-center);
+  left: 50%;
+  width: min(44.5vw, 70vh);
+  height: auto;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+#home .hero-sculpture-stage > img.sculpture {
+  transform: translate(-50%, -50%) rotate(-16deg);
+  filter: grayscale(1) sepia(1) saturate(5.8) hue-rotate(321deg)
+    brightness(0.86);
+}
+#home .hero-sculpture-stage > .highmark-live {
+  aspect-ratio: 765 / 495;
+  filter: none;
+  overflow: hidden;
+  opacity: 0;
+}
+#home .hero-sculpture-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#home .hero-sculpture-stage.highmark-ready > .highmark-live {
+  opacity: 1;
+}
+#home .hero-sculpture-stage.highmark-ready > img.sculpture {
+  visibility: hidden;
+}
+#home .highmark-intro-content {
+  width: 42%;
+  position: relative;
+  z-index: 6;
+}
+#home .highmark-intro h2 {
+  font-size: clamp(32px, 3.6vw, 76px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  color: #eee;
+  margin: 0;
+}
+#home .highmark-intro p {
+  max-width: 540px;
+  margin: var(--hm-space-24) 0 0;
+  font-size: clamp(16px, 1.2vw, 22px);
+  line-height: 1.55;
+  color: #aaa;
+}
+@media (max-width: 991px) {
+  #home .hero-scroll-sequence > .hero-sculpture-stage {
+    grid-area: 1 / 1;
+    position: absolute;
+    top: 0;
+    height: 0;
+  }
+  #home .hero-sculpture-stage > .sculpture {
+    width: 36vw;
+  }
+  #home .hero-scroll-sequence > .highmark-intro {
+    min-height: 70svh;
+  }
+  #home .highmark-intro-content {
+    width: 100%;
+  }
+}
+
+.home-hero {
+  position: relative;
+}
+
+.home-hero .scroll-down-cap {
+  position: absolute;
+  right: 3.2vw;
+  bottom: 40px;
+  margin: 0;
+}
+
+.home-hero .title-desc-box {
+  margin-bottom: 20px;
+}
+
+.home-hero .hero-cta {
+  margin-top: 0;
+}
+
+@media (min-width: 992px) {
+  .home-hero .headings-middle {
+    height: 42vh;
+    min-height: 0;
+    flex-shrink: 1;
+  }
+
+  .home-hero .scroll-down-cap {
+    bottom: 40px;
+  }
+}
+
+.highmark-statement {
+  letter-spacing: -0.001em;
+}
+
+.ch-box .text-block {
+  color: whitesmoke;
+}
+
+.text-block-4 {
+  letter-spacing: -0.01px;
+}
+
+#home .scroll-down-cap,
+#home .scroll-down-cap * {
+  cursor: default !important;
+}

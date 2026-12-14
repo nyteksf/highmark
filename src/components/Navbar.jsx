@@ -1,0 +1,104 @@
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import "../styles/navigation.css";
+
+export default function Navbar() {
+  const location = useLocation();
+  const [scrolled, setScrolled] = useState(false);
+  const headerRef = useRef(null);
+  const menuRef = useRef(null);
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 40);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  useEffect(() => {
+    if (menuRef.current) menuRef.current.open = false;
+  }, [location]);
+
+  useEffect(() => {
+    const header = headerRef.current;
+    const update = () => document.documentElement.style.setProperty(
+      "--hm-header-height", `${header.getBoundingClientRect().height}px`
+    );
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
+
+  const sectionClass = (hash) => location.pathname === "/" && location.hash === hash ? " is-active" : "";
+  const pageClass = ({ isActive }) => `header-link w-inline-block${isActive ? " is-active" : ""}`;
+  return (
+    <div ref={headerRef} className={`header hm-navigation${scrolled ? " is-scrolled" : ""}`}>
+      <div className="header-wrap">
+        <div className="header-flex">
+          <Link
+            aria-current={location.pathname === "/" ? "page" : undefined}
+            className="logo-link w-inline-block w--current"
+            to="/"
+          >
+            <div className="logotype">
+              <img alt="Highmark Government Services" src="/images/logo.png" />
+            </div>
+          </Link>
+          <div className="rg-flex">
+            <div
+              className="main-menu"
+              id="w-node-_2a1003ac-9a4f-96c0-4350-1888abc42c3c-abc42c36"
+            >
+              <Link className={`header-link ind-link w-inline-block${sectionClass("#capabilities")}`} to="/#capabilities">
+                <div className="dropdown-menu ind">
+                  <div>Capabilities</div>
+                </div>
+              </Link>
+              <Link className={`header-link surf-link w-inline-block${sectionClass("#process")}`} to="/#process">
+                <div className="dropdown-menu surf">
+                  <div>Process</div>
+                </div>
+              </Link>
+            </div>
+            <div className="serv-tech">
+              <NavLink className={pageClass} to="/industries" end>
+                <div>Industries</div>
+              </NavLink>
+              <NavLink className={pageClass} to="/industries/it" end>
+                <div>IT</div>
+              </NavLink>
+              <NavLink className={(state) => `${pageClass(state)} last`} to="/industries/hvac" end>
+                <div>HVAC</div>
+                <div className="lock_item">
+                  <img alt="" src="/images/80a8b8d1c2bd.svg" />
+                </div>
+              </NavLink>
+            </div>
+            <div className="additional-menu">
+              <Link className={`header-link w-inline-block${sectionClass("#about")}`} to="/#about">
+                <div>About</div>
+              </Link>
+              <Link className={`header-link w-inline-block${sectionClass("#inquiries")}`} to="/#inquiries">
+                <div>Inquiries</div>
+              </Link>
+            </div>
+          </div>
+          <details ref={menuRef} className="static-menu">
+            <summary>Menu</summary>
+            <nav aria-label="Mobile navigation">
+              <Link to="/#capabilities">Capabilities</Link>
+              <Link to="/#process">Process</Link>
+              <NavLink to="/industries" end>Industries</NavLink>
+              <NavLink to="/industries/it" end>IT</NavLink>
+              <NavLink to="/industries/hvac" end>HVAC</NavLink>
+              <NavLink to="/solutions" end>Solutions</NavLink>
+              <Link to="/#about">About</Link>
+              <Link to="/#inquiries">Inquiries</Link>
+            </nav>
+          </details>
+        </div>
+      </div>
+    </div>
+  );
+}

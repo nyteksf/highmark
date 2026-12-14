@@ -1,0 +1,27 @@
+export default function Facilities() {
+  return (
+    <section className="video-section" id="facilities">
+      <div className="wrapper-special">
+        <div className="filled-heading">
+          <div className="heading_wrap">
+            <h1 className="split-lines">
+              A federal business development department without the overhead of
+              one.
+            </h1>
+          </div>
+        </div>
+
+        <div className="video">
+          <div className="video-box">
+            <div className="icon-box"></div>
+            <div className="overlay-video"></div>
+
+            <div className="video-embed w-embed">
+              <img src="/images/af79a474ef50.jpg" alt="" className="still" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

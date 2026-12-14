@@ -1,0 +1,25 @@
+/* Import after the existing intelligence styles. */
+.hm-intel-overview .hm-competition-editorial {
+  display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);
+  gap:var(--hm-column-gap); align-items:start;
+  border-top:1px solid #aaa; padding:var(--hm-block-space) 0 0;
+  margin:0 0 var(--hm-block-space);
+}
+.hm-competition-editorial .hm-competition-copy {min-width:0;}
+.hm-competition-editorial .hm-competition-copy p {
+  font-size:var(--hm-editorial-size); line-height:1.6;
+  color:#333; margin:0 0 var(--hm-space-24); max-width:none;
+}
+.hm-competition-editorial .hm-competition-copy p:last-child {margin-bottom:0;}
+.hm-competition-editorial .hm-competition-aside {
+  min-width:0; position:sticky; top:calc(var(--hm-header-height,90px) + 24px);
+  border-left:1px solid #aaa; padding-left:var(--hm-space-32);
+}
+.hm-competition-aside h3 {font-size:var(--hm-subtitle-size);font-weight:400;line-height:1.15;margin:0 0 var(--hm-space-24);letter-spacing:-.035em;}
+.hm-competition-aside .hm-competition-metric {padding:var(--hm-space-24) 0;border-top:1px solid #aaa;}
+.hm-competition-aside .hm-competition-number {display:block;font-size:clamp(54px,6vw,105px);line-height:1;letter-spacing:-.065em;font-weight:400;color:#b84330;}
+.hm-competition-aside .hm-competition-label {display:block;font-size:clamp(16px,1.35vw,24px);line-height:1.35;margin:10px 0 4px;color:#111;}
+.hm-competition-aside .hm-competition-code {font-size:14px;color:#555;}
+.hm-competition-aside .hm-competition-source {border-top:1px solid #aaa;padding-top:16px;font-size:14px;line-height:1.5;color:#555;}
+.hm-competition-source a {color:inherit;text-decoration:underline;text-underline-offset:3px;}
+@media(max-width:900px){.hm-intel-overview .hm-competition-editorial{grid-template-columns:1fr;gap:var(--hm-space-32)}.hm-competition-editorial .hm-competition-aside{position:static;border-left:0;padding-left:var(--hm-space-32)}.hm-competition-aside .hm-competition-number{font-size:64px}}

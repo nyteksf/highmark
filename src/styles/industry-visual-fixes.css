@@ -1,0 +1,139 @@
+/* Load after industries.css and industry-intelligence.css. */
+.industry-detail .hm-intel-opportunities .hm-intel-buyer-focus {
+  width: auto !important; max-width: none !important;
+  margin: var(--hm-block-space) var(--hm-gutter) 0 0 !important;
+  padding: var(--hm-block-space) 0 0 !important;
+  border-top: 1px solid #aaa;
+}
+.industry-detail .hm-intel-buyer-focus .hm-intel-buyer-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) !important;
+  gap: var(--hm-column-gap) !important;
+  align-items: start; width: 100%; max-width: none !important;
+}
+.industry-detail .hm-intel-buyer-grid > h3 {
+  font-size: clamp(34px, 3.8vw, 68px) !important;
+  line-height: 1.08 !important; letter-spacing: -.045em;
+  font-weight: 400; color: #111; margin: 0 !important;
+  max-width: none !important;
+}
+.industry-detail .hm-intel-buyer-grid .hm-intel-buyer-copy {
+  min-width: 0; width: 100%; max-width: none !important;
+}
+.industry-detail .hm-intel-buyer-copy > p {
+  font-size: var(--hm-editorial-size) !important;
+  line-height: 1.55 !important; color: #333;
+  margin: 0 0 var(--hm-space-24) !important; max-width: none !important;
+}
+.industry-detail .hm-intel-buyer-focus .hm-intel-buyer-close {
+  width: 100%; max-width: none !important;
+  border-top: 1px solid #aaa; margin-top: var(--hm-block-space);
+  padding-top: var(--hm-space-32);
+}
+.industry-detail .hm-intel-buyer-close > p {
+  font-size: clamp(24px, 2.8vw, 50px) !important;
+  line-height: 1.2 !important; letter-spacing: -.035em;
+  max-width: none !important; margin: 0 0 12px !important; color: #111;
+}
+.industry-detail .hm-intel-buyer-close > strong {
+  display: block; color: #a32d20; font-weight: 500;
+  font-size: clamp(18px, 1.5vw, 27px); margin-top: var(--hm-space-24);
+}
+.industry-detail .hm-intel-capture-context .hm-intel-capture-note {
+  font-size: clamp(16px, 1.25vw, 22px) !important;
+  line-height: 1.55 !important; color: #555;
+}
+.industry-detail .hm-intel-opportunities .hm-intel-scroll-hint {
+  display: flex !important; justify-content: space-between; align-items: center;
+  gap: 12px; padding: 0 var(--hm-gutter) var(--hm-space-16) 0; font-size: 15px !important; color: #333;
+}
+.industry-detail .hm-intel-scroll-hint > span:last-child { font-weight: 500; }
+.industry-detail .hm-intel-side-arrow {
+  display: inline-block; margin-left: 8px;
+  animation: hmVisualSide 3.6s ease-in-out infinite !important;
+}
+/* Shared industry hero: cue is a real third item in the bottom row. */
+.industry-detail .industry-detail-bottom {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  align-items: end;
+  gap: clamp(12px, 2vw, 36px);
+}
+.industry-detail .industry-detail-bottom > .industry-market-focus {
+  width: 100%; max-width: 440px; min-width: 0;
+}
+.industry-detail .industry-detail-bottom > .industry-switcher {
+  justify-self: end;
+}
+.industry-detail .industry-detail-bottom > .hm-industry-scroll-cue {
+  display: flex !important;
+  position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+  justify-self: center;
+  align-self: end;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  z-index: 5;
+  min-width: 116px;
+  padding: 12px 14px 6px;
+  color: #fff !important;
+  text-decoration: none !important;
+  text-shadow: 0 2px 9px #000, 0 0 18px #000;
+  pointer-events: auto !important;
+  visibility: visible !important;
+  cursor: pointer;
+  animation: hmHeroCuePulse 3.8s ease-in-out infinite !important;
+}
+.industry-detail .hm-industry-scroll-cue .hm-scroll-label {
+  font-size: 16px !important;
+  line-height: 1.3;
+  letter-spacing: .04em;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #fff;
+}
+.industry-detail .hm-industry-scroll-cue .hm-scroll-arrows {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 0; padding-bottom: 6px;
+  animation: hmHeroCueDown 3.8s ease-in-out infinite !important;
+}
+.industry-detail .hm-scroll-arrows > i {
+  display: block; width: 13px; height: 13px;
+  border-right: 2px solid #fff; border-bottom: 2px solid #fff;
+  transform: rotate(45deg); margin-top: -4px;
+  filter: drop-shadow(0 2px 3px #000);
+}
+.industry-detail .hm-industry-scroll-cue:focus-visible {
+  outline: 2px solid white; outline-offset: 4px;
+}
+.industry-detail .hm-industry-scroll-cue:hover {
+  animation: none !important; opacity: 1 !important;
+}
+@keyframes hmHeroCuePulse {0%,100%{opacity:.72}50%{opacity:1}}
+@keyframes hmHeroCueDown {0%,55%,100%{transform:translateY(0)}75%{transform:translateY(6px)}}
+@keyframes hmVisualSide {0%,60%,100%{transform:translateX(0)}78%{transform:translateX(6px)}}
+@media(max-width: 1200px) {
+  .industry-detail .industry-detail-bottom {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  }
+  .industry-detail .industry-detail-bottom > .hm-industry-scroll-cue {
+    grid-column: 1 / -1; grid-row: 2;
+  }
+  .industry-detail .industry-detail-bottom > .industry-switcher {
+    grid-column: 2; grid-row: 1;
+  }
+}
+@media(max-width: 767px) {
+  .industry-detail .industry-detail-bottom {grid-template-columns: minmax(0,1fr);gap:24px;}
+  .industry-detail .industry-detail-bottom > .hm-industry-scroll-cue {grid-column:1;grid-row:2;}
+  .industry-detail .industry-detail-bottom > .industry-switcher {grid-column:1;grid-row:3;justify-self:center;}
+  .industry-detail .hm-intel-buyer-focus .hm-intel-buyer-grid {grid-template-columns:1fr !important;gap:var(--hm-space-24) !important;}
+  .industry-detail .hm-intel-opportunities .hm-intel-buyer-focus {margin-right:var(--hm-gutter) !important;}
+}
+@media(prefers-reduced-motion:reduce){
+  .industry-detail .industry-detail-bottom > .hm-industry-scroll-cue,
+  .industry-detail .hm-industry-scroll-cue .hm-scroll-arrows,
+  .industry-detail .hm-intel-side-arrow {animation:none !important;opacity:1;}
+}

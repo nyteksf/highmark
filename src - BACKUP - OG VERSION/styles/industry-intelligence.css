@@ -1,0 +1,784 @@
+/* Scoped to new industry content; leaves existing hero, navbar and footer intact. */
+.hm-intel-overview,
+.hm-intel-opportunities {
+  background: #e5e5e5;
+  color: #111;
+  padding: 8vw 3.2vw;
+  box-sizing: border-box;
+}
+.hm-intel-kicker {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 2vw;
+}
+.hm-intel-overview h2,
+.hm-intel-opportunities h2,
+.hm-intel-cta h2 {
+  font-size: clamp(36px, 5vw, 96px);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  margin: 0 0 3vw;
+  color: inherit;
+}
+.hm-intel-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3vw;
+  margin: 5vw 0;
+}
+.hm-intel-stat-grid > div {
+  border-top: 1px solid #aaa;
+  padding-top: 2vw;
+}
+.hm-intel-stat-grid strong {
+  font-size: clamp(32px, 5vw, 92px);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 1.1;
+  display: block;
+}
+.hm-intel-stat-grid p,
+.hm-intel-cta p {
+  font-size: clamp(15px, 1.25vw, 23px);
+  line-height: 1.5;
+  margin: 12px 0;
+  color: inherit;
+}
+.hm-intel-history {
+  border-top: 1px solid #aaa;
+  padding-top: 2vw;
+}
+.hm-intel-history h3 {
+  font-size: clamp(22px, 2.2vw, 42px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  margin: 0 0 2vw;
+  color: #111;
+}
+.hm-intel-chart {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  gap: clamp(5px, 1.2vw, 20px);
+  height: clamp(190px, 24vw, 420px);
+  align-items: end;
+}
+.hm-intel-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: stretch;
+  height: 100%;
+  gap: 8px;
+  text-align: center;
+  min-width: 0;
+}
+.hm-intel-column strong {
+  font-size: clamp(9px, 1.1vw, 17px);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.hm-intel-column > span:last-child {
+  font-size: clamp(9px, 1vw, 15px);
+}
+.hm-intel-column-bar {
+  display: block;
+  background: #303030;
+  border-radius: 3px 3px 0 0;
+  min-height: 1px;
+  max-height: calc(100% - 48px);
+}
+.hm-intel-column.proposed .hm-intel-column-bar {
+  background: #b84330;
+}
+.hm-intel-note {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #555;
+  margin: 25px 0 0;
+  max-width: 1000px;
+}
+.hm-intel-note a {
+  color: inherit;
+  text-decoration: underline;
+}
+.hm-intel-opportunities {
+  padding-top: 2vw;
+  padding-right: 0;
+  overflow: hidden;
+}
+.hm-intel-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-right: 3.2vw;
+  margin-bottom: 2vw;
+}
+.hm-intel-heading h2 {
+  margin: 0;
+}
+.hm-intel-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.hm-intel-controls span {
+  font-size: 12px;
+  margin-right: 12px;
+}
+.hm-intel-controls button {
+  background: #111;
+  color: #fff;
+  border: 1px solid #111;
+  width: 48px;
+  height: 48px;
+  border-radius: 5px;
+  font-size: 24px;
+  cursor: pointer;
+}
+.hm-intel-controls button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.hm-intel-carousel {
+  position: relative;
+  display: flex;
+  gap: 2vw;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  padding-right: 3.2vw;
+  padding-bottom: 16px;
+}
+.hm-intel-slide {
+  flex: 0 0 92vw;
+  display: grid;
+  grid-template-columns: 56fr 44fr;
+  gap: 10px;
+  scroll-snap-align: start;
+  min-width: 0;
+}
+.hm-intel-photo,
+.hm-intel-info {
+  border-radius: 10px;
+  min-height: 37vw;
+  padding: 2.5vw;
+  box-sizing: border-box;
+  color: #eee;
+}
+.hm-intel-photo {
+  background: radial-gradient(ellipse at 80% 15%, #514039, #151515 65%);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+}
+.hm-intel-index {
+  font-size: 14px;
+  letter-spacing: 0.05em;
+}
+.hm-intel-photo h3 {
+  font-size: clamp(25px, 3.2vw, 60px);
+  font-weight: 400;
+  letter-spacing: -0.3px;
+  line-height: 1.1;
+  color: inherit;
+  margin: 0 0 2vw;
+}
+.hm-intel-big {
+  font-size: clamp(42px, 7vw, 130px);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  letter-spacing: -0.04em;
+  font-weight: 400;
+}
+.hm-intel-photo p {
+  font-size: clamp(14px, 1.2vw, 20px);
+  line-height: 1.4;
+  margin: 12px 0 0;
+  color: #eee;
+  letter-spacing: 0.3px;
+}
+.hm-intel-info {
+  background: #080808;
+  display: flex;
+  flex-direction: column;
+  gap: 2vw;
+}
+.hm-intel-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+.hm-intel-tabs button {
+  border: 1px solid #666;
+  background: transparent;
+  color: #eee;
+  padding: 12px 5px;
+  border-radius: 5px;
+  font: inherit;
+  font-size: clamp(10px, 0.9vw, 15px);
+  cursor: pointer;
+  line-height: 1.2;
+}
+.hm-intel-tabs button[aria-selected="true"] {
+  background: #e5e5e5;
+  color: #111;
+  border-color: #e5e5e5;
+}
+.hm-intel-panel {
+  flex: 1;
+}
+.hm-intel-panel h4 {
+  font-size: clamp(20px, 2vw, 34px);
+  font-weight: 400;
+  margin: 0 0 18px;
+  color: #eee;
+}
+.hm-intel-panel p {
+  font-size: clamp(15px, 1.25vw, 23px);
+  line-height: 1.6;
+  color: #ddd;
+  letter-spacing: 0.05px;
+}
+.hm-intel-bars {
+  display: grid;
+  gap: clamp(10px, 1.1vw, 20px);
+}
+.hm-intel-bar > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: clamp(12px, 1vw, 17px);
+  line-height: 1.25;
+  margin-bottom: 7px;
+}
+.hm-intel-bar strong {
+  white-space: nowrap;
+  font-weight: 400;
+}
+.hm-intel-track {
+  display: block;
+  height: 8px;
+  background: #333;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.hm-intel-track > span {
+  display: block;
+  height: 100%;
+  background: #b84330;
+}
+.hm-intel-source {
+  border-top: 1px solid #555;
+  padding-top: 15px;
+}
+.hm-intel-source p,
+.hm-intel-source a {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #bbb;
+}
+.hm-intel-source a {
+  text-decoration: underline;
+}
+.hm-intel-cta {
+  padding: 9vw 5vw;
+  background: #171717 center/cover no-repeat;
+  color: #eee;
+  display: flex;
+  justify-content: flex-end;
+}
+.hm-intel-cta > div {
+  width: min(100%, 800px);
+}
+.hm-intel-cta a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 360px;
+  border: 1px solid #eee;
+  border-radius: 5px;
+  padding: 16px 22px;
+  margin-top: 30px;
+  color: #eee;
+  text-decoration: none;
+}
+.hm-intel-cta a:hover {
+  background: #eee;
+  color: #111;
+}
+.hm-intel-overview a:focus-visible,
+.hm-intel-opportunities button:focus-visible,
+.hm-intel-opportunities a:focus-visible,
+.hm-intel-carousel:focus-visible,
+.hm-intel-cta a:focus-visible {
+  outline: 2px solid #d34b32;
+  outline-offset: 3px;
+}
+@media (max-width: 767px) {
+  .hm-intel-overview,
+  .hm-intel-opportunities {
+    padding: 70px 5vw;
+  }
+  .hm-intel-stat-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .hm-intel-chart {
+    overflow-x: auto;
+    grid-template-columns: repeat(11, minmax(44px, 1fr));
+  }
+  .hm-intel-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hm-intel-slide {
+    flex-basis: 88vw;
+    grid-template-columns: 1fr;
+  }
+  .hm-intel-photo,
+  .hm-intel-info {
+    min-height: 340px;
+    padding: 24px;
+  }
+  .hm-intel-info {
+    gap: 24px;
+  }
+  .hm-intel-cta {
+    padding: 80px 5vw;
+  }
+}
+
+/* Commercial context — visible alongside the data. */
+.hm-intel-stat-grid .hm-intel-meaning {
+  font-size: clamp(14px, 1.05vw, 19px);
+  line-height: 1.55;
+  color: #555;
+  margin-top: 16px;
+  max-width: 38ch;
+}
+.hm-intel-history .hm-intel-chart-context {
+  font-size: clamp(15px, 1.2vw, 21px);
+  line-height: 1.55;
+  color: #555;
+  max-width: 74ch;
+  margin: 0 0 32px;
+}
+.hm-intel-panel .hm-intel-data-context {
+  font-size: clamp(13px, 1vw, 17px);
+  line-height: 1.5;
+  color: #ccc;
+  margin: 24px 0 0;
+  letter-spacing: 0.05px;
+}
+
+/* Competitive positioning — scoped to the IT intelligence component. */
+.hm-intel-position {
+  background: #090909;
+  color: #eee;
+  padding: 8vw 3.2vw;
+  box-sizing: border-box;
+}
+.hm-intel-position h2 {
+  font-size: clamp(40px, 5.6vw, 108px);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 1.02;
+  margin: 0 0 4vw;
+  color: inherit;
+}
+.hm-intel-position-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7vw;
+  align-items: start;
+}
+.hm-intel-position-lead p {
+  font-size: clamp(16px, 1.5vw, 26px);
+  line-height: 1.55;
+  color: #bbb;
+  margin: 0 0 22px;
+  max-width: 58ch;
+}
+.hm-intel-position-lead p:first-child {
+  color: #eee;
+  font-size: clamp(21px, 2vw, 36px);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+.hm-intel-position-steps > div {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 16px;
+  padding: 20px 0;
+  border-top: 1px solid #444;
+}
+.hm-intel-position-steps > div:last-child {
+  border-bottom: 1px solid #444;
+}
+.hm-intel-position-steps > div > span {
+  color: #d34b32;
+  font-size: 14px;
+  padding-top: 4px;
+}
+.hm-intel-position-steps h3 {
+  font-size: clamp(21px, 1.9vw, 34px);
+  font-weight: 400;
+  color: #eee;
+  line-height: 1.15;
+  margin: 0 0 8px;
+  letter-spacing: -0.03em;
+}
+.hm-intel-position-steps p {
+  font-size: clamp(14px, 1.05vw, 19px);
+  line-height: 1.5;
+  color: #aaa;
+  margin: 0;
+}
+.hm-intel-position-close {
+  border-top: 1px solid #444;
+  padding-top: 3vw;
+  margin: 4vw 0 0;
+  font-size: clamp(23px, 2.5vw, 45px);
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+  color: #eee;
+  max-width: 36ch;
+}
+.hm-intel-cta a {
+  transition:
+    background-color 550ms ease,
+    color 550ms ease,
+    transform 550ms ease !important;
+}
+.hm-intel-cta a:hover {
+  transform: translateY(-3px);
+}
+@media (max-width: 767px) {
+  .hm-intel-position {
+    padding: 70px 5vw;
+  }
+  .hm-intel-position-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .hm-intel-position-close {
+    margin-top: 35px;
+    padding-top: 25px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hm-intel-cta a {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* Persuasive copy hierarchy, scoped to industry intelligence. */
+.hm-intel-intro {
+  max-width: 75ch;
+  margin: 0 0 3vw;
+}
+.hm-intel-intro p {
+  font-size: clamp(18px, 1.55vw, 28px);
+  line-height: 1.5;
+  color: #333;
+  margin: 0 0 18px;
+}
+.hm-intel-intro .hm-intel-pivot {
+  font-size: clamp(23px, 2.1vw, 39px);
+  letter-spacing: -0.035em;
+  color: #111;
+  line-height: 1.15;
+  margin: 24px 0 0;
+  font-weight: 400;
+}
+.hm-intel-history-close {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 3vw;
+  border-top: 1px solid #aaa;
+  margin-top: 32px;
+  padding-top: 24px;
+}
+.hm-intel-history-close > strong {
+  font-size: clamp(48px, 6vw, 108px);
+  letter-spacing: -0.06em;
+  line-height: 1;
+  font-weight: 400;
+  color: #111;
+}
+.hm-intel-history-close p {
+  font-size: 14px;
+  color: #555;
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+.hm-intel-history-close h3 {
+  margin: 0;
+  font-size: clamp(22px, 2.2vw, 42px);
+}
+@media (max-width: 767px) {
+  .hm-intel-history-close {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .hm-intel-intro {
+    margin-bottom: 35px;
+  }
+}
+
+/* Commercial narrative and scroll guidance */
+#industry-market-intelligence {
+  scroll-margin-top: var(--hm-header-height, 90px);
+}
+.hm-intel-capture-context {
+  border-top: 1px solid #aaa;
+  padding: 8vw 0 2vw 0;
+  margin: 0 0 5vw;
+  max-width: 85ch;
+}
+.hm-intel-capture-context p {
+  font-size: clamp(17px, 1.45vw, 25px);
+  line-height: 1.55;
+  color: #333;
+  margin: 0 0 18px;
+}
+.hm-intel-capture-context p:nth-last-child(2) {
+  font-size: clamp(22px, 2.1vw, 38px);
+  line-height: 1.2;
+  color: #111;
+  letter-spacing: -0.025em;
+}
+.hm-intel-capture-context .hm-intel-capture-note {
+  font-size: 12px;
+  color: #555;
+  line-height: 1.5;
+}
+.hm-intel-scroll-hint {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 0 3.2vw 14px 0;
+  color: #555;
+  font-size: 13px;
+}
+.hm-intel-side-arrow {
+  display: inline-block;
+  margin-left: 8px;
+  animation: hm-intel-side 2.5s ease-in-out infinite !important;
+}
+@keyframes hm-intel-side {
+  0%,
+  60%,
+  100% {
+    transform: translateX(0);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+  85% {
+    transform: translateX(0);
+  }
+}
+.industry-detail .hm-industry-scroll-cue {
+  position: absolute;
+  bottom: 3.2vw;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: #eee;
+  font-size: 13px;
+  line-height: 1.4;
+  text-decoration: none;
+  z-index: 2;
+  white-space: nowrap;
+}
+.hm-industry-scroll-cue span {
+  font-size: 22px;
+  line-height: 1;
+  animation: hm-intel-down 2.5s ease-in-out infinite !important;
+}
+@keyframes hm-intel-down {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  75% {
+    transform: translateY(6px);
+  }
+  85% {
+    transform: translateY(0);
+  }
+}
+.hm-industry-scroll-cue:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 6px;
+}
+@media (max-width: 1200px) {
+  .industry-detail .hm-industry-scroll-cue {
+    position: static;
+    transform: none;
+    align-self: center;
+    margin-top: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hm-intel-side-arrow,
+  .hm-industry-scroll-cue span {
+    animation: none !important;
+  }
+}
+
+/* Buyer focus: editorial two-column composition. */
+.hm-intel-capture-context .hm-intel-capture-note {
+  font-size: clamp(16px, 1.25vw, 22px);
+  line-height: 1.55;
+  color: #555;
+  margin-top: 26px;
+}
+.hm-intel-buyer-focus {
+  margin: clamp(50px, 6vw, 110px) 3.2vw 0 0;
+  border-top: 1px solid #aaa;
+  padding-top: 4vw;
+}
+.hm-intel-buyer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6vw;
+  align-items: start;
+}
+.hm-intel-buyer-grid h3 {
+  font-size: clamp(32px, 3.5vw, 65px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  color: #111;
+  margin: 0;
+}
+.hm-intel-buyer-copy p {
+  font-size: clamp(17px, 1.35vw, 24px);
+  line-height: 1.55;
+  color: #333;
+  margin: 0 0 22px;
+}
+.hm-intel-buyer-close {
+  border-top: 1px solid #aaa;
+  margin-top: 4vw;
+  padding: 3vw 0 0;
+  max-width: none;
+}
+.hm-intel-buyer-close p {
+  font-size: clamp(25px, 2.8vw, 50px);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  color: #111;
+  margin: 0 0 12px;
+  max-width: 40ch;
+}
+.hm-intel-buyer-close strong {
+  display: block;
+  font-size: clamp(17px, 1.5vw, 27px);
+  font-weight: 500;
+  color: #a32d20;
+  margin-top: 25px;
+}
+.industry-detail .hm-industry-scroll-cue {
+  font-size: 14px;
+  animation: hm-industry-pulse 3.6s ease-in-out infinite !important;
+}
+@keyframes hm-industry-pulse {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@media (max-width: 767px) {
+  .hm-intel-buyer-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .hm-intel-buyer-focus {
+    margin-right: 5vw;
+    padding-top: 30px;
+  }
+  .hm-intel-buyer-close {
+    padding-top: 25px;
+    margin-top: 25px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .industry-detail .hm-industry-scroll-cue {
+    animation: none !important;
+    opacity: 1;
+  }
+}
+
+.hm-intel-scroll-content {
+  max-height: 365px;
+  overflow-y: auto;
+  padding-right: 22px;
+  scrollbar-width: thin;
+  scrollbar-color: #b84330 #d0d0d0;
+  scrollbar-gutter: stable;
+}
+
+.hm-intel-scroll-content::-webkit-scrollbar {
+  width: 5px;
+}
+
+.hm-intel-scroll-content::-webkit-scrollbar-track {
+  background: #d0d0d0;
+  border-radius: 10px;
+}
+
+.hm-intel-scroll-content::-webkit-scrollbar-thumb {
+  background: #b84330;
+  border-radius: 10px;
+}
+
+.hm-intel-carousel {
+  overflow-x: scroll;
+  scrollbar-width: thin;
+  scrollbar-color: #b84330 #c2c2c2;
+  padding-bottom: 24px;
+}
+
+.hm-intel-carousel::-webkit-scrollbar {
+  display: block;
+  height: 7px;
+}
+
+.hm-intel-carousel::-webkit-scrollbar-track {
+  background: #c2c2c2;
+  border-radius: 10px;
+}
+
+.hm-intel-carousel::-webkit-scrollbar-thumb {
+  background: #b84330;
+  border-radius: 10px;
+}
+
+.hm-intel-carousel::-webkit-scrollbar-thumb:hover {
+  background: #963324;
+}
+
+.hm-competition-aside .hm-competition-metric {
+  letter-spacing: 0.025px;
+}

@@ -1,0 +1,29 @@
+/* Highmark — shared spatial rhythm. Layout tokens, not a global reset. */
+:root {
+  --hm-space-8: 8px;
+  --hm-space-12: 12px;
+  --hm-space-16: 16px;
+  --hm-space-24: 24px;
+  --hm-space-32: 32px;
+  --hm-space-48: 48px;
+  --hm-gutter: clamp(24px, 3.2vw, 72px);
+  --hm-section-space: clamp(64px, 7vw, 128px);
+  --hm-block-space: clamp(40px, 4vw, 80px);
+  --hm-heading-space: clamp(32px, 3vw, 56px);
+  --hm-column-gap: clamp(24px, 4vw, 72px);
+  --hm-title-size: clamp(36px, 5vw, 96px);
+  --hm-subtitle-size: clamp(24px, 2.4vw, 42px);
+  --hm-body-size: clamp(16px, 1.25vw, 22px);
+  --hm-editorial-size: clamp(17px, 1.4vw, 24px);
+  --hm-body-leading: 1.55;
+  --hm-panel-space: clamp(24px, 2.5vw, 48px);
+}
+@media (max-width: 767px) {
+  :root {
+    --hm-gutter: 24px;
+    --hm-section-space: 64px;
+    --hm-block-space: 40px;
+    --hm-heading-space: 32px;
+    --hm-column-gap: 24px;
+  }
+}

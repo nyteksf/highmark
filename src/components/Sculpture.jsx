@@ -19,7 +19,7 @@ import * as THREE from "three";
 const MODEL = "/models/checkmark.glb";
 const SPIN = 0.22; // radians per second: one full turn about every 29 seconds
 const SIZE = 1.8; // bigger number = smaller gem on screen
-const GLINT = 2.0; // brightness of the flashes: higher = brighter glints
+const GLINT = 1.9; // brightness of the flashes: higher = brighter glints
 useGLTF.preload(MODEL);
 
 // A black room with a few small, hard lights. As the gem turns, individual

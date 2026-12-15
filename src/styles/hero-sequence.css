@@ -164,3 +164,15 @@
   opacity: 0;
   transition: opacity 0.8s ease;
 }
+
+#home .hero-sculpture-stage > .sculpture-3d {
+  inset: auto 0;
+  top: var(--sculpture-center);
+  height: 75svh;
+  transform: translateY(-50%);
+}
+@media (max-width: 991px) {
+  #home .hero-sculpture-stage > .sculpture-3d {
+    height: 60vw;
+  }
+}

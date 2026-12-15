@@ -17,12 +17,35 @@ export default function Home() {
     const sequence = sequenceRef.current;
     const heading = sequence.querySelector(".headings-middle");
     const hero = sequence.querySelector(".home-hero");
+
+    // Measure the actual words ("Gov't." / "Services"), not the frame around them.
+    function wordsBox() {
+      const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+      const range = document.createRange();
+      let top = Infinity;
+      let bottom = -Infinity;
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        if (!node.textContent.trim()) continue;
+        range.selectNodeContents(node);
+        for (const rect of range.getClientRects()) {
+          if (!rect.height) continue;
+          top = Math.min(top, rect.top);
+          bottom = Math.max(bottom, rect.bottom);
+        }
+      }
+      if (top === Infinity) return heading.getBoundingClientRect();
+      return { top, height: bottom - top };
+    }
+
     function align() {
-      const r = heading.getBoundingClientRect();
+      const r = wordsBox();
       const s = sequence.getBoundingClientRect();
       sequence.style.setProperty("--sculpture-center", `${r.top - s.top + r.height / 2}px`);
     }
+
     align();
+    document.fonts?.ready.then(align);
     const observer = new ResizeObserver(align);
     observer.observe(heading);
     observer.observe(hero);

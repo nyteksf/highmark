@@ -105,37 +105,59 @@ export default function Sculpture() {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
 
+  // Only run the 3D scene while it's on (or near) the screen. The hero and the
+  // footer are never visible together, so only one copy of the gem is ever
+  // loaded on the graphics card.
+  const box = useRef(null);
+  const [onScreen, setOnScreen] = useState(false);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        setOnScreen(entry.isIntersecting);
+        if (!entry.isIntersecting) setReady(false);
+      },
+      { rootMargin: "200px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <div
+      ref={box}
       className={`sculpture-3d${ready ? " is-ready" : ""}`}
       aria-hidden="true"
     >
-      <SculptureBoundary>
-        <Canvas
-          dpr={[1, 2]}
-          gl={{ antialias: true, alpha: true }}
-          camera={{ position: [0, 0, 6], fov: 30 }}
-          onCreated={({ gl }) => {
-            gl.toneMapping = THREE.ACESFilmicToneMapping;
-            gl.toneMappingExposure = 0.9;
-          }}
-        >
-          <GlintRoom />
-          <spotLight
-            position={[4, 3, 2]}
-            angle={0.25}
-            penumbra={0.4}
-            intensity={60}
-            decay={2}
-            color="#f5f5f5"
-          />
-          <Suspense fallback={null}>
-            <Bounds fit clip margin={SIZE}>
-              <Checkmark onReady={setReady} still={still} />
-            </Bounds>
-          </Suspense>
-        </Canvas>
-      </SculptureBoundary>
+      {onScreen && (
+        <SculptureBoundary>
+          <Canvas
+            dpr={[1, 1.5]}
+            gl={{ antialias: true, alpha: true }}
+            camera={{ position: [0, 0, 6], fov: 30 }}
+            onCreated={({ gl }) => {
+              gl.toneMapping = THREE.ACESFilmicToneMapping;
+              gl.toneMappingExposure = 0.9;
+            }}
+          >
+            <GlintRoom />
+            <spotLight
+              position={[4, 3, 2]}
+              angle={0.25}
+              penumbra={0.4}
+              intensity={60}
+              decay={2}
+              color="#f5f5f5"
+            />
+            <Suspense fallback={null}>
+              <Bounds fit clip margin={SIZE}>
+                <Checkmark onReady={setReady} still={still} />
+              </Bounds>
+            </Suspense>
+          </Canvas>
+        </SculptureBoundary>
+      )}
     </div>
   );
 }

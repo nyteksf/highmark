@@ -149,3 +149,18 @@
 #home .scroll-down-cap * {
   cursor: default !important;
 }
+
+.sculpture-3d {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+}
+.sculpture-3d.is-ready {
+  opacity: 1;
+}
+.hero-sculpture-stage:has(.sculpture-3d.is-ready) > .sculpture {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}

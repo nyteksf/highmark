@@ -1,14 +1,14 @@
-import { useLayoutEffect, useRef } from "react";
-import Navbar from "../components/Navbar.jsx";
-import Hero from "../components/Hero.jsx";
-import Sculpture from "../components/Sculpture.jsx";
-import SubHero from "../components/SubHero.jsx";
 import Capabilities from "../components/Capabilities.jsx";
-import About from "../components/About.jsx";
 import Facilities from "../components/Facilities.jsx";
-import Process from "../components/Process.jsx";
+import Sculpture from "../components/Sculpture.jsx";
 import Services from "../components/Services.jsx";
+import { useLayoutEffect, useRef } from "react";
+import SubHero from "../components/SubHero.jsx";
+import Process from "../components/Process.jsx";
+import Navbar from "../components/Navbar.jsx";
 import Footer from "../components/Footer.jsx";
+import About from "../components/About.jsx";
+import Hero from "../components/Hero.jsx";
 import "../styles/hero-sequence.css";
 
 export default function Home() {

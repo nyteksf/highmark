@@ -6,6 +6,13 @@ import { industries } from "../data/industries.js";
 
 import "../styles/industries.css";
 
+// One hard number per industry, shown under its name. Keys must match each
+// industry's `id` in src/data/industries.js. Leave a key out to show no line.
+const STATS = {
+  it: "106 firms won SDVOSB set-aside IT contracts in FY2025 and FY2026. The bottom half split less than 1% of the dollars.",
+  hvac: "262 firms won SDVOSB set-aside HVAC contracts in FY2025 and FY2026. Half of them won less than $282,000.",
+};
+
 export default function Industries() {
   const [activeIndustry, setActiveIndustry] = useState(0);
 
@@ -29,6 +36,11 @@ export default function Industries() {
             ×
           </Link>
         </div>
+
+        <p className="industry-intro">
+          <span>Federal contracts go to the firms that know how their own market buys.</span>{" "}
+          <span>Highmark works in two: information technology, and HVAC &amp; mechanical.</span>
+        </p>
 
         <div className="industry-index-grid">
           <div className="industry-image-stage">
@@ -57,7 +69,12 @@ export default function Industries() {
               >
                 <span className="industry-number">{industry.number}</span>
 
-                <span className="industry-name">{industry.name}</span>
+                <span className="industry-text">
+                  <span className="industry-name">{industry.name}</span>
+                  {STATS[industry.id] && (
+                    <span className="industry-stat">{STATS[industry.id]}</span>
+                  )}
+                </span>
 
                 <span className="industry-arrow" aria-hidden="true">
                   ↗

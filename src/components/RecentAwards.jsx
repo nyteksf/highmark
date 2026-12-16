@@ -1,51 +1,54 @@
 import { useEffect, useState } from "react";
 import "../styles/recent-awards.css";
 
-// Real competed FY2026 IT services awards to small businesses, $250K to $10M
-// potential value, pulled from USAspending on Dec. 16, 2026. Titles are plain-
-// language summaries of each award's description. Value = base plus all options.
-// [agency, work, place of performance, potential value ($M), set-aside, offers]
+// Real competed FY2025 and FY2026 IT services awards won by small businesses,
+// where the winning firm or the work is in Southern California, Arizona or
+// Nevada. $250K to $15M potential value (base plus all options), 1 to 5 offers,
+// license and hardware resales left out, at most two awards per firm. Pulled
+// from USAspending on Dec. 16, 2026. Titles are plain-language summaries of
+// each award's description.
+// [agency, work, firm based in, work performed in, potential value ($M), set-aside, offers]
 const AWARDS = [
-  ["Veterans Affairs", "Real-time location system for asset tracking", "Long Beach, CA", 2.79, "SDVOSB set-aside", 2],
-  ["Defense Logistics Agency", "Endpoint security program support", "Fort Belvoir, VA", 4.49, "Open to all sizes", 1],
-  ["Agriculture", "Enterprise application platform services", "Silver Spring, MD", 5.64, "Open to all sizes", 1],
-  ["Defense Logistics Agency", "Warehouse management system development", "New Cumberland, PA", 4.21, "Open to all sizes", 1],
-  ["Internal Revenue Service", "Tax calculation software as a service", "Lanham, MD", 8.87, "8(a) competed", 1],
-  ["Health and Human Services", "Human capital management system hosting", "Washington, DC", 9.75, "Small business set-aside", 1],
-  ["Labor", "Go.gov implementation support", "Luray, VA", 4.41, "Small business set-aside", 1],
-  ["Treasury", "Salesforce technical architect services", "San Francisco, CA", 0.41, "Small business set-aside", 1],
-  ["USCIS", "Enterprise network monitoring", "Camp Springs, MD", 3.66, "SDVOSB set-aside", 1],
-  ["Army", "Installation geospatial platform support", "Honolulu, HI", 9.18, "WOSB set-aside", 2],
-  ["Washington Headquarters Services", "Business intelligence and analytics support", "Fort Belvoir, VA", 7.41, "Small business set-aside", 1],
-  ["Air Force", "Video teleconferencing system upgrades", "Tucson, AZ", 1.81, "Small business set-aside", 1],
-  ["Immigration and Customs Enforcement", "Customer identity and access management support", "Sterling, VA", 1.97, "WOSB set-aside", 1],
-  ["NOAA", "Nautical chart GIS software development", "Silver Spring, MD", 4.24, "Small business set-aside", 2],
-  ["Air Force", "Base telecommunications IT support", "Travis AFB, CA", 6.7, "Small business set-aside", 3],
-  ["NOAA", "Office of Coast Survey IT support", "Silver Spring, MD", 4.44, "WOSB set-aside", 3],
-  ["State", "TalentMap application sustainment and modernization", "Washington, DC", 2.12, "Open to all sizes", 1],
-  ["Defense Information Systems Agency", "Tier II help desk support", "Fort Meade, MD", 5.64, "Small business set-aside", 1],
-  ["Coast Guard", "Power Platform modernization and data migration", "Washington, DC", 1.96, "Open to all sizes", 1],
-  ["Army", "Real property management system support", "Fort Irwin, CA", 1.03, "Open to all sizes", 1],
-  ["National Labor Relations Board", "Mission systems operations and maintenance", "Washington, DC", 9.62, "8(a) competed", 1],
-  ["Consumer Product Safety Commission", "IT help desk services", "Bethesda, MD", 4.04, "WOSB set-aside", 2],
-  ["Nuclear Regulatory Commission", "FedPass operations and maintenance", "Rockville, MD", 4.99, "Open to all sizes", 3],
-  ["Veterans Affairs", "Clinical communication system support", "Prescott, AZ", 1.32, "Small business set-aside", 2],
-  ["Securities and Exchange Commission", "EDGAR financial management system support", "Washington, DC", 6.04, "Small business set-aside", 1],
-  ["Federal Communications Commission", "Broadband data platform management and support", "Leesburg, VA", 1.11, "Small business set-aside", 1],
-  ["Education", "Acquisition transformation study and pilot", "Arlington, VA", 8.91, "Small business set-aside", 2],
-  ["Justice", "Document management consulting and integration", "La Jolla, CA", 1.84, "Small business set-aside", 4],
-  ["Education", "Application management and support", "Washington, DC", 3.02, "Small business set-aside", 3],
-  ["Federal Aviation Administration", "IT strategy and performance services", "McLean, VA", 7.29, "Small business set-aside", 2],
-  ["HRSA", "Fraud detection platform data engineering", "Rockville, MD", 3.75, "Small business set-aside", 2],
-  ["Veterans Affairs", "Clinical surveillance software support", "Tucson, AZ", 1.21, "SDVOSB set-aside", 2],
-  ["Energy", "Cybersecurity support", "Washington Navy Yard, DC", 3.01, "Small business set-aside", 4],
-  ["Bureau of Engraving and Printing", "Enterprise data catalog implementation and support", "Washington, DC", 1.15, "Small business set-aside", 1],
-  ["CDC", "HIV/AIDS reporting system support", "Atlanta, GA", 9.57, "Small business set-aside", 1],
-  ["Smithsonian", "ServiceNow architecture, upgrades and development", "San Diego, CA", 1.26, "Open to all sizes", 1],
-  ["Justice", "Digital identity and access management", "Falls Church, VA", 9.86, "Small business set-aside", 2],
-  ["Agriculture", "Agricultural risk management system modernization", "Anchorage, AK", 2.36, "Small business set-aside", 5],
-  ["NHTSA", "Fuel economy program IT support", "Washington, DC", 2.85, "8(a) competed", 5],
-  ["Federal Trade Commission", "Cloud data platform support", "Washington, DC", 3.52, "SDVOSB set-aside", 3],
+  ["Air Force", "Telecommunications services", "Henderson, NV", "Henderson, NV", 13.33, "Small business set-aside", 1],
+  ["Defense Information Systems Agency", "Fiber optic cable installation at Pearl Harbor Naval Shipyard", "Las Vegas, NV", "Pearl Harbor, HI", 13.85, "8(a) competed", 2],
+  ["Missile Defense Agency", "Palantir application development support", "San Diego, CA", "Huntsville, AL", 5.33, "Small business set-aside", 1],
+  ["Air Force", "Agentic AI platform", "San Diego, CA", "San Diego, CA", 4.53, "Open to all sizes", 1],
+  ["Veterans Affairs", "Police radio maintenance and support", "Laguna Hills, CA", "Aurora, CO", 3.67, "SDVOSB set-aside", 1],
+  ["Air Force", "Software development and AI support", "San Diego, CA", "Dayton, OH", 4.14, "Open to all sizes", 1],
+  ["Veterans Affairs", "Real-time location system for asset tracking", "Sterling, VA", "Long Beach, CA", 2.79, "SDVOSB set-aside", 2],
+  ["Justice", "Document management consulting and integration", "San Diego, CA", "La Jolla, CA", 1.84, "Small business set-aside", 4],
+  ["Veterans Affairs", "Ephesoft document capture support", "Delray Beach, FL", "Prescott, AZ", 2.79, "Open to all sizes", 1],
+  ["Air Force", "Video teleconferencing system upgrades", "Annapolis, MD", "Tucson, AZ", 1.81, "Small business set-aside", 1],
+  ["Veterans Affairs", "VA.gov family member program status tool", "Chula Vista, CA", "Washington, DC", 2.0, "SDVOSB set-aside", 2],
+  ["Smithsonian", "ServiceNow architecture, upgrades and development", "San Diego, CA", "San Diego, CA", 1.26, "Open to all sizes", 1],
+  ["Veterans Affairs", "Clinical communication system support", "Leesburg, VA", "Prescott, AZ", 1.32, "Small business set-aside", 2],
+  ["Army", "Real property management system support", "Honolulu, HI", "Fort Irwin, CA", 1.03, "Open to all sizes", 1],
+  ["Veterans Affairs", "Clinical surveillance software support", "Norfolk, NE", "Tucson, AZ", 1.21, "SDVOSB set-aside", 2],
+  ["FEMA", "Conference room video system services", "Tempe, AZ", "Washington, DC", 0.63, "Open to all sizes", 5],
+  ["Veterans Affairs", "Surgical scheduling software support", "San Diego, CA", "Cleveland, OH", 0.95, "Small business set-aside", 2],
+  ["Bureau of the Fiscal Service", "Oracle database support", "El Segundo, CA", "Washington, DC", 0.48, "Small business set-aside", 2],
+  ["USCIS", "Backup and replication software support", "Oxnard, CA", "Camp Springs, MD", 0.47, "HUBZone set-aside", 4],
+  ["Veterans Affairs", "Procedure scheduling software support", "Great Falls, VA", "San Diego, CA", 0.45, "SDVOSB set-aside", 4],
+  ["Air Force", "Network equipment support at Vandenberg", "Arvada, CO", "Lompoc, CA", 0.33, "Small business set-aside", 5],
+  ["Veterans Affairs", "Labor management software", "Edina, MN", "Long Beach, CA", 0.4, "Small business set-aside", 3],
+  ["Labor", "Oracle database support for the Bureau of Labor Statistics", "El Segundo, CA", "Suitland, MD", 0.3, "Small business set-aside", 2],
+  ["Veterans Affairs", "Chemotherapy management software", "Great Falls, VA", "Long Beach, CA", 0.26, "SDVOSB set-aside", 2],
+  ["Space Force", "Network cabling at Vandenberg Space Force Base", "Leesburg, VA", "Lompoc, CA", 4.09, "Small business set-aside", 3],
+  ["Veterans Affairs", "CHOIR software evaluation", "American Canyon, CA", "Phoenix, AZ", 12.79, "Small business set-aside", 3],
+  ["Air Force", "Pilot training device support", "Newport Beach, CA", "Randolph AFB, TX", 3.83, "Small business set-aside", 5],
+  ["Veterans Affairs", "Police radio systems", "Laguna Hills, CA", "Charleston, SC", 4.81, "SDVOSB set-aside", 1],
+  ["Navy", "Full-stack software engineers", "Cincinnati, OH", "San Diego, CA", 1.57, "Small business set-aside", 3],
+  ["Veterans Affairs", "Patient engagement platform services", "Reston, VA", "Los Angeles, CA", 2.89, "SDVOSB set-aside", 1],
+  ["Air Force", "Space sensing program workflow support", "Cincinnati, OH", "El Segundo, CA", 1.51, "Small business set-aside", 3],
+  ["Veterans Affairs", "Health applications task order", "Chula Vista, CA", "Chula Vista, CA", 2.7, "SDVOSB set-aside", 1],
+  ["Defense Information Systems Agency", "Space Force system integration support", "Aldie, VA", "El Segundo, CA", 1.43, "Small business set-aside", 4],
+  ["Veterans Affairs", "RFID asset tracking for Northern Arizona VA", "Colorado Springs, CO", "Prescott, AZ", 1.61, "SDVOSB set-aside", 1],
+  ["Indian Health Service", "Overhead paging system at Gallup Indian Medical Center", "Scottsdale, AZ", "Gallup, NM", 1.18, "Open to all sizes", 1],
+  ["Veterans Affairs", "Radiology AI", "Colorado Springs, CO", "Long Beach, CA", 1.18, "SDVOSB set-aside", 2],
+  ["Defense Health Agency", "Data transfer service for Naval Medical Center San Diego", "Triangle, VA", "San Diego, CA", 0.89, "Open to all sizes", 1],
+  ["Customs and Border Protection", "Online privacy protection services", "Washington, DC", "Los Angeles, CA", 0.4, "Small business set-aside", 3],
+  ["Air Force", "Airfield lighting control software upgrade", "Signal Hill, CA", "Beale AFB, CA", 0.34, "Small business set-aside", 1],
+  ["State", "Data backup support for overseas posts", "Oxnard, CA", "Washington, DC", 0.34, "HUBZone set-aside", 1],
 ];
 
 const CYCLE_MS = 4500;
@@ -73,7 +76,7 @@ export default function RecentAwards() {
     }
   }
 
-  const [agency, work, place, value, setAside, offers] = AWARDS[i];
+  const [agency, work, firm, place, value, setAside, offers] = AWARDS[i];
   const next = [1, 2].map((k) => (i + k) % AWARDS.length);
 
   return (
@@ -88,7 +91,7 @@ export default function RecentAwards() {
       <div className="hm-awards-head">
         <span className="hm-awards-kicker">
           <span className="hm-awards-dot" aria-hidden="true" />
-          Recent awards to small IT firms
+          Recent Southwest IT awards
         </span>
         <div className="hm-awards-nav">
           <button
@@ -114,7 +117,17 @@ export default function RecentAwards() {
       <div className="hm-awards-card" aria-live="polite" key={i}>
         <span className="hm-awards-agency">{agency}</span>
         <strong className="hm-awards-work">{work}</strong>
-        <span className="hm-awards-place">{place}</span>
+        <span className="hm-awards-place">
+          {firm === place ? (
+            <>Firm and work in {firm}</>
+          ) : (
+            <>
+              Firm based in {firm}
+              <br />
+              Work performed in {place}
+            </>
+          )}
+        </span>
 
         <dl className="hm-awards-facts">
           <div>
@@ -147,7 +160,7 @@ export default function RecentAwards() {
         <span className="hm-awards-next-label">Up next</span>
         <ul>
           {next.map((n) => {
-            const [a, w, , v, , o] = AWARDS[n];
+            const [a, w, , , v, , o] = AWARDS[n];
             return (
               <li key={n}>
                 <button
@@ -170,8 +183,9 @@ export default function RecentAwards() {
       </div>
 
       <figcaption>
-        Competed FY2026 federal IT services awards won by small businesses.
-        Source: USAspending, retrieved Dec. 16, 2026.
+        Competed FY2025 and FY2026 federal IT services awards won by small
+        businesses where the firm or the work is in Southern California,
+        Arizona or Nevada. Source: USAspending, retrieved Dec. 16, 2026.
       </figcaption>
     </figure>
   );

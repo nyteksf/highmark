@@ -74,7 +74,7 @@ export default function RecentAwards() {
   }
 
   const [agency, work, place, value, setAside, offers] = AWARDS[i];
-  const next = [1, 2].map((k) => AWARDS[(i + k) % AWARDS.length]);
+  const next = [1, 2].map((k) => (i + k) % AWARDS.length);
 
   return (
     <figure
@@ -143,16 +143,31 @@ export default function RecentAwards() {
         aria-hidden="true"
       />
 
-      <ul className="hm-awards-next" aria-hidden="true">
-        {next.map(([a, w, , v, , o]) => (
-          <li key={a + w}>
-            <span>{a}</span>
-            <span>
-              {money(v)} · {o} {o === 1 ? "offer" : "offers"}
-            </span>
-          </li>
-        ))}
-      </ul>
+      <div className="hm-awards-next">
+        <span className="hm-awards-next-label">Up next</span>
+        <ul>
+          {next.map((n) => {
+            const [a, w, , v, , o] = AWARDS[n];
+            return (
+              <li key={n}>
+                <button
+                  type="button"
+                  onClick={() => setI(n)}
+                  aria-label={`Show award: ${a}, ${w}`}
+                >
+                  <span>{a}</span>
+                  <span>
+                    {money(v)} · {o} {o === 1 ? "offer" : "offers"}
+                    <span className="hm-awards-next-arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
 
       <figcaption>
         Competed FY2026 federal IT services awards won by small businesses.

@@ -12,6 +12,48 @@ const bil = (b) => `$${b.toFixed(1)}B`;
 const change = (a, b) =>
   `${a >= b ? "+" : ""}${((a / b - 1) * 100).toFixed(1)}%`;
 
+// Turns [link text](https://...) inside slide text into a real link.
+const LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+const linkStyle = {
+  color: "inherit",
+  textDecoration: "underline",
+  textDecorationColor: "rgba(211, 75, 50, 0.7)",
+  textDecorationThickness: "1px",
+  textUnderlineOffset: "0.2em",
+};
+// The arrow sits just after the words and isn't underlined.
+const arrowStyle = {
+  display: "inline-block",
+  marginLeft: "0.2em",
+  fontSize: "0.85em",
+  textDecoration: "none",
+};
+function renderInline(text) {
+  const out = [];
+  let last = 0;
+  for (const m of text.matchAll(LINK)) {
+    if (m.index > last) out.push(text.slice(last, m.index));
+    out.push(
+      <a
+        key={m.index}
+        className="hm-inline-link"
+        style={linkStyle}
+        href={m[2]}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {m[1]}
+        <span style={arrowStyle} aria-hidden="true">
+          ↗
+        </span>
+      </a>,
+    );
+    last = m.index + m[0].length;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out;
+}
+
 const firstYear = d.annual[0];
 const lastFull = d.annual.filter((x) => !x.preliminary).at(-1);
 
@@ -34,7 +76,7 @@ const slides = [
     sourceUrl: d.sources.usaspending,
     dataContext: `Across FY2025 and FY2026 new awards to plumbing, heating and air-conditioning contractors, ${d.setAsideShareOfNewAwardDollars}% of obligations ran through a small-business set-aside or program once task orders are matched to their parent contracts. Total small business set-asides carried the most money, followed by SDVOSB set-asides, which dominate at the VA.
     
-    Put another way, roughly $4 of every $5 in this trade was set aside for small businesses like yours. No special certification? The largest channel, total small business set-asides, only requires that your firm qualify as small for its NAICS code. And if you're service-disabled veteran-owned, the VA is close to home turf: SDVOSB set-asides alone carried about 71% of its trade-contractor dollars.`,
+    Put another way, roughly $4 of every $5 in this trade was set aside for small businesses like yours. No special certification? The largest channel, total small business set-asides, only requires that your firm qualify as [small for its NAICS code](https://www.sba.gov/federal-contracting/contracting-guide/size-standards). And if you're service-disabled veteran-owned, the VA is close to home turf: SDVOSB set-asides alone carried about 71% of its trade-contractor dollars.`,
     overview: `In this trade, small businesses aren't an afterthought. They're nearly the entire field. That means a qualified HVAC contractor is mostly competing against a small handful of other small firms for these dollars, not against national giants.
 
 That said, a set-aside only decides who is allowed to bid. It doesn't decide who wins, and plenty of certified firms have already discovered that registering in SAM and earning a certification by itself didn't bring in any more contracts than before.
@@ -57,7 +99,7 @@ The value shows up when that eligibility is pointed at the right buyers, in the 
     sourceUrl: d.sources.usaspending,
     dataContext: `Building maintenance and repair (${pct(d.workMix[0][1])}) and equipment maintenance and repair (${pct(d.workMix[1][1])}) together made up ${pct(d.maintenanceRepairShare)} of FY2025 federal trade-contractor obligations. New construction was only ${pct(d.workMix[2][1])}. Among HVAC-specific service awards, contracts between $100K and $5M were ${d.midBand.shareOfAwards}% of FY2025 new awards but ${d.midBand.shareOfDollars}% of new-award dollars.
     
-    Put simply, most of this money pays for the work your service techs already do every week, not ground-up builds that take a general contractor's balance sheet. And most of the dollars land in contract sizes an established HVAC firm can realistically take on.`,
+    Put simply, most of this money pays for the work your service techs already do every week, not ground-up builds that require you to go monkeying around with a general contractor-sized balance sheet. And most of the dollars land in contract sizes an established HVAC firm can realistically take on.`,
     overview: `Federal HVAC isn't mainly a market of giant one-time construction projects. It's a market of chillers, boilers, air handlers and cooling towers that have to keep running, and the contracts that keep them running over a period of time.
 
     Many of those contracts are written as a base year plus four option years. And unless your company does something wrong, chances are the government uses all given option years. One VA San Diego preventive maintenance contract covering 80 air handlers, for example, has about $2.15 million obligated so far against $4.41 million in potential value through 2029.
@@ -179,7 +221,7 @@ function OpportunitySlide({ slide, index }) {
               <Bars rows={slide.rows} format={slide.format} />
               {slide.dataContext.split(/\n\s*\n/).map((paragraph, i) => (
                 <p className="hm-intel-data-context" key={i}>
-                  {paragraph.trim()}
+                  {renderInline(paragraph.trim())}
                 </p>
               ))}
             </>
@@ -189,7 +231,7 @@ function OpportunitySlide({ slide, index }) {
               {(tab === 1 ? slide.overview : slide.focus)
                 .split(/\n\s*\n/)
                 .map((paragraph, i) => (
-                  <p key={i}>{paragraph.trim()}</p>
+                  <p key={i}>{renderInline(paragraph.trim())}</p>
                 ))}
             </>
           )}
@@ -343,9 +385,9 @@ export default function HvacIntelligence({ industry }) {
               not just smart work, it's critical. By the time a given
               solicitation goes public, the window to get in front of it has
               usually closed, and plenty of firms have learned that lesson the
-              hard way. We keep your company ahead of the seemingly ever
-              increasing flow of federal opportunities, and we keep you in the
-              best position to win. And to keep winning.
+              hard way. We keep your company ahead of the torrent of federal
+              opportunities, and we keep you in the best position to win. And to
+              keep winning.
             </p>
           </div>
           <div>
@@ -404,15 +446,16 @@ export default function HvacIntelligence({ industry }) {
           </p>
           <p className="hm-intel-meaning">
             Either way, this is precisely the kind of intelligence Highmark
-            exists to organize and put to work for your organization's benefit.
+            exists to put to work for your organization's benefit.
           </p>
         </CompetitionEditorial>
 
         <div className="hm-intel-capture-context">
           <p style={{ letterSpacing: -0.025 + "px" }}>
             Imagine this right now: How differently might your next bid proposal
-            be received when the facility staff evaluating it already know your
-            crews, your response times and the equipment you service?
+            be received when the facility staff evaluating it already know about
+            your crews, your response times and the equipment you service among
+            other details?
           </p>
           <p style={{ letterSpacing: 0.025 + "px", fontWeight: 500 }}>
             Put simply, your proposal should never be the government's first

@@ -876,3 +876,15 @@
   padding-top: 36px !important;
   padding-bottom: -8px;
 }
+
+.hm-inline-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(211, 75, 50, 0.6);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 300ms ease;
+}
+.hm-inline-link:hover {
+  text-decoration-color: #d34b32;
+}

@@ -468,12 +468,11 @@ export default function IndustryIntelligence({ industry }) {
             that much more interesting when considered alongside the sheer
             volume of business brought to market day after day. According to
             GSA, SAM.gov posts more than 24,000 new opportunities and notices
-            every month, or around 800 per day on average. This much means for
-            those who will make the choice to just go for it, with us: your
-            business needn't be competitive across more than a remarkably small
-            segment of this marketplace to develop a healthy federal pipeline
-            backed by a developing history of positive past performance, in
-            other words.
+            every month, or around 800 per day on average. This means for those
+            who will make the choice to just go for it, with us: your business
+            needn't be competitive across more than a remarkably small segment
+            of this marketplace to develop a healthy federal pipeline backed by
+            a growing history of positive past performance.
           </p>
           <p className="hm-intel-meaning">
             The important thing, again, is in knowing which corners to look. And
@@ -521,10 +520,10 @@ export default function IndustryIntelligence({ industry }) {
             the submission of your own bids. What, then, might someone in your
             shoes realistically stand to lose by exploring their possibilities
             in a case just like this? Likely remarkably little in comparison to
-            what one may stand to gain.
+            what one may ultimately gain.
           </p>
 
-          <p className="hm-intel-chart-context">And this is important.</p>
+          <p className="hm-intel-chart-context">And this is true.</p>
 
           <div
             className="hm-intel-chart"
@@ -736,15 +735,15 @@ export default function IndustryIntelligence({ industry }) {
               Public contract records tell the story plainly. In FY2025 and
               FY2026, {s.firms} different firms in total won federal IT services
               contracts set aside for service-disabled veteran-owned small
-              businesses. On paper, many of those firms look nearly
+              businesses. On paper, many of those firms looked nearly
               interchangeable: the same certification, the same set-aside
-              channel, competing for the same pool of work. Yet their federal
-              results couldn't be more different. The top five each won between{" "}
-              {mil(s.top5Low)} and {mil(s.top5High)} in new awards, and together
-              took more than half the money. Half, conversely, had won less than
-              ${s.medianPerFirm.toFixed(1)} million. And those are only the
-              firms that won anything at all. According to GAO, in a typical
-              year about 60% of 8(a) participants weren't awarded a{" "}
+              channel, having competed for the same pool of work. Yet their
+              federal results couldn't have been more different. The top five
+              each won between {mil(s.top5Low)} and {mil(s.top5High)} in new
+              awards, and together took more than half the money. Around half
+              had won less than ${s.medianPerFirm.toFixed(1)} million. And those
+              are only the firms that won anything at all. According to GAO, in
+              a typical year about 60% of 8(a) participants weren't awarded a{" "}
               <em>single</em> 8(a) contract.
             </p>
             <p>

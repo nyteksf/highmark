@@ -683,7 +683,7 @@ export default function HvacIntelligence({ industry }) {
               certifications, the same size standard, competing for the same
               set-asides. Yet their federal results couldn't be more different.
               The top five each won between $14.6 million and $29.4 million in
-              new awards. Half, conversely, had won less than $282,000 by
+              new awards. Around half, conversely, had won less than $282,000 by
               contrast. And those are only the firms that won anything at all.
               According to GAO, in a typical year about 60% of 8(a) participants
               weren't awarded a <em>single</em> 8(a) contract.

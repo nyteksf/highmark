@@ -9,8 +9,8 @@ import "../styles/industries.css";
 // One hard number per industry, shown under its name. Keys must match each
 // industry's `id` in src/data/industries.js. Leave a key out to show no line.
 const STATS = {
-  it: "106 firms won SDVOSB set-aside IT contracts in FY2025 and FY2026. The bottom half split less than 1% of the dollars.",
-  hvac: "262 firms won SDVOSB set-aside HVAC contracts in FY2025 and FY2026. Half of them won less than $282,000.",
+  it: "136 firms won SDVOSB set-aside IT services contracts in FY2025 and FY2026. Five took more than half the money, and the bottom half shared about 2%. For a veteran-owned firm, qualifying isn't the hard part. Getting out of that bottom half is, and that comes down to preparation, not certification.",
+  hvac: "262 firms won SDVOSB set-aside HVAC contracts in FY2025 and FY2026, and half of them won less than $282,000 across both years. Half the certified firms you'd be up against are winning very little. A firm that shows up prepared is competing against far fewer serious bidders than the numbers suggest.",
 };
 
 export default function Industries() {

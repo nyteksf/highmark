@@ -678,32 +678,32 @@ export default function HvacIntelligence({ industry }) {
               Public contract records tell the story plainly. In FY2025 and
               FY2026, 262 different firms in total won federal HVAC and
               mechanical contracts set aside for service-disabled veteran-owned
-              small businesses. On paper, those firms look nearly
+              small businesses. On paper, many of those firms look nearly
               interchangeable: doing the same kind of work, having the same
               certifications, the same size standard, competing for the same
-              set-asides. Their federal results couldn't be more different. The
-              top five each won between $14.6 million and $29.4 million in new
-              awards. Half, conversely, had won less than $282,000. And those
-              are only the firms that won anything at all. According to GAO, in
-              a typical year about 60% of 8(a) participants weren't awarded a
-              single 8(a) contract.
+              set-asides. Yet their federal results couldn't be more different.
+              The top five each won between $14.6 million and $29.4 million in
+              new awards. Half, conversely, had won less than $282,000 by
+              contrast. And those are only the firms that won anything at all.
+              According to GAO, in a typical year about 60% of 8(a) participants
+              weren't awarded a <em>single</em> 8(a) contract.
             </p>
             <p>
               So what are the firms at the top doing that the rest aren't? It
-              isn't secret handshakes, or something "on paper". On paper, they
-              pretty much match in most ways as stated. What separates them,
-              however, is the positioning and preparation that happens (or
-              doesn't) long before the bid, out of view, in the places most
-              firms never think to look.
+              isn't secret handshakes, or something else we can find "on paper".
+              Again, on paper a good amount match well enough in most ways as
+              stated. What separates them, however, is the positioning and
+              preparation that happens (or doesn't) long before the bid, out of
+              view, in the places most firms never think to look.
             </p>
             <p>
-              Perhaps you, too, are someone that's registered in SAM.gov and
-              earned an 8(a), WOSB, HUBZone or SDVOSB certification, and yet
-              were surprised to not be winning much more than before, if not
-              nearly at all in some cases. To be frank, eligibility alone
-              doesn't build a pipeline or make a proposal competitive. A
-              strategy designed to identify and pursue the right requirements
-              does.
+              Perhaps you, too, then, are someone that's registered their
+              business in SAM.gov and eagerly earned an 8(a), WOSB, HUBZone or
+              SDVOSB certification, and yet were surprised to not be winning
+              much more than before, if not nearly at all in some cases. To be
+              frank, one's eligibility alone doesn't build their pipeline or
+              make a proposal competitive. A strategy designed to identify and
+              pursue the right requirements does.
             </p>
             <p>
               The real difference between where your business is and where you
@@ -712,10 +712,11 @@ export default function HvacIntelligence({ industry }) {
               with the advantages it already has, and how; such as, for example,
               by winning any of the hundreds of service related contracts put
               forth literally every day for bidding by the government, while the
-              right opportunities continue to surface as if under your
-              proverbial nose. Highmark keeps our eyes on the market for you,
-              and helps position not only your bids, but your company itself in
-              the eyes of the contracting officer and other key figures.
+              right opportunities continue to surface unseen; as if emerging
+              right under your proverbial nose. Highmark keeps our eyes on the
+              market for you, and helps position not only your bids, but your
+              company itself in the eyes of the contracting officer and other
+              key figures.
             </p>
           </div>
           <div className="hm-intel-position-steps">

@@ -102,11 +102,11 @@ The value shows up when that eligibility is pointed at the right buyers, in the 
     Put simply, most of this money pays for the work your service techs already do every week, not ground-up builds that require you to go monkeying around with a general contractor-sized balance sheet. And most of the dollars land in contract sizes an established HVAC firm can realistically take on.`,
     overview: `Federal HVAC isn't mainly a market of giant one-time construction projects. It's a market of chillers, boilers, air handlers and cooling towers that have to keep running, and the contracts that keep them running over a period of time.
 
-    Many of those contracts are written as a base year plus four option years. And unless your company does something wrong, chances are the government uses all given option years. One VA San Diego preventive maintenance contract covering 80 air handlers, for example, has about $2.15 million obligated so far against $4.41 million in potential value through 2029.
+    Many of those contracts are written as a base year plus four option years. And unless your company does something wrong, chances are the government uses all given option years almost every time. That aside, one VA San Diego preventive maintenance contract covering 80 air handlers, for example, has about $2.15 million obligated so far against $4.41 million in potential value through 2029.
 
-    A five-year service contract has a five-year clock. Its incumbent, end date and value all sit in public records long before the next solicitation appears, which makes the next recompete something you can see coming and prepare for, as long as you know what to do and when.`,
+    A five-year service contract has a five-year clock. Its incumbent, end date and value all sit in public records long before the next solicitation appears, which makes the next recompete something together we can see coming and prepare for, as long as you know what to do and when.`,
     focus:
-      "Highmark tracks expiring maintenance contracts, option periods and incumbents at the facilities you can actually serve, so your next pursuit is built around recurring revenue rather than one-time installs, and your proposal arrives ready before the recompete window opens.",
+      "Highmark tracks expiring maintenance contracts, option periods and incumbents at the facilities you can actually serve, so your next pursuit is built around and aimed toward recurring revenue rather than one-time installs, and your proposal arrives ready before the recompete window opens.",
     scope:
       "Work mix: NAICS 238220 FY2025 obligations by PSC group. Award-size figures: PSCs J041, N041, Z1NB and Z2NB, FY2025 new awards, base-action obligations. Potential value includes unexercised options.",
   },
@@ -122,14 +122,14 @@ The value shows up when that eligibility is pointed at the right buyers, in the 
     sourceUrl: d.sources.gao,
     dataContext: `GAO reports that federal deferred maintenance and repair grew from $${d.backlog.governmentwideFY2017B}B in FY2017 to $${d.backlog.governmentwideFY2024B}B in FY2024. The bars show the Department of Defense alone, which rose from $127.5B in FY2022 to $278.4B in FY2025 according to CRS. These are estimates of unmet need. They are not appropriations, and they are not HVAC-specific.
     
-    Behind those numbers are real buildings, with however many likely inside your service area, running chillers, boilers and air handlers that have waited years for repair or replacement. When funding comes through, that backlog turns into work orders targeted on your behalf.`,
+    Behind those numbers are real buildings, with however many likely inside your service area, running chillers, boilers and air handlers that have waited years for repair or replacement. When funding comes through, that backlog turns into work orders targeted on your behalf. We'll be ready. So can your company.`,
     overview: `We all know mechanical systems don't stop aging when budgets get tight. GAO found failed air conditioning led soldiers at Fort Benning to sleep outdoors during extreme heat. The Justice Department's inspector general measured housing units at FCI Terre Haute between 79 and 89 degrees, with only 2 of 10 units air-conditioned.
 
-At the same time, the government's own maintenance workforce is stretched thin. DoD joint bases had only 68% to 97% of their maintenance positions filled, and the Bureau of Prisons reports it cannot attract employees with specialized HVAC skills.
+    At the same time, the government's own maintenance workforce is stretched thin. GAO found that every DoD joint base with workforce data was short on facility maintenance staff, some with as few as 68% of their positions filled, and those staffing targets haven't been updated even as the bases have grown. The Bureau of Prisons reports it cannot attract employees with specialized HVAC skills.
 
-A backlog is not a purchase order. But when the money does arrive, a stretched in-house workforce means more of that work is likely to flow to known contractors already positioned to take it, perhaps just like your own company soon enough.`,
+    A backlog is not a purchase order. But when the money does arrive, a stretched in-house workforce means more of that work is likely to flow to known contractors already positioned to take it, perhaps just like your own company soon enough.`,
     focus:
-      "Highmark separates backlog estimates, budget requests and real contract obligations, so you know which facilities and agencies are converting need into procurement, and you're positioned there when they do.",
+      "Highmark separates backlog estimates, budget requests and real contract obligations, so you know which facilities and agencies are converting need into procurement, and moreover: you'll find yourself positioned there when they do.",
     scope:
       "Backlog = estimated cost of unmet maintenance and repair, not funding or contract spending. Not HVAC-specific. DoD series from CRS IN12731.",
   },
@@ -613,7 +613,8 @@ export default function HvacIntelligence({ industry }) {
                 requirements match your licenses, service radius, capacity and
                 certifications. And we form relationships with those facilities
                 and buyers on your behalf. That intersection is where your most
-                commercially attractive opportunities tend to emerge.
+                commercially attractive opportunities tend to emerge, perhaps as
+                one can imagine by now as they begin to understand.
               </p>
             </div>
           </div>

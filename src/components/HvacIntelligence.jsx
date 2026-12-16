@@ -345,7 +345,7 @@ export default function HvacIntelligence({ industry }) {
               usually closed, and plenty of firms have learned that lesson the
               hard way. We keep your company ahead of the seemingly ever
               increasing flow of federal opportunities, and we keep you in the
-              best position to win. And keep winning.
+              best position to win. And to keep winning.
             </p>
           </div>
           <div>

@@ -76,7 +76,8 @@ const slides = [
     title: "The advantage of eligibility.",
     label: "Set-aside channels",
     metric: pct(m.fy2025SmallShare),
-    caption: "FY2025 federal IT services obligations awarded to small businesses",
+    caption:
+      "FY2025 federal IT services obligations awarded to small businesses",
     rows: m.setAsides,
     format: mil,
     sourceLabel: usaspending,
@@ -395,7 +396,7 @@ export default function IndustryIntelligence({ industry }) {
               successfully has usually closed, and plenty of firms have learned
               that lesson the hard way. That's 11.4% more civilian IT money on
               the table in 2027, and firms that prepare early, such as those
-              just like yours, are the ones positioned to claim it.
+              just like yours, are the ones best positioned to claim it.
             </p>
           </div>
           <div>
@@ -660,9 +661,9 @@ export default function IndustryIntelligence({ industry }) {
                 the Defense Information Systems Agency about 24%. Some smaller
                 buyers ran the other way. U.S. Citizenship and Immigration
                 Services, USDA's Office of the Chief Financial Officer, the
-                Department of Labor, the Justice Department's Offices, Boards and
-                Divisions and the FDA each sent between 62% and 72% of theirs to
-                small businesses.
+                Department of Labor, the Justice Department's Offices, Boards
+                and Divisions and the FDA each sent between 62% and 72% of
+                theirs to small businesses.
               </p>
               <p>
                 Instead, Highmark uses careful research to identify only the
@@ -691,10 +692,7 @@ export default function IndustryIntelligence({ industry }) {
               </p>
             </div>
           </div>
-          <div
-            className="hm-intel-buyer-close"
-            style={{ paddingTop: "52px" }}
-          >
+          <div className="hm-intel-buyer-close" style={{ paddingTop: "52px" }}>
             <p>
               Knowing where the government spends its money is always
               informative.
@@ -746,10 +744,10 @@ export default function IndustryIntelligence({ industry }) {
               results couldn't be more different. The top five each won between{" "}
               {mil(s.top5Low)} and {mil(s.top5High)} in new awards, and together
               took more than half the money. Half, conversely, had won less than
-              ${s.medianPerFirm.toFixed(1)} million. And those are only the firms
-              that won anything at all. According to GAO, in a typical year
-              about 60% of 8(a) participants weren't awarded a <em>single</em>{" "}
-              8(a) contract.
+              ${s.medianPerFirm.toFixed(1)} million. And those are only the
+              firms that won anything at all. According to GAO, in a typical
+              year about 60% of 8(a) participants weren't awarded a{" "}
+              <em>single</em> 8(a) contract.
             </p>
             <p>
               So what are the firms at the top doing that the rest aren't? It

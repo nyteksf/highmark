@@ -9,10 +9,12 @@ import Navbar from "../components/Navbar.jsx";
 import Footer from "../components/Footer.jsx";
 import About from "../components/About.jsx";
 import Hero from "../components/Hero.jsx";
+import LoadingScreen from "../components/LoadingScreen.jsx";
 import "../styles/hero-sequence.css";
 
 export default function Home() {
   const sequenceRef = useRef(null);
+  const homeRef = useRef(null);
   useLayoutEffect(() => {
     const sequence = sequenceRef.current;
     const heading = sequence.querySelector(".headings-middle");
@@ -56,22 +58,25 @@ export default function Home() {
     };
   }, []);
   return (
-    <div id="home">
-      <Navbar />
-      <div className="hero-scroll-sequence" ref={sequenceRef}>
-        <div className="hero-sculpture-stage" aria-hidden="true">
-          <img src="/images/checkmark-fallback.png" alt="" className="sculpture" />
-          <Sculpture />
+    <>
+      <LoadingScreen pageRef={homeRef} />
+      <div id="home" ref={homeRef}>
+        <Navbar />
+        <div className="hero-scroll-sequence" ref={sequenceRef}>
+          <div className="hero-sculpture-stage" aria-hidden="true">
+            <img src="/images/checkmark-fallback.png" alt="" className="sculpture" />
+            <Sculpture />
+          </div>
+          <Hero />
+          <SubHero />
         </div>
-        <Hero />
-        <SubHero />
+        <Capabilities />
+        <About />
+        <Facilities />
+        <Process />
+        <Services />
+        <Footer />
       </div>
-      <Capabilities />
-      <About />
-      <Facilities />
-      <Process />
-      <Services />
-      <Footer />
-    </div>
+    </>
   );
 }

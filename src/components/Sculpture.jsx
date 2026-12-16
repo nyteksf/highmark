@@ -18,7 +18,7 @@ import * as THREE from "three";
 
 const MODEL = "/models/checkmark.glb";
 const SPIN = 0.22; // radians per second: one full turn about every 29 seconds
-const SIZE = 1.5; // bigger number = smaller gem on screen
+const SIZE = 1.8; // bigger number = smaller gem on screen
 const GLINT = 1.9; // brightness of the flashes: higher = brighter glints
 useGLTF.preload(MODEL);
 
@@ -62,11 +62,13 @@ function Checkmark({ onReady, still }) {
   const model = useMemo(() => scene.clone(true), [scene]);
   const group = useRef();
 
-  useEffect(() => {
-    onReady(true);
-  }, [onReady]);
-
+  // Ready = the first frame with the gem has actually been drawn.
+  const drawn = useRef(false);
   useFrame((state) => {
+    if (!drawn.current) {
+      drawn.current = true;
+      onReady(true);
+    }
     if (!group.current || still) return;
     const t = state.clock.elapsedTime;
     group.current.rotation.y = t * SPIN;
@@ -91,6 +93,9 @@ class SculptureBoundary extends Component {
   }
   componentDidCatch(err) {
     console.warn("Sculpture failed to load:", err);
+    // Let the loading screen know it can stop waiting.
+    window.__hmSculpture = "failed";
+    window.dispatchEvent(new Event("hm:sculpture-failed"));
   }
   render() {
     return this.state.failed ? null : this.props.children;
@@ -99,6 +104,13 @@ class SculptureBoundary extends Component {
 
 export default function Sculpture() {
   const [ready, setReady] = useState(false);
+
+  // Tell the loading screen once the gem is on screen.
+  useEffect(() => {
+    if (!ready || window.__hmSculpture === "ready") return;
+    window.__hmSculpture = "ready";
+    window.dispatchEvent(new Event("hm:sculpture-ready"));
+  }, [ready]);
   const [still] = useState(
     () =>
       typeof window !== "undefined" &&

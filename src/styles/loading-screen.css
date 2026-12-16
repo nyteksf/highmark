@@ -1,0 +1,95 @@
+/* Full-screen loader for the home page. Sits above everything, including the
+   sticky sculpture stage (z-index 100) and the header. */
+.hm-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  background: #050505;
+  color: #eee;
+  cursor: progress;
+  opacity: 1;
+  transition: opacity 0.6s ease;
+}
+.hm-loader.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hm-loader-inner {
+  width: min(320px, 70vw);
+}
+
+/* Wordmark: two red slashes and the name */
+.hm-loader-mark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+.hm-loader-slashes {
+  display: inline-flex;
+  gap: 5px;
+}
+.hm-loader-slashes i {
+  display: block;
+  width: 4px;
+  height: 24px;
+  background: #d34b32;
+  transform: skewX(-28deg);
+  animation: hm-loader-slash 1.4s ease-in-out infinite;
+}
+.hm-loader-slashes i:last-child {
+  animation-delay: 0.18s;
+}
+.hm-loader-word {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+/* Progress line */
+.hm-loader-bar {
+  height: 2px;
+  background: #222;
+  overflow: hidden;
+}
+.hm-loader-bar span {
+  display: block;
+  height: 100%;
+  background: #ff5a3c;
+  transform-origin: left center;
+  transition: transform 0.4s ease;
+}
+
+.hm-loader-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8a8a8a;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes hm-loader-slash {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-loader,
+  .hm-loader-bar span {
+    transition: none;
+  }
+  .hm-loader-slashes i {
+    animation: none;
+  }
+}

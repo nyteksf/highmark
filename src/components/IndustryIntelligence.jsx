@@ -1,97 +1,156 @@
 import { itIntelligence as d } from "../data/industryIntelligence.js";
+import { itMarket as m } from "../data/itMarket.js";
 import CompetitionEditorial from "./CompetitionEditorial";
 import HvacIntelligence from "./HvacIntelligence";
-import { useRef, useState, useId } from "react";
+import RecentAwards from "./RecentAwards";
+import { useRef, useState, useId, useEffect } from "react";
 import "../styles/industry-intelligence.css";
 
-const money = (m, digits = 1) => `$${(m / 1000).toFixed(digits)}B`;
+// Formatters. Source data is in millions unless noted.
+const money = (v, digits = 1) => `$${(v / 1000).toFixed(digits)}B`;
+const mil = (v) =>
+  v >= 1000 ? `$${(v / 1000).toFixed(2)}B` : `$${Math.round(v)}M`;
+const pct = (v) => `${v.toFixed(1)}%`;
 const change = (a, b) =>
   `${a >= b ? "+" : ""}${((a / b - 1) * 100).toFixed(1)}%`;
+
+// Turns [link text](https://...) inside slide text into a real link.
+const LINK = /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g;
+const linkStyle = {
+  color: "inherit",
+  textDecoration: "underline",
+  textDecorationColor: "rgba(211, 75, 50, 0.7)",
+  textDecorationThickness: "1px",
+  textUnderlineOffset: "0.2em",
+};
+// The arrow sits just after the words and isn't underlined.
+const arrowStyle = {
+  display: "inline-block",
+  marginLeft: "0.2em",
+  fontSize: "0.85em",
+  textDecoration: "none",
+};
+function renderInline(text) {
+  const out = [];
+  let last = 0;
+  for (const match of text.matchAll(LINK)) {
+    if (match.index > last) out.push(text.slice(last, match.index));
+    out.push(
+      <a
+        key={match.index}
+        className="hm-inline-link"
+        style={linkStyle}
+        href={match[2]}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {match[1]}
+        <span style={arrowStyle} aria-hidden="true">
+          ↗
+        </span>
+      </a>,
+    );
+    last = match.index + match[0].length;
+  }
+  if (last < text.length) out.push(text.slice(last));
+  return out;
+}
+
 const latest = d.annual.at(-1).amount;
 const prior = d.annual.at(-2).amount;
 const cyber = d.cyber.at(-1).amount;
+const c = m.competition;
+const s = m.sdvosb;
+
 const slideImages = [
-  "/images/it-image-2.png",
-  "/images/it-image-4.png",
-  "/images/it-image-5.png",
+  "/images/it-image-2.webp",
+  "/images/it-image-4.webp",
+  "/images/it-image-5.webp",
 ];
+
+const usaspending = "USAspending · IT services";
+const omb = "OMB FY2027";
+
 const slides = [
   {
-    title: "The advantage of timing.",
-    label: "Annual investment",
-    metric: money(latest),
-    caption: "FY2027 proposed civilian IT spending",
-    source: "Chart 5-2",
-    rows: d.annual.slice(-5).map((x) => [String(x.year), x.amount]),
-    dataContext:
-      "Across these five years, civilian federal IT investment has remained substantial (as demonstrated), with the proposed FY2027 budget exceeding $75 billion. Having said that, what would it be like if you were to begin looking at that investment in the context of the business you have already built, the expertise you have already developed and the competitive advantages you have already earned? Meanwhile, fortunately or unfortunately, a big budget signals a lot of potential demand, not guaranteed contract opportunities. There's a right way and a wrong way to approach bidding in this field, and there's not often much room separating the two. With those details kept firmly in mind, federal contracting when done right is not necessarily something intuitive in its function or form. And perhaps one needn't spend years discovering through trial and error what could otherwise be learned and put to work for one's business considerably sooner, with the right expertise at one's disposal.",
-    overview: `A business owner can spend years cultivating a reliable commercial clientele before becoming curious as to what government business might add to an otherwise successful operation.
+    title: "The advantage of eligibility.",
+    label: "Set-aside channels",
+    metric: pct(m.fy2025SmallShare),
+    caption: "FY2025 federal IT services obligations awarded to small businesses",
+    rows: m.setAsides,
+    format: mil,
+    sourceLabel: usaspending,
+    sourceUrl: m.sources.usaspending,
+    dataContext: `Across FY2025 and FY2026 new IT services awards, ${m.setAsideShareOfNewAwardDollars}% of obligations ran through a small-business set-aside or program once task orders are matched to their parent contracts. Total small business set-asides carried the most money, followed by SDVOSB and 8(a).
 
-It's not necessary to abandon an established commercial strategy to begin developing a federal one. The two can complement each other quite well, with federal contract revenue potentially affording a business the financial latitude to undertake commercial expansion that might otherwise have been postponed.
+    Put another way, roughly $3 of every $10 in new federal IT services work was reserved for small businesses, and small firms won ${m.smallBusinessShareOfNewAwardDollars}% of the new-award dollars overall, so plenty of them are winning open competitions too. No special certification? The largest channel, total small business set-asides, only requires that your firm qualify as [small for its NAICS code](https://www.sba.gov/federal-contracting/contracting-guide/size-standards).`,
+    overview: `In federal IT, small businesses aren't the whole field the way they are in the skilled trades. Most of the money is open to firms of every size, which is exactly why the set-aside lanes matter: they're the part of the market where a 20-person shop isn't bidding against an integrator with 10,000 employees.
 
-Given the direction of federal IT investment, one might reasonably wonder whether the coming fiscal year would be a particularly worthwhile time to explore that possibility. The numbers might speak for themselves in response to inquiry.`,
-    focus: `Give your next bidding cycle a clear head start. Long before a solicitation goes public, Highmark is already evaluating acquisition forecasts, historical awards and anticipated requirements, identifying the pursuits that deserve your resources and introducing your business and its capabilities to the right federal buyers while those introductions can still make a difference.
+That said, a set-aside only decides who is allowed to bid. It doesn't decide who wins, and plenty of certified firms have already discovered that registering in SAM and earning a certification by itself didn't bring in any more contracts than before.
+
+The value shows up when that eligibility is pointed at the right buyers, in the right channel, at the right time.`,
+    focus:
+      "Highmark matches your size status and certifications to the set-aside channels where they carry the most weight, whether that's SDVOSB work at the VA, 8(a) orders on contracts like GSA's 8(a) STARS III or total small business set-asides across civilian agencies. Then we put your capabilities in front of the people who make those decisions, building a business relationship, and before the solicitation posts.",
+    scope:
+      "IT services = NAICS 541511, 541512, 541513 and 541519 with IT service codes (PSC D); hardware excluded. New-award obligations, FY2025 to FY2026. Orders inherit their parent contract's set-aside.",
+  },
+  {
+    title: "The advantage of access.",
+    label: "Contract vehicles",
+    metric: pct(m.ordersUnderExistingContractsShare),
+    caption:
+      "Share of FY2025 to FY2026 new IT services dollars awarded as orders under existing contracts",
+    rows: m.awardTypes,
+    format: mil,
+    sourceLabel: usaspending,
+    sourceUrl: m.sources.usaspending,
+    dataContext: `Delivery orders and BPA calls, both placed under contracts a firm already holds, carried ${pct(m.ordersUnderExistingContractsShare)} of new federal IT services dollars in FY2025 and FY2026. Standalone contracts and purchase orders carried the rest. And ${pct(m.multiYearShareOfDollars)} of the dollars went to awards that can run four years or longer.
+
+    Put simply, most federal IT money doesn't go out as a fresh public bid. It goes out as an order to a firm that already holds the right contract, which is why which contracts your company holds, or teams on, matters about as much as what your company can do.`,
+    overview: `Much of the federal IT market runs through contract vehicles: GSA's Multiple Award Schedule, governmentwide contracts like Alliant 2, NASA SEWP and 8(a) STARS III, and agency contracts written for a single program. Once a vehicle is awarded, the orders under it go to the firms that hold it.
+
+That cuts both ways. Firms without the right vehicle never see a great deal of the work. But vehicles open on-ramps, holders take on subcontractors, and every order has an end date. One Army task order for network maintenance at Marine Corps Air Station Miramar in San Diego, placed with a small 8(a) firm under a contract it already held, has about $${Math.round(m.example.obligated * 1000)},000 obligated so far against $${m.example.potential} million in potential value through ${m.example.end}.
+
+Its holder, end date and value all sit in public records long before the next competition appears, which makes the next recompete something together we can see coming and prepare for, as long as you know what to do and when.`,
+    focus: `Give your next bidding cycle a clear head start. Long before a solicitation goes public, Highmark is already evaluating acquisition forecasts, historical awards, expiring task orders and vehicle on-ramps, identifying the pursuits that deserve your resources and introducing your business and its capabilities to the right federal buyers while those introductions can still make a difference.
 
 Try to imagine Payday as the destination. A person can think of the bid proposal itself as the aircraft. Your aircraft may be exceptionally well engineered, but without a runway, a flight plan and someone who knows how to navigate the given federal "airspace", it isn't going very far.
 
-Highmark doesn't simply take the controls for you when it's time to fly. We use our insight to not only build the runway and chart the course, but also to anticipate the weather conditions ahead- and bring the expertise to navigate them.
+Highmark doesn't simply take the controls for you when it's time to fly. We use our insight to not only build the runway and chart the course, but also to anticipate the weather conditions ahead, and bring the expertise to navigate them.
 
 By the time your next solicitation arrives, our objective is to have your business cleared for takeoff.`,
     scope:
-      "Civilian IT budget series, FY2017–2027. Nominal dollars; FY2027 is proposed. Excludes military IT. Not contract obligations.",
-  },
-  {
-    title: "The advantage of focus.",
-    label: "Agency priorities",
-    metric: money(d.agencies.slice(0, 3).reduce((a, x) => a + x[1], 0)),
-    caption:
-      "FY2027 proposed IT spending at the three largest civilian agencies",
-    source: "Table 5-4",
-    rows: d.agencies.slice(0, 6),
-    overview:
-      "Our research shows Veterans Affairs (VA), Homeland Security and Health and Human Services account for approximately 44% of proposed FY2027 civilian IT investment. Many make the mistake of not realizing the largest budgets establish only the scale of the marketplace, not the best buyers for your business within it. We know to look beyond sum totals when doing market research, and begin instead to identify which agencies actually purchase what your company provides, at the right price range, and often enough to be worthwhile compared to elsewhere. That is where a more commercially focused strategy begins.",
-    focus:
-      "Direct your business development resources toward a more focused business pipeline, rather than asking your team to search everywhere, especially where arguably done inefficiently at best, and just plain incorrectly at worst. Highmark properly evaluates buying patterns, programs and acquisition channels against your capabilities, along with securing the right handshakes to ensure your company will be known and that much more likely to be accepted come bidding time.",
-    scope:
-      "Estimated civilian agency IT spending for FY2027. Includes spending that may never become a commercial procurement.",
+      "IT services = NAICS 541511, 541512, 541513 and 541519 with PSC D. New awards first signed in FY2025 or FY2026, obligations to date. Potential value includes unexercised options.",
   },
   {
     title: "The advantage of specialization.",
     label: "Cybersecurity",
     metric: money(cyber, 2),
     caption: "FY2027 estimated civilian cybersecurity spending",
-    source: "Tables 5-5 and 5-6",
     rows: d.cyberFunctions,
-    dataContext: `The FY2027 civilian cybersecurity budget is estimated at $12.23 billion, representing a modest decline from FY2026. Among civilian CFO Act agencies, Protect and Detect account for the largest allocations under the NIST Cybersecurity Framework, followed by Respond, Govern, Identify and Recover. The distribution illustrates the range of specialized cybersecurity requirements across the federal marketplace.`,
-    overview: `While Protect and Detect represent the largest reported
-  spending categories among civilian CFO Act agencies, the full
-  commercial potential of any given cybersecurity specialization
-  cannot necessarily be determined by the size of its respective
-  budget alone, and much as it's been stated previously.
-  
-  In fact, instead of the obvious choice for the most plentiful fields, 
-  we might just as easily find certain other companies particularly attractive 
-  opportunities within smaller, more specialized segments of the marketplace
-  having less competition. Part of the advantage of specialization then, when
-  accompanied by the right market intelligence, is knowing which opportunities
-  other businesses may be overlooking.
-  
-  As Efraim Diveroli, played by Jonah Hill in the 2016 film
-War Dogs, memorably explains:
+    format: (v) => money(v, 2),
+    sourceLabel: `${omb} · Tables 5-5 and 5-6`,
+    sourceUrl: d.source,
+    dataContext: `The FY2027 civilian cybersecurity budget is estimated at $12.23 billion, representing a modest decline from FY2026. Among civilian CFO Act agencies, Protect and Detect account for the largest allocations under the NIST Cybersecurity Framework, followed by Respond, Govern, Identify and Recover. The distribution illustrates the range of specialized cybersecurity requirements across the federal marketplace.
 
-"Everybody’s fighting over the same pie, but they’re ignoring
-the crumbs. I live on crumbs... like a rat. And when you're
-dealing with the Pentagon, crumbs are worth millions."
+    Something particularly attractive about cybersecurity is the enduring nature of the need itself. The federal government's responsibility to protect its systems does not simply expire when a contract does.`,
+    overview: `While Protect and Detect represent the largest reported spending categories among civilian CFO Act agencies, the full commercial potential of any given cybersecurity specialization cannot necessarily be determined by the size of its respective budget alone, and much as it's been stated previously.
 
-What's considered a mere crumb in the federal marketplace could
-represent the first in a series of landmark contracts for your business. Find out how today.`,
+In fact, instead of the obvious choice for the most plentiful fields, we might just as easily find certain other companies particularly attractive opportunities within smaller, more specialized segments of the marketplace having less competition. Part of the advantage of specialization then, when accompanied by the right market intelligence, is knowing which opportunities other businesses may be overlooking.
+
+As Efraim Diveroli, played by Jonah Hill in the 2016 film War Dogs, memorably explains:
+
+"Everybody’s fighting over the same pie, but they’re ignoring the crumbs. I live on crumbs... like a rat. And when you're dealing with the Pentagon, crumbs are worth millions."
+
+What's considered a mere crumb in the federal marketplace could represent the first in a series of landmark contracts for your business. Find out how today.`,
     focus:
       "Put your existing technical expertise to work in a more focused federal pursuit strategy right now, today. Highmark evaluates security requirements against your qualifications, capacity and solicitation terms to surface and identify those pursuits most worth your resources. Looking at the future ahead, when someone like yourself thinks about it in these terms, why not begin forming a business relationship with the most reliable and deeply budgeted customer you'd ever be able to earn the business thereof?",
     scope:
       "Headline: all reporting civilian agencies (Table 5-5). Bars: FY2027 civilian CFO Act agencies only, NIST functions (Table 5-6). Do not add cyber totals to IT totals.",
   },
 ];
-function Bars({ rows }) {
+
+function Bars({ rows, format = mil }) {
   const max = Math.max(...rows.map((r) => r[1]));
   return (
     <div className="hm-intel-bars">
@@ -99,7 +158,7 @@ function Bars({ rows }) {
         <div key={name} className="hm-intel-bar">
           <div>
             <span>{name}</span>
-            <strong>{money(value, 2)}</strong>
+            <strong>{format(value)}</strong>
           </div>
           <span className="hm-intel-track" aria-hidden="true">
             <span style={{ width: `${(value / max) * 100}%` }} />
@@ -109,7 +168,8 @@ function Bars({ rows }) {
     </div>
   );
 }
-function OpportunitySlide({ slide, index, image }) {
+
+function OpportunitySlide({ slide, index }) {
   const [tab, setTab] = useState(0);
   const id = useId();
   const tabs = ["Market data", "Commercial context", "Highmark approach"];
@@ -130,7 +190,7 @@ function OpportunitySlide({ slide, index, image }) {
       <div
         className="hm-intel-photo"
         style={{
-          backgroundImage: `linear-gradient(0deg,rgba(0,0,0,.9),rgba(0,0,0,.3)),url("${slideImages[index]}")`,
+          backgroundImage: `linear-gradient(0deg,rgba(0,0,0,.92) 0%,rgba(0,0,0,.65) 45%,rgba(0,0,0,.4) 100%),url("${slideImages[index]}")`,
         }}
       >
         <span className="hm-intel-index">
@@ -173,14 +233,12 @@ function OpportunitySlide({ slide, index, image }) {
         >
           {tab === 0 ? (
             <>
-              <Bars rows={slide.rows} />
-              {(slide.dataContext || slide.overview)
-                .split(/\n\s*\n/)
-                .map((paragraph, i) => (
-                  <p className="hm-intel-data-context" key={i}>
-                    {paragraph.trim()}
-                  </p>
-                ))}
+              <Bars rows={slide.rows} format={slide.format} />
+              {slide.dataContext.split(/\n\s*\n/).map((paragraph, i) => (
+                <p className="hm-intel-data-context" key={i}>
+                  {renderInline(paragraph.trim())}
+                </p>
+              ))}
             </>
           ) : (
             <>
@@ -188,24 +246,73 @@ function OpportunitySlide({ slide, index, image }) {
               {(tab === 1 ? slide.overview : slide.focus)
                 .split(/\n\s*\n/)
                 .map((paragraph, i) => (
-                  <p key={i}>{paragraph.trim()}</p>
+                  <p key={i}>{renderInline(paragraph.trim())}</p>
                 ))}
             </>
           )}
         </div>
         <div className="hm-intel-source">
           <p>{slide.scope}</p>
-          <a href={d.source} target="_blank" rel="noreferrer">
-            OMB FY2027 · {slide.source} ↗
+          <a href={slide.sourceUrl} target="_blank" rel="noreferrer">
+            {slide.sourceLabel} ↗
           </a>
         </div>
       </div>
     </article>
   );
 }
-export default function IndustryIntelligence({ industry, image }) {
+
+export default function IndustryIntelligence({ industry }) {
   const track = useRef(null);
   const [active, setActive] = useState(0);
+
+  // Left and right arrow keys move the carousel while it's on screen.
+  const activeRef = useRef(0);
+  useEffect(() => {
+    activeRef.current = active;
+  }, [active]);
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    let visible = false;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(el);
+    function onKey(e) {
+      if (!visible || e.defaultPrevented) return;
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      if (
+        e.target.closest?.("input, textarea, select, [contenteditable='true']")
+      )
+        return;
+      const next = Math.max(
+        0,
+        Math.min(
+          slides.length - 1,
+          activeRef.current + (e.key === "ArrowRight" ? 1 : -1),
+        ),
+      );
+      const child = el.children[next];
+      if (!child) return;
+      e.preventDefault();
+      el.scrollTo({
+        left: child.offsetLeft,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+      });
+    }
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      io.disconnect();
+    };
+  }, [industry]);
+
   if (industry === "hvac") return <HvacIntelligence industry="hvac" />;
   if (industry !== "it") return null;
   function move(i) {
@@ -226,8 +333,8 @@ export default function IndustryIntelligence({ industry, image }) {
       setActive(slides.length - 1);
       return;
     }
-    const distances = Array.from(el.children).map((c) =>
-      Math.abs(c.offsetLeft - el.scrollLeft),
+    const distances = Array.from(el.children).map((child) =>
+      Math.abs(child.offsetLeft - el.scrollLeft),
     );
     setActive(distances.indexOf(Math.min(...distances)));
   }
@@ -244,16 +351,19 @@ export default function IndustryIntelligence({ industry, image }) {
           <br />
           may not be another business.
         </h2>
-        <div className="hm-intel-intro">
-          <p>
-            As you are looking at the figures below, we invite you to consider
-            with us just how much of the federal marketplace, its protocols and
-            its procedures your company may have actively explored, and how much
-            may have seemed beyond your reach...
-          </p>
-          <p className="hm-intel-pivot">
-            <small>...</small>Until a moment just like this.
-          </p>
+        <div className="hm-intel-intro-row">
+          <div className="hm-intel-intro">
+            <p>
+              As you are looking at the figures below, we invite you to consider
+              with us just how much of the federal marketplace, its protocols
+              and its procedures your company may have actively explored, and
+              how much may have seemed beyond your reach...
+            </p>
+            <p className="hm-intel-pivot">
+              <small>...</small>Until a moment just like this.
+            </p>
+          </div>
+          <RecentAwards />
         </div>
         <div className="hm-intel-stat-grid">
           <div>
@@ -268,9 +378,9 @@ export default function IndustryIntelligence({ industry, image }) {
               market for the business you have.
             </p>
             <p className="hm-intel-meaning">
-              Or perhaps you might be finding you need to get in front of the
-              right buyers within the right corners of the vast federal
-              marketplace. Either way, we've got you covered.
+              And that money is already moving. In FY2025 alone, agencies
+              obligated {mil(m.fy2025)} on IT services contracts, and{" "}
+              {pct(m.fy2025SmallShare)} of it went to small businesses.
             </p>
           </div>
           <div>
@@ -288,25 +398,18 @@ export default function IndustryIntelligence({ industry, image }) {
               just like yours, are the ones positioned to claim it.
             </p>
           </div>
-
           <div>
-            <strong>{money(cyber, 2)}</strong>
-            <p>FY2027 estimated civilian cybersecurity spending</p>
-
-            <p className="hm-intel-meaning">
-              Something particularly attractive about cybersecurity is the
-              enduring nature of the need itself. The federal government's
-              responsibility to protect its systems does not simply expire when
-              a contract does.
+            <strong>{c.medianOffers}</strong>
+            <p>
+              Median offers received on competed new federal IT services awards,
+              FY2025 to FY2026
             </p>
-
             <p className="hm-intel-meaning">
-              And as you continue considering the implications of that
-              distinction, it won't be surprising if you'll already be able to
-              find there's considerable value in developing a federal portfolio
-              around requirements that persist, evolve and predictably return to
-              the marketplace, in addition to the ups and downs of embracing the
-              commercial market.
+              More than half of all competed new IT services awards drew three
+              offers or fewer, and more than 1 in 4 drew just one. These aren't
+              crowded auctions. They're small fields, where preparation and
+              positioning count for far more than they would anywhere near a
+              commercial RFP.
             </p>
           </div>
         </div>
@@ -323,6 +426,12 @@ export default function IndustryIntelligence({ industry, image }) {
             businesses.
           </p>
           <p className="hm-intel-meaning">
+            Across {c.n.toLocaleString()} competed new federal IT services
+            awards with a reported offer count, {pct(c.threeOrFewerShare)} drew
+            three offers or fewer, and {pct(c.fiveOrFewerShare)} drew five or
+            fewer.
+          </p>
+          <p className="hm-intel-meaning">
             And knowing that billions of dollars in certain opportunities are
             reserved exclusively for qualifying small businesses, one might find
             it easy to begin to appreciate the potential strategic value of an
@@ -331,49 +440,41 @@ export default function IndustryIntelligence({ industry, image }) {
             in the correct ways.
           </p>
           <p className="hm-intel-meaning">
-            Perhaps, in light of what you're discovering here, the question
-            becomes not whether your business could compete in the federal
-            marketplace, but rather where, when, how and against whom it would
-            be most advantageous for you to compete.
+            The market itself is wide open in another sense, too.{" "}
+            {c.distinctWinners.toLocaleString()} different firms won new federal
+            IT services awards in FY2025 and FY2026, and the ten largest took{" "}
+            {pct(c.top10Share)} of the money. That leaves roughly two-thirds of
+            it spread across thousands of firms, most of them small.
+          </p>
+          <p className="hm-intel-meaning">
+            There is a catch, though, and in IT it's a big one. Nearly 9 of
+            every 10 new-award dollars went out as orders under contracts that
+            were already in place, and only the holders of those contracts get
+            to bid. Some of the smallest fields are small precisely because the
+            field was set years earlier. Highmark knowing which corners are
+            genuinely open to your business, and which only look that way, and
+            moreover how to approach them, is where the real advantage lies.
           </p>
           <p className="hm-intel-meaning">
             Sometimes the best path in can be a direct award. Sometimes it's a
-            position on the right multiple-award contract that becomes a new
-            stream of revenue, or a subcontract under the prime that already
-            holds a base's operations contract. Or perhaps what we discover
-            together calls for a different strategy entirely.
-          </p>
-          <p className="hm-intel-meaning">
-            Or perhaps what we discover together calls for a different strategy
+            spot on the right multiple-award contract when it next opens to new
+            holders, or a subcontract under a prime that already holds one. Or
+            perhaps what we discover together calls for a different strategy
             entirely.
-          </p>
-          <p className="hm-intel-meaning">
-            Either way, and with that kept in mind... on top of locating niches
-            with ideally many quarterly chances to win, something particularly
-            attractive is just how remarkably small the field of competition can
-            be. According to HigherGov's analysis of FY2024 federal contracts
-            valued above $25,000, excluding sole-source awards, the average
-            solicitation attracted just 3.62 bidders. In computer systems design
-            and application development, that average was even lower, at 3.09
-            and 3.11 bidders per solicitation, respectively. Furthermore, a
-            whole 40% of all federal contracts worth over $25,000 incurred just
-            two or one, or even had no recorded bidders! And that implies a bit
-            under an ~33% (or 1 in 3), chance of winning at worst on average.
           </p>
           <p className="hm-intel-meaning">
             Those relatively small fields of competition become that much more
             interesting when considered alongside the sheer volume of business
-            brought to market day after day. As early as June 2023, we see the
-            federal government's SAM.gov platform was publishing upwards of
-            around 24,000 new opportunities and notices every month, or around
-            800 per day on average. This much means for those who will make the
-            choice to just go for it, with us: your business needn't be
+            brought to market day after day. According to GSA, SAM.gov posts
+            more than 24,000 new opportunities and notices every month, or
+            around 800 per day on average. This much means for those who will
+            make the choice to just go for it, with us: your business needn't be
             competitive across more than a remarkably small segment of this
             marketplace to develop a healthy federal pipeline backed by a
             history of positive past performance, in other words.
           </p>
           <p className="hm-intel-meaning">
-            The important thing, then, is knowing which in corners to look. And
+            The important thing, then, is knowing which corners to look in. And
             as you are becoming more and more able to realize what knowing just
             where and how to find opportunities like these could mean for your
             business the more and more you allow yourself to continue imagining
@@ -420,9 +521,8 @@ export default function IndustryIntelligence({ industry, image }) {
             even as you are reading these words... and that's with or without
             the submission of your own bids. What, then, might someone in your
             shoes realistically stand to lose by exploring their possibilities
-            in a case just like this, where you agree to only pay Highmark when
-            your firm wins? Likely remarkably little in comparison to what one
-            may stand to gain.
+            in a case just like this? Likely remarkably little in comparison to
+            what one may stand to gain.
           </p>
 
           <p className="hm-intel-chart-context">And this is important.</p>
@@ -455,14 +555,23 @@ export default function IndustryIntelligence({ industry, image }) {
         </div>
         <br />
         <p className="hm-intel-note">
-          <i>Source:</i>{" "}
+          <i>Sources:</i>{" "}
           <a href={d.source} target="_blank" rel="noreferrer">
             OMB FY2027 Analytical Perspectives, Chart 5-2 and Table 5-5 ↗
           </a>
           <i>
             . Nominal dollars, budget publication series; FY2027 proposed.
             Civilian spending excludes military IT and is not equivalent to
-            contract obligations.
+            contract obligations.{" "}
+          </i>
+          <a href={m.sources.usaspending} target="_blank" rel="noreferrer">
+            USAspending.gov, retrieved Dec. 16, 2026 ↗
+          </a>
+          <i>
+            . Contract obligations, nominal dollars. IT services = NAICS 541511,
+            541512, 541513 and 541519 with IT service codes (PSC D), hardware
+            excluded. FY2026 may be incomplete due to DoD's 90-day reporting
+            delay.
           </i>
         </p>
       </section>
@@ -478,7 +587,9 @@ export default function IndustryIntelligence({ industry, image }) {
             </h2>
           </div>
           <div className="hm-intel-controls">
-            <span aria-live="polite">0{active + 1} / 03</span>
+            <span aria-live="polite">
+              0{active + 1} / 0{slides.length}
+            </span>
             <button
               type="button"
               disabled={active === 0}
@@ -489,7 +600,7 @@ export default function IndustryIntelligence({ industry, image }) {
             </button>
             <button
               type="button"
-              disabled={active === 2}
+              disabled={active === slides.length - 1}
               onClick={() => move(active + 1)}
               aria-label="Next market panel"
             >
@@ -519,14 +630,17 @@ export default function IndustryIntelligence({ industry, image }) {
               move(
                 Math.max(
                   0,
-                  Math.min(2, active + (e.key === "ArrowRight" ? 1 : -1)),
+                  Math.min(
+                    slides.length - 1,
+                    active + (e.key === "ArrowRight" ? 1 : -1),
+                  ),
                 ),
               );
             }
           }}
         >
           {slides.map((slide, index) => (
-            <OpportunitySlide key={slide.label} {...{ slide, index, image }} />
+            <OpportunitySlide key={slide.label} {...{ slide, index }} />
           ))}
         </div>
         <div className="hm-intel-buyer-focus">
@@ -536,12 +650,19 @@ export default function IndustryIntelligence({ industry, image }) {
               biggest opportunities.
             </h3>
             <div className="hm-intel-buyer-copy">
+              <Bars rows={m.agencies} format={(v) => money(v, 2)} />
               <p>
-                As you continue to familiarize and re-familiarize yourself with
-                the figures above, recognize that the agencies spending the most
-                money on information technology are not necessarily those
-                agencies that represent the greatest commercial potential for
-                your particular business.
+                Defense, Veterans Affairs and GSA together accounted for about
+                57% of FY2025 federal IT services obligations. But the biggest
+                buyers aren't always the most open to smaller firms: GSA's
+                Federal Acquisition Service sent only about 12% of its IT
+                services dollars to small businesses in FY2025 and FY2026, and
+                the Defense Information Systems Agency about 24%. Some smaller
+                buyers ran the other way. U.S. Citizenship and Immigration
+                Services, USDA's Office of the Chief Financial Officer, the
+                Department of Labor, the Justice Department's Offices, Boards and
+                Divisions and the FDA each sent between 62% and 72% of theirs to
+                small businesses.
               </p>
               <p>
                 Instead, Highmark uses careful research to identify only the
@@ -553,9 +674,26 @@ export default function IndustryIntelligence({ industry, image }) {
               </p>
             </div>
           </div>
+          <div className="hm-intel-buyer-grid">
+            <h3>Closer to home.</h3>
+            <div className="hm-intel-buyer-copy">
+              <Bars rows={m.regions} format={mil} />
+              <p>
+                New federal IT services awards performed in the Southwest,
+                FY2025 and FY2026 combined. Southern California is the deepest
+                pool, and small businesses won about{" "}
+                {Math.round(m.regionSmallShare["Southern California"])}% of
+                those dollars. Utah and Nevada are smaller, but small businesses
+                won nearly all of theirs. Arizona ran the other way, at about a
+                third. And because a great deal of federal IT work isn't tied to
+                one base or building, your market can reach well beyond your own
+                region.
+              </p>
+            </div>
+          </div>
           <div
             className="hm-intel-buyer-close"
-            style={{ paddingTop: "52px !important" }}
+            style={{ paddingTop: "52px" }}
           >
             <p>
               Knowing where the government spends its money is always
@@ -599,11 +737,27 @@ export default function IndustryIntelligence({ industry, image }) {
         <div className="hm-intel-position-grid">
           <div className="hm-intel-position-lead">
             <p>
-              Two similar businesses can share highly similar technical
-              capabilities, staff sizes and set aside certification possession,
-              yet experience very different federal results. The distinction in
-              profit is worth understanding before you commit resources to
-              another pursuit.
+              Public contract records tell the story plainly. In FY2025 and
+              FY2026, {s.firms} different firms in total won federal IT services
+              contracts set aside for service-disabled veteran-owned small
+              businesses. On paper, many of those firms look nearly
+              interchangeable: the same certification, the same set-aside
+              channel, competing for the same pool of work. Yet their federal
+              results couldn't be more different. The top five each won between{" "}
+              {mil(s.top5Low)} and {mil(s.top5High)} in new awards, and together
+              took more than half the money. Half, conversely, had won less than
+              ${s.medianPerFirm.toFixed(1)} million. And those are only the firms
+              that won anything at all. According to GAO, in a typical year
+              about 60% of 8(a) participants weren't awarded a <em>single</em>{" "}
+              8(a) contract.
+            </p>
+            <p>
+              So what are the firms at the top doing that the rest aren't? It
+              isn't secret handshakes, or something else we can find "on paper".
+              Again, on paper a good amount match well enough in most ways as
+              stated. What separates them, however, is the positioning and
+              preparation that happens (or doesn't) long before the bid, out of
+              view, in the places most firms never think to look.
             </p>
             <p>
               Perhaps you then, as well, can say you've registered in SAM and
@@ -626,23 +780,23 @@ export default function IndustryIntelligence({ industry, image }) {
             {[
               [
                 "01.",
-                "The right things.",
-                "Qualify requirements against your capabilities, eligibility, capacity and commercial objectives.",
+                "The right requirements.",
+                "Qualify requirements against your technical capabilities, labor categories, clearances, CMMC or FedRAMP status and certifications.",
               ],
               [
                 "02.",
                 "At the right times.",
-                "Track acquisition forecasts, market research and recompetes to prepare before the solicitation arrives.",
+                "Track acquisition forecasts, expiring task orders and contract on-ramps to prepare before the solicitation arrives.",
               ],
               [
                 "03.",
                 "In the right contexts.",
-                "Understand the buyer, incumbent and competitive landscape; develop a responsive pursuit strategy.",
+                "Know the buyer, the incumbent and the contract vehicle, and decide whether to prime, team or subcontract.",
               ],
               [
                 "04.",
                 "In the right ways.",
-                "Translate your competitive advantages into a clear, federally compliant and differentiated proposal.",
+                "Price your labor categories competitively and translate your technical experience into a compliant, differentiated proposal.",
               ],
             ].map(([number, title, body]) => (
               <div key={number}>
@@ -664,7 +818,7 @@ export default function IndustryIntelligence({ industry, image }) {
       <section
         className="hm-intel-cta"
         style={{
-          backgroundImage: `linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.88)),url("/images/it-image-3.png")`,
+          backgroundImage: `linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.88)),url("/images/it-image-3.webp")`,
         }}
       >
         <div>

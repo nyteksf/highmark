@@ -1,0 +1,254 @@
+/* Intro row: copy on the left, award feed on the right (same layout as the HVAC map). */
+.hm-intel-intro-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(380px, 0.9fr);
+  gap: var(--hm-column-gap, 48px);
+  align-items: center;
+}
+
+.hm-awards {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  max-width: 600px;
+  justify-self: end;
+  box-sizing: border-box;
+  padding: 22px 24px 16px;
+  border-radius: 10px;
+  background: radial-gradient(ellipse at 70% 20%, #1d1715, #0b0b0b 70%);
+  color: #eee;
+  overflow: hidden;
+}
+
+.hm-awards-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.hm-awards-kicker,
+.hm-awards-count {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9a9a9a;
+}
+.hm-awards-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.hm-awards-dot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff5a3c;
+  box-shadow: 0 0 0 0 rgba(255, 90, 60, 0.6);
+  animation: hm-awards-ping 2.2s ease-out infinite;
+}
+.hm-awards-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+/* Back / forward */
+.hm-awards-nav {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hm-awards-nav button {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1;
+  color: #ddd;
+  background: transparent;
+  border: 1px solid #444;
+  border-radius: 5px;
+  cursor: pointer;
+  transition:
+    background-color 300ms ease,
+    border-color 300ms ease,
+    color 300ms ease;
+}
+.hm-awards-nav button:hover {
+  background: #e6e6e6;
+  border-color: #e6e6e6;
+  color: #080808;
+}
+.hm-awards-nav button:focus-visible {
+  outline: 2px solid #ff5a3c;
+  outline-offset: 2px;
+}
+
+/* Current award */
+.hm-awards-card {
+  min-height: 210px;
+  border-left: 2px solid #ff5a3c;
+  padding-left: 16px;
+  animation: hm-awards-in 0.6s ease-out both;
+}
+.hm-awards-agency {
+  display: block;
+  font-size: 13px;
+  color: #ff6a4d;
+  margin-bottom: 8px;
+}
+.hm-awards-work {
+  display: block;
+  font-size: clamp(22px, 1.8vw, 32px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #fff;
+  margin-bottom: 8px;
+}
+.hm-awards-place {
+  display: block;
+  font-size: 13px;
+  color: #9a9a9a;
+}
+
+.hm-awards-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 20px 0 14px;
+}
+.hm-awards-facts dt {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8a8a8a;
+  margin-bottom: 4px;
+}
+.hm-awards-facts dd {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(22px, 1.7vw, 30px);
+  letter-spacing: -0.02em;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.hm-awards-meter {
+  display: inline-flex;
+  gap: 4px;
+}
+.hm-awards-meter i {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: #333;
+}
+.hm-awards-meter i.is-on {
+  background: #ff5a3c;
+}
+
+.hm-awards-tag {
+  display: inline-block;
+  font-size: 12px;
+  color: #ddd;
+  border: 1px solid #444;
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+/* Timer bar under the card */
+.hm-awards-progress {
+  display: block;
+  height: 2px;
+  margin-top: 18px;
+  background: #ff5a3c;
+  transform-origin: left center;
+  animation: hm-awards-timer 4.5s linear both;
+}
+.hm-awards-progress.is-paused {
+  animation-play-state: paused;
+}
+
+/* Up next */
+.hm-awards-next {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.hm-awards-next li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid #2a2a2a;
+  font-size: 12px;
+  color: #6f6f6f;
+}
+.hm-awards-next li:first-child {
+  color: #8f8f8f;
+}
+.hm-awards-next li span:last-child {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.hm-awards figcaption {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #8a8a8a;
+  margin-top: 10px;
+}
+
+@keyframes hm-awards-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes hm-awards-timer {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes hm-awards-ping {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 90, 60, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(255, 90, 60, 0);
+  }
+}
+
+@media (max-width: 991px) {
+  .hm-intel-intro-row {
+    grid-template-columns: 1fr;
+  }
+  .hm-awards {
+    justify-self: stretch;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-awards-card,
+  .hm-awards-dot,
+  .hm-awards-progress {
+    animation: none;
+  }
+}

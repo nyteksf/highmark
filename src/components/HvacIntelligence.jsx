@@ -678,15 +678,15 @@ export default function HvacIntelligence({ industry }) {
               Public contract records tell the story plainly. In FY2025 and
               FY2026, 262 different firms in total won federal HVAC and
               mechanical contracts set aside for service-disabled veteran-owned
-              small businesses. On paper, they look nearly interchangeable:
-              doing the same kind of work, having the same certifications, the
-              same size standard, competing for the same set-asides. Their
-              federal results couldn't be more different. The top five each won
-              between $14.6 million and $29.4 million in new awards. Half,
-              conversely, had won less than $282,000. And those are only the
-              firms that won anything at all. According to GAO, in a typical
-              year about 60% of 8(a) participants weren't awarded a single 8(a)
-              contract.
+              small businesses. On paper, those firms look nearly
+              interchangeable: doing the same kind of work, having the same
+              certifications, the same size standard, competing for the same
+              set-asides. Their federal results couldn't be more different. The
+              top five each won between $14.6 million and $29.4 million in new
+              awards. Half, conversely, had won less than $282,000. And those
+              are only the firms that won anything at all. According to GAO, in
+              a typical year about 60% of 8(a) participants weren't awarded a
+              single 8(a) contract.
             </p>
             <p>
               So what are the firms at the top doing that the rest aren't? It

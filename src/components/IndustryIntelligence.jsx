@@ -472,20 +472,17 @@ export default function IndustryIntelligence({ industry }) {
             make the choice to just go for it, with us: your business needn't be
             competitive across more than a remarkably small segment of this
             marketplace to develop a healthy federal pipeline backed by a
-            history of positive past performance, in other words.
+            developing history of positive past performance, in other words.
           </p>
           <p className="hm-intel-meaning">
-            The important thing, then, is knowing which corners to look in. And
-            as you are becoming more and more able to realize what knowing just
-            where and how to find opportunities like these could mean for your
-            business the more and more you allow yourself to continue imagining
-            a brighter, more lucrative future waiting in government
-            contracting... now... emerging... I invite you to begin to
-            recognize... this is precisely the kind of intelligence Highmark
-            exists to put to work for your organization's benefit. Having said
-            that, we are looking forward to working with you, too, as we find
-            out together what additions 2027 can bring to your bottom line and
-            exactly how you can already imagine needing it.
+            The important thing, again, is in knowing which corners to look. And
+            the more and more you are able to realize what our knowing how to
+            find opportunities like these could mean for your business, the more
+            and more you can allow yourself to continue imagining a brighter,
+            more lucrative future waiting in government contracting... now... as
+            I invite you to begin to recognize, this is precisely the kind of
+            intelligence Highmark exists to put to work for your organization's
+            benefit.
           </p>
         </CompetitionEditorial>
 

@@ -339,12 +339,13 @@ export default function HvacIntelligence({ industry }) {
               5.9% for federal contracting overall.
             </p>
             <p className="hm-intel-meaning">
-              Preparation in govcon is not just smart work, it's critical. By
-              the time a given solicitation goes public, the window to get in
-              front of it has usually closed, and plenty of firms have learned
-              that lesson the hard way. We keep your company ahead of the
-              seemingly ever increasing flow of federal opportunities, and we
-              keep you positioned to win.
+              With the above facts kept firmly in mind: preparation in govcon is
+              not just smart work, it's critical. By the time a given
+              solicitation goes public, the window to get in front of it has
+              usually closed, and plenty of firms have learned that lesson the
+              hard way. We keep your company ahead of the seemingly ever
+              increasing flow of federal opportunities, and we keep you in the
+              best position to win. And keep winning.
             </p>
           </div>
           <div>

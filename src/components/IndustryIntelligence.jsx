@@ -464,15 +464,16 @@ export default function IndustryIntelligence({ industry }) {
             entirely.
           </p>
           <p className="hm-intel-meaning">
-            Those relatively small fields of competition become that much more
-            interesting when considered alongside the sheer volume of business
-            brought to market day after day. According to GSA, SAM.gov posts
-            more than 24,000 new opportunities and notices every month, or
-            around 800 per day on average. This much means for those who will
-            make the choice to just go for it, with us: your business needn't be
-            competitive across more than a remarkably small segment of this
-            marketplace to develop a healthy federal pipeline backed by a
-            developing history of positive past performance, in other words.
+            In any case, those relatively small fields of competition become
+            that much more interesting when considered alongside the sheer
+            volume of business brought to market day after day. According to
+            GSA, SAM.gov posts more than 24,000 new opportunities and notices
+            every month, or around 800 per day on average. This much means for
+            those who will make the choice to just go for it, with us: your
+            business needn't be competitive across more than a remarkably small
+            segment of this marketplace to develop a healthy federal pipeline
+            backed by a developing history of positive past performance, in
+            other words.
           </p>
           <p className="hm-intel-meaning">
             The important thing, again, is in knowing which corners to look. And

@@ -256,3 +256,29 @@ body:has(.hm-inquiry-dialog[open]) {
   padding-top: 2.5vw;
   padding-bottom: 2.5vw;
 }
+
+/* INQUIRY — LIVE SUBMISSION STATES */
+
+/* Hidden spam trap. Bots fill it in; people never see it. */
+#inquiries .inquiry-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+#inquiries .inquiry-status {
+  color: #ff8a73;
+}
+
+#inquiries .inquiry-success {
+  display: grid;
+  gap: 4px;
+}
+#inquiries .inquiry-success .inquiry-submit {
+  justify-self: start;
+  min-width: 180px;
+  gap: 24px;
+}

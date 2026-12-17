@@ -214,12 +214,13 @@ export default function IndustryIntelligence({ industry, image }) {
             <strong>{money(latest)}</strong>
             <p>FY2027 proposed civilian IT investment</p>
             <p className="hm-intel-meaning">
-              Allow yourself to begin to visualize how much of the above $75.7B
-              investment figure may ultimately be directed toward the very
-              services your business is already providing, right now. You may
-              not need a new line of commercial business. You may find that what
-              you are needing is another, new and perhaps larger market for the
-              business you have.
+              As you continue to grasp the depth of this market, allow yourself
+              to begin to visualize just how much of the above $75.7B investment
+              figure may ultimately be directed toward the very services your
+              business is already providing, right now. You may not need a new
+              line of commercial business. You may find that what you are
+              needing is another, new and perhaps larger market for the business
+              you have.
             </p>
             <p className="hm-intel-meaning">
               Or perhaps you may be finding that you need to get in front of the

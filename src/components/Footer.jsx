@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useRef, useState } from "react";
 import Sculpture from "./Sculpture.jsx";
+import LogoMark from "./LogoMark.jsx";
 import "../styles/footer-inquiry.css";
 
 // Inquiries are sent through Web3Forms, which emails each one to the address
@@ -131,7 +132,7 @@ export default function Footer() {
       </div>
       <dialog ref={dialogRef} className="hm-inquiry-dialog" aria-labelledby="inquiry-title" onClose={() => startRef.current?.focus()} onClick={(e) => { if (e.target === e.currentTarget) { const r = e.currentTarget.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.currentTarget.close(); } }}>
         <button className="inquiry-close" type="button" aria-label="Close inquiry" onClick={() => dialogRef.current.close()}>×</button>
-        <div className="inquiry-eyebrow">HIGHMARK / BUSINESS INQUIRIES</div>
+        <div className="inquiry-eyebrow"><LogoMark className="inquiry-logo" />HIGHMARK / BUSINESS INQUIRIES</div>
         {sent ? (
           <div className="inquiry-success" role="status">
             <h2 id="inquiry-title">Thank you. Your inquiry is in.</h2>

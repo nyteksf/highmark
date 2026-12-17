@@ -21,26 +21,24 @@
   width: min(320px, 70vw);
 }
 
-/* Wordmark: two red slashes and the name */
+/* Wordmark: the Highmark mark and the name */
 .hm-loader-mark {
   display: flex;
   align-items: center;
   gap: 12px;
   margin-bottom: 26px;
 }
-.hm-loader-slashes {
-  display: inline-flex;
-  gap: 5px;
-}
-.hm-loader-slashes i {
+.hm-loader-logo {
   display: block;
-  width: 4px;
-  height: 24px;
-  background: #d34b32;
-  transform: skewX(-28deg);
+  width: 34px;
+  height: auto;
+  flex-shrink: 0;
+}
+/* The two strokes pulse in turn while loading */
+.hm-loader-logo path {
   animation: hm-loader-slash 1.4s ease-in-out infinite;
 }
-.hm-loader-slashes i:last-child {
+.hm-loader-logo path:last-child {
   animation-delay: 0.18s;
 }
 .hm-loader-word {
@@ -89,7 +87,7 @@
   .hm-loader-bar span {
     transition: none;
   }
-  .hm-loader-slashes i {
+  .hm-loader-logo path {
     animation: none;
   }
 }

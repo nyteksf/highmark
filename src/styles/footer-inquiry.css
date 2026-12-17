@@ -282,3 +282,15 @@ body:has(.hm-inquiry-dialog[open]) {
   min-width: 180px;
   gap: 24px;
 }
+
+/* Highmark mark in front of the modal eyebrow */
+#inquiries .inquiry-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#inquiries .inquiry-logo {
+  width: 18px;
+  height: auto;
+  flex-shrink: 0;
+}

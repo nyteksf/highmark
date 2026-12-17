@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useProgress } from "@react-three/drei";
+import LogoMark from "./LogoMark.jsx";
 import "../styles/loading-screen.css";
 
 // Covers the home page until the 3D gem has drawn its first frame and the flat
@@ -80,10 +81,7 @@ export default function LoadingScreen({ pageRef }) {
     >
       <div className="hm-loader-inner">
         <div className="hm-loader-mark" aria-hidden="true">
-          <span className="hm-loader-slashes">
-            <i />
-            <i />
-          </span>
+          <LogoMark className="hm-loader-logo" />
           <span className="hm-loader-word">HIGHMARK</span>
         </div>
         <div className="hm-loader-bar" aria-hidden="true">

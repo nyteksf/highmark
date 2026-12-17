@@ -13,7 +13,7 @@ const HEADING = {
   eyebrow: "HIGHMARK / PEOPLE",
   title: "Who you'll be working with.",
   intro:
-    "Highmark is a two-person firm. Every client works with both of us directly, from the first market review to the final proposal.",
+    "Highmark is a two-person firm. Every client works with both of us directly, and we've got your back from the first market review to the final proposal.",
 };
 
 const TEAM = [
@@ -21,23 +21,25 @@ const TEAM = [
     name: "Joe Coviello",
     role: "Founder",
     bio: [
-      "Joe built Highmark's market intelligence from the ground up. He pulls and analyzes the federal award data himself, tracking who wins IT and HVAC work across Nevada, Arizona, Southern California and Utah, what they win it for and which contract vehicles they win it through, then turns it into a pursuit plan an owner can act on.",
-      "Before Highmark, Joe worked in off-market real estate acquisitions: digging through public records for distressed and overlooked properties, valuing them, writing the outreach, cold calling owners and negotiating offers directly. Federal contracting rewards the same discipline. Find the opportunity before the crowd does, know what it's worth, and go after it with a plan.",
-      "He spent two years studying federal acquisition before founding Highmark, and as an owner-operator of his own Nevada businesses, he measures every pursuit the way a client does: by whether it pays.",
+      "Joe built Highmark's market intelligence from the ground up. He pulls and analyzes the federal award data himself, tracking who wins IT and HVAC work across Nevada, Arizona, Southern California and Utah, what they win it for and which contract vehicles they win it through, then turns it into a pursuit plan an owner, just like yourself, can act upon.",
+      "With that in mind, before Highmark, Joe worked in off-market real estate acquisitions: digging through public records for distressed and overlooked properties, valuing them, writing the outreach, cold calling owners and negotiating offers directly. Federal contracting rewards the same discipline. Find the opportunity before the crowd does, know what it's worth, and go after it with a plan.",
+      "He spent a little over two years studying federal acquisition before founding Highmark, and as an owner-operator of his own Nevada businesses, he measures every pursuit the way a client does: simply by whether it pays.",
     ],
-    photo: null,
-    email: "joe@yourdomain.com",
+    photo: "/images/joeproportrait.jpg",
+    email: "joe@highmarkservice.com",
     phone: "(702) 000-0000",
     location: "Las Vegas, NV",
   },
   {
-    name: "Partner Name",
+    name: "Israell Isaac",
     role: "Partner",
-    bio: ["Two or three lines on his background and what he handles for clients."],
+    bio: [
+      "Two or three lines on his background and what he handles for clients.",
+    ],
     photo: null,
-    email: "partner@yourdomain.com",
-    phone: "",
-    location: "City, Canada",
+    email: "israell@highmarkservice.com",
+    phone: "(666) 123-4567",
+    location: "Montreal (Quebec, Canada)",
   },
 ];
 
@@ -53,7 +55,9 @@ export default function Team() {
       <div className="hm-team-grid">
         {TEAM.map((person, i) => (
           <article className="hm-team-member" key={person.name}>
-            <span className="hm-team-number">{String(i + 1).padStart(2, "0")}</span>
+            <span className="hm-team-number">
+              {String(i + 1).padStart(2, "0")}
+            </span>
             <div className="hm-team-body">
               <img
                 className="hm-team-photo"
@@ -63,7 +67,8 @@ export default function Team() {
                 onError={(e) => {
                   // If a real photo path is wrong, fall back to the placeholder
                   // instead of showing a broken image.
-                  if (e.currentTarget.src !== PLACEHOLDER) e.currentTarget.src = PLACEHOLDER;
+                  if (e.currentTarget.src !== PLACEHOLDER)
+                    e.currentTarget.src = PLACEHOLDER;
                 }}
               />
               <div className="hm-team-copy">
@@ -82,7 +87,9 @@ export default function Team() {
                   )}
                   {person.phone && (
                     <li>
-                      <a href={`tel:${person.phone.replace(/[^\d+]/g, "")}`}>{person.phone}</a>
+                      <a href={`tel:${person.phone.replace(/[^\d+]/g, "")}`}>
+                        {person.phone}
+                      </a>
                     </li>
                   )}
                   {person.location && <li>{person.location}</li>}

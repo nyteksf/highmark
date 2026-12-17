@@ -1,0 +1,143 @@
+/* "Who you'll be working with" section. Matches the Capabilities section's
+   type scale, rules and spacing so it reads as part of the same system. */
+.hm-team {
+  background: #080808;
+  color: #eee;
+  padding: 89.6px 40.96px;
+  font-family: "Q-L", sans-serif;
+}
+
+.hm-team-heading {
+  margin-bottom: 38.4px;
+}
+
+.hm-team-eyebrow {
+  font-size: 11px;
+  letter-spacing: 2.2px;
+  color: #888;
+  margin-bottom: 18px;
+}
+
+.hm-team-heading h2 {
+  margin: 0;
+  font-size: 57.6px;
+  line-height: 1.08;
+  letter-spacing: -2.592px;
+  font-weight: 400;
+  color: #eee;
+}
+
+.hm-team-heading h2::after {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 2px;
+  margin-top: 24px;
+  background: #d00000;
+}
+
+.hm-team-heading p {
+  margin: 24px 0 10px;
+  max-width: 620px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #999;
+}
+
+.hm-team-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 51.2px;
+  row-gap: 40px;
+}
+
+.hm-team-member {
+  border-top: 1px solid #444;
+  padding: 24px 24px 32px 0;
+}
+
+.hm-team-number {
+  display: block;
+  margin-bottom: 24px;
+  font-size: 12px;
+  letter-spacing: 1.44px;
+  color: #777;
+}
+
+.hm-team-body {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+}
+
+.hm-team-photo {
+  flex: 0 0 auto;
+  width: 220px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.05);
+  background: #1a1a1a;
+  display: block;
+}
+
+.hm-team-copy h3 {
+  margin: 4px 0 10px;
+  font-size: 23.04px;
+  line-height: 1.15;
+  letter-spacing: -0.576px;
+  font-weight: 400;
+  color: #eee;
+}
+
+.hm-team-role {
+  margin: 0 0 18px;
+  font-size: 11px;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: #d34b32;
+}
+
+.hm-team-bio {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #b0b0b0;
+}
+
+.hm-team-bio + .hm-team-bio {
+  margin-top: 12px;
+}
+
+.hm-team-contact {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.9;
+  color: #888;
+}
+
+.hm-team-contact a {
+  color: #ddd;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(211, 75, 50, 0.6);
+}
+
+.hm-team-contact a:hover {
+  color: #fff;
+  border-bottom-color: #d34b32;
+}
+
+@media (max-width: 991px) {
+  .hm-team { padding: 72px 28px; }
+  .hm-team-heading h2 { font-size: 44px; letter-spacing: -1.8px; }
+  .hm-team-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .hm-team { padding: 56px 20px; }
+  .hm-team-heading h2 { font-size: 34px; letter-spacing: -1.2px; }
+  .hm-team-body { flex-direction: column; gap: 20px; }
+  .hm-team-photo { width: 100%; max-width: 320px; }
+  .hm-team-member { padding-right: 0; }
+}

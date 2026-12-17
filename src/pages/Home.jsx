@@ -8,6 +8,7 @@ import Process from "../components/Process.jsx";
 import Navbar from "../components/Navbar.jsx";
 import Footer from "../components/Footer.jsx";
 import About from "../components/About.jsx";
+import Team from "../components/Team.jsx";
 import Hero from "../components/Hero.jsx";
 import LoadingScreen from "../components/LoadingScreen.jsx";
 import "../styles/hero-sequence.css";
@@ -72,6 +73,7 @@ export default function Home() {
         </div>
         <Capabilities />
         <About />
+        <Team />
         <Facilities />
         <Process />
         <Services />

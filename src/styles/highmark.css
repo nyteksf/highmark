@@ -11872,6 +11872,7 @@ html {
   position: relative;
   top: 0;
   margin-top: var(--hm-space-24);
+  margin-top: 0;
   margin-bottom: 0;
 }
 

@@ -1,28 +1,30 @@
-/* "Who you'll be working with" section. Matches the Capabilities section's
-   type scale, rules and spacing so it reads as part of the same system. */
+/* "Who you are working with" section. Uses the same spacing tokens and type
+   sizes as the Capabilities section (design-system.css, capabilities.css), so
+   the two sections line up exactly at every screen size. */
 .hm-team {
   background: #080808;
   color: #eee;
-  padding: 89.6px 40.96px;
+  padding: var(--hm-section-space) var(--hm-gutter);
   font-family: "Q-L", sans-serif;
 }
 
 .hm-team-heading {
-  margin-bottom: 38.4px;
+  margin-bottom: var(--hm-heading-space);
 }
 
 .hm-team-eyebrow {
   font-size: 11px;
-  letter-spacing: 2.2px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
   color: #888;
-  margin-bottom: 18px;
+  margin-bottom: var(--hm-space-16);
 }
 
 .hm-team-heading h2 {
   margin: 0;
-  font-size: 57.6px;
+  font-size: clamp(36px, 4.5vw, 88px);
   line-height: 1.08;
-  letter-spacing: -2.592px;
+  letter-spacing: -0.045em;
   font-weight: 400;
   color: #eee;
 }
@@ -32,14 +34,14 @@
   display: block;
   width: 120px;
   height: 2px;
-  margin-top: 24px;
+  margin-top: var(--hm-space-24);
   background: #d00000;
 }
 
 .hm-team-heading p {
-  margin: 24px 0 10px;
+  margin: var(--hm-space-24) 0 0;
   max-width: 620px;
-  font-size: 15px;
+  font-size: clamp(15px, 1.15vw, 21px);
   line-height: 1.5;
   color: #999;
 }
@@ -47,26 +49,28 @@
 .hm-team-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  column-gap: 51.2px;
-  row-gap: 40px;
+  column-gap: var(--hm-column-gap);
+  row-gap: var(--hm-space-32);
 }
 
 .hm-team-member {
   border-top: 1px solid #444;
-  padding: 24px 24px 32px 0;
+  /* No bottom padding: the section's own padding spaces it from the next
+     section, the same --hm-section-space every other section uses. */
+  padding: var(--hm-space-24) var(--hm-space-24) 0 0;
 }
 
 .hm-team-number {
   display: block;
-  margin-bottom: 24px;
+  margin-bottom: var(--hm-space-24);
   font-size: 12px;
-  letter-spacing: 1.44px;
+  letter-spacing: 0.12em;
   color: #777;
 }
 
 .hm-team-body {
   display: flex;
-  gap: 32px;
+  gap: var(--hm-space-32);
   align-items: flex-start;
 }
 
@@ -82,7 +86,7 @@
 }
 
 .hm-team-copy h3 {
-  margin: 4px 0 10px;
+  margin: 4px 0 var(--hm-space-8);
   font-size: 23.04px;
   line-height: 1.15;
   letter-spacing: -0.576px;
@@ -91,7 +95,7 @@
 }
 
 .hm-team-role {
-  margin: 0 0 18px;
+  margin: 0 0 var(--hm-space-24);
   font-size: 11px;
   letter-spacing: 2.2px;
   text-transform: uppercase;
@@ -106,16 +110,19 @@
 }
 
 .hm-team-bio + .hm-team-bio {
-  margin-top: 12px;
+  margin-top: var(--hm-space-16);
 }
 
 .hm-team-contact {
-  margin: 20px 0 0;
+  margin: var(--hm-space-24) 0 0;
   padding: 0;
   list-style: none;
   font-size: 13px;
-  line-height: 1.9;
+  line-height: 1.4;
   color: #888;
+  display: flex;
+  flex-direction: column;
+  gap: var(--hm-space-8);
 }
 
 .hm-team-contact a {
@@ -129,30 +136,18 @@
   border-bottom-color: #d34b32;
 }
 
+/* Section padding and heading size scale on their own through the tokens and
+   clamp() above, so the smaller screens only change the layout. */
 @media (max-width: 991px) {
-  .hm-team {
-    padding: 72px 28px;
-  }
-  .hm-team-heading h2 {
-    font-size: 44px;
-    letter-spacing: -1.8px;
-  }
   .hm-team-grid {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 600px) {
-  .hm-team {
-    padding: 56px 20px;
-  }
-  .hm-team-heading h2 {
-    font-size: 34px;
-    letter-spacing: -1.2px;
-  }
   .hm-team-body {
     flex-direction: column;
-    gap: 20px;
+    gap: var(--hm-space-24);
   }
   .hm-team-photo {
     width: 100%;

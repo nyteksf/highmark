@@ -12,6 +12,7 @@ import Team from "../components/Team.jsx";
 import Hero from "../components/Hero.jsx";
 import LoadingScreen from "../components/LoadingScreen.jsx";
 import "../styles/hero-sequence.css";
+import "../styles/page-rhythm.css"; // keep last: settles spacing across the page
 
 export default function Home() {
   const sequenceRef = useRef(null);

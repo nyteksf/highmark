@@ -1,0 +1,76 @@
+/* =========================================================================
+   HIGHMARK HOME PAGE: SPACING RHYTHM
+   Loaded last on the home page (imported at the bottom of Home.jsx's imports),
+   so it settles spacing that older rules set inconsistently.
+
+   The rules, using the tokens in design-system.css:
+   1. Every text section gets the same space above and below its content:
+      --hm-section-space (about 90px on a laptop, up to 128px on big screens).
+   2. Rounded panels (the white Benefits panel, the Industries and Solutions
+      cards) sit --hm-gutter apart from each other and from the page edges,
+      so the dark margin around every panel is the same width.
+   3. Inside a section, small gaps come from one scale: 16, 24, 32.
+      16 = eyebrow to heading, 24 = heading to its red rule and rule to text,
+      32 = a closing line set apart from the paragraphs above it.
+   ========================================================================= */
+
+/* --- 1. Sections ------------------------------------------------------- */
+
+/* "Who we are" used the smaller block space (about 51px). */
+#home .wrapper-cta {
+  padding-top: var(--hm-section-space);
+  padding-bottom: var(--hm-section-space);
+}
+
+/* Footer: its thin top rule now sits one section space below the cards,
+   the same break as everywhere else, with 24px from the rule to the
+   "Back to top" row. Before, it was 114px and 28px. */
+#home #inquiries .footer-wrapper {
+  padding-top: var(--hm-section-space);
+}
+#home #inquiries .splitter.footer {
+  margin-top: 0;
+  margin-bottom: var(--hm-space-24);
+}
+
+/* --- 2. Panels --------------------------------------------------------- */
+
+/* Benefits panel: side margins were a fixed 40px; now the page gutter. */
+#home .white-box {
+  margin-left: var(--hm-gutter);
+  margin-right: var(--hm-gutter);
+}
+
+/* Industries / Solutions cards: one gutter below the Benefits panel, one
+   gutter between the two cards, nothing extra under them (the footer's own
+   spacing handles that). */
+#home .pre-footer-wrapper {
+  padding: var(--hm-gutter) var(--hm-gutter) 0;
+}
+#home .flex-prefooter {
+  gap: var(--hm-gutter);
+}
+#home .industries-box,
+#home .surfaces-box {
+  margin: 0;
+}
+@media (min-width: 480px) {
+  #home .industries-box,
+  #home .surfaces-box {
+    flex: 1 1 0;
+    width: auto;
+  }
+}
+
+/* --- 3. Small gaps inside sections ------------------------------------ */
+
+/* Intro: red rule sat 18px under the heading; Capabilities and People use 24. */
+#home .highmark-intro h2::after {
+  margin-top: var(--hm-space-24);
+}
+
+/* Intro: "Because we win when you win." was tucked 16px under the paragraphs,
+   closer than the paragraphs are to each other. Set apart as a closing line. */
+#home .highmark-statement {
+  margin-top: var(--hm-space-32);
+}

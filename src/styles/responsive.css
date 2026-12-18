@@ -244,8 +244,10 @@
    30 to 60px wide and looked lost. These rules give it a larger box. */
 
 /* Tablets upright: a bigger box, centred on the same left column, so the
-   gem grows without pushing the form. */
-@media (min-width: 768px) and (max-width: 991px) {
+   gem grows without pushing the form. Upright only: on a sideways phone
+   the same width range made the gem huge and pushed the form off the
+   right edge. */
+@media (min-width: 768px) and (max-width: 991px) and (orientation: portrait) {
   #inquiries .animation-box {
     overflow: visible;
     justify-content: center;
@@ -287,5 +289,46 @@
   #inquiries .footer-cta .text-block-5 {
     white-space: nowrap;
     letter-spacing: 0.02em;
+  }
+}
+
+/* ---------- Hero gem on upright tablets and phones --------------------- */
+
+/* The hero gem's box was 60% of the screen width tall, so on an upright
+   phone the gem spilled over the pill and covered the "S" of "Services".
+   These sizes make it about as tall as the pill and keep it in the gap
+   between the two words, the same proportion it has on a sideways phone
+   (sideways phones keep their own rule above). */
+@media (max-width: 991px) and (orientation: portrait) {
+  #home .hero-sculpture-stage > .sculpture-3d {
+    height: 36vw;
+  }
+}
+@media (max-width: 767px) and (orientation: portrait) {
+  #home .hero-sculpture-stage > .sculpture-3d {
+    height: 40vw;
+  }
+}
+
+/* ---------- Sideways phones: cards and footer gem ---------------------- */
+
+@media (orientation: landscape) and (max-height: 500px) {
+  /* Industries / Solutions cards were 60% of the screen height, about
+     230px on a sideways phone, so their text ran off the bottom of the
+     card. They now grow to fit their text, never shorter than 380px. */
+  #home .industries-box,
+  #home .surfaces-box {
+    height: auto;
+    min-height: 380px;
+  }
+
+  /* Footer gem: keep it inside its own column so it can't crowd the
+     form. */
+  #inquiries .animation-box {
+    overflow: hidden;
+  }
+  #inquiries .footer-sculpture-stage {
+    width: 100%;
+    max-width: 100%;
   }
 }

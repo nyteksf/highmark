@@ -1,0 +1,64 @@
+/* =========================================================================
+   HIGHMARK INDUSTRY PAGES (IT, HVAC): SPACING RHYTHM
+   Loaded last on the industry pages (imported at the bottom of
+   IndustryDetail.jsx's imports), so it settles spacing that older rules set
+   inconsistently. Uses the tokens in design-system.css.
+
+   The pages already follow one good pattern: long sections are split into
+   blocks by a thin rule, with --hm-block-space (about 51px on a laptop)
+   above the rule and the same below it. Most blocks did that; a few were
+   off. These rules bring the rest into line:
+
+   1. Every ruled divider: --hm-block-space above the rule, the same below.
+   2. Every section ends --hm-section-space (about 90px) below its content,
+      like the home page.
+   3. A button sits 32px under the text above it, as on the home page.
+
+   Some of the older rules use !important (industry-visual-fixes.css) and
+   the IT page sets one gap inline in IndustryIntelligence.jsx, so the
+   matching lines here need !important to take effect.
+   ========================================================================= */
+
+/* --- 1. Ruled dividers ------------------------------------------------- */
+
+/* "Bottom line" row under the history chart: was 32px above, 24px below. */
+.industry-detail .hm-intel-history-close {
+  margin-top: var(--hm-block-space);
+  padding-top: var(--hm-block-space);
+}
+
+/* Closing lines of the buyer section: was 36px (HVAC) and 52px (IT) below
+   the rule, and about 75px above it because the paragraph before it kept its
+   24px bottom margin. */
+.industry-detail .hm-intel-buyer-focus .hm-intel-buyer-close {
+  margin-top: var(--hm-block-space);
+  padding-top: var(--hm-block-space) !important;
+}
+.industry-detail .hm-intel-buyer-copy > p:last-child,
+.industry-detail .hm-intel-buyer-close > p:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Closing line of the positioning section: was 32px below the rule. */
+.industry-detail .hm-intel-position-close {
+  margin-top: var(--hm-block-space);
+  padding-top: var(--hm-block-space);
+}
+
+/* --- 2. Section ends --------------------------------------------------- */
+
+/* Market composition ended about 66px above the dark section; positioning
+   ended 112px above the call to action. Both now match every other section. */
+.industry-detail .hm-intel-opportunities {
+  padding-bottom: var(--hm-section-space);
+}
+.industry-detail .hm-intel-position {
+  padding-bottom: var(--hm-section-space) !important;
+}
+
+/* --- 3. Buttons -------------------------------------------------------- */
+
+/* Call-to-action button: was 30px under the paragraph. */
+.industry-detail .hm-intel-cta a {
+  margin-top: var(--hm-space-32);
+}

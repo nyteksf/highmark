@@ -332,3 +332,38 @@
     max-width: 100%;
   }
 }
+
+/* ---------- Hero gem follows the page on tablets and phones ------------ */
+
+/* On desktop the gem stays on screen as you scroll out of the hero and
+   settles beside the intro text. Smaller screens used to drop that and let
+   it scroll away with the hero. Now it follows the page down the same way
+   and comes to rest in an open band above "Behind every public mission".
+   Home.jsx works out where to stop and sets --sculpture-stop. */
+@media (max-width: 991px) {
+  #home .hero-scroll-sequence > .hero-sculpture-stage {
+    grid-area: 1 / 1 / 3 / 2;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 75svh;
+    margin-bottom: var(--sculpture-stop, 0px);
+  }
+
+  /* The band the gem lands in: the section's usual top space plus room
+     for the gem itself. */
+  #home .hero-scroll-sequence > .highmark-intro {
+    --gem-slot: 36vw;
+    padding-top: calc(var(--hm-section-space) + var(--gem-slot));
+  }
+}
+@media (max-width: 767px) {
+  #home .hero-scroll-sequence > .highmark-intro {
+    --gem-slot: 40vw;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  #home .hero-scroll-sequence > .highmark-intro {
+    --gem-slot: 45svh;
+  }
+}

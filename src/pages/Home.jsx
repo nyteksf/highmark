@@ -42,10 +42,29 @@ export default function Home() {
       return { top, height: bottom - top };
     }
 
+    const stage = sequence.querySelector(".hero-sculpture-stage");
+    const intro = sequence.querySelector(".highmark-intro");
+    const introHeading = intro?.querySelector("h2");
+    const smallScreen = window.matchMedia("(max-width: 991px)");
+
     function align() {
       const r = wordsBox();
       const s = sequence.getBoundingClientRect();
-      sequence.style.setProperty("--sculpture-center", `${r.top - s.top + r.height / 2}px`);
+      const center = r.top - s.top + r.height / 2;
+      sequence.style.setProperty("--sculpture-center", `${center}px`);
+
+      // Tablets and phones: the gem follows the page down out of the hero, as
+      // on desktop, and comes to rest centred in the open band above the
+      // intro heading. The stage is sticky, and its bottom margin decides
+      // where it stops (see responsive.css).
+      let stop = 0;
+      if (smallScreen.matches && stage && intro && introHeading) {
+        const introTop = intro.getBoundingClientRect().top - s.top;
+        const headingTop = introHeading.getBoundingClientRect().top - s.top;
+        const rest = (introTop + headingTop) / 2;
+        stop = Math.max(0, s.height - stage.offsetHeight - rest + center);
+      }
+      sequence.style.setProperty("--sculpture-stop", `${stop}px`);
     }
 
     align();
@@ -53,6 +72,7 @@ export default function Home() {
     const observer = new ResizeObserver(align);
     observer.observe(heading);
     observer.observe(hero);
+    if (intro) observer.observe(intro);
     window.addEventListener("resize", align);
     return () => {
       observer.disconnect();

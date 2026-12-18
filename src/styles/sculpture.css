@@ -1,0 +1,14 @@
+/* The PNG checkmark is only a stand-in for when the 3D gem can't run at all
+   (no WebGL, or the model failed to load). While the gem is still loading, the
+   PNG stays hidden, so it never flashes up on reloads, reopened tabs or
+   scrolling back to the top. Sculpture.jsx sets data-sculpture on the stage to
+   "loading", "ready" or "failed". If JavaScript never runs, the attribute is
+   never set and the PNG shows, which is the right fallback there too. */
+#home .hero-sculpture-stage[data-sculpture] > img.sculpture {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+#home .hero-sculpture-stage[data-sculpture="failed"] > img.sculpture {
+  opacity: 1;
+}

@@ -91,3 +91,24 @@
     animation: none;
   }
 }
+
+/* Shown only if a gem fails outright: the page stays covered, with a way to retry. */
+.hm-loader-retry {
+  margin-top: 22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: #bbb;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(211, 75, 50, 0.7);
+}
+
+.hm-loader-retry:hover,
+.hm-loader-retry:focus-visible {
+  color: #fff;
+  outline: none;
+  border-bottom-color: #d34b32;
+}

@@ -20,9 +20,9 @@ export default function Hero() {
           <div className="left-box-wrap">
             <div className="title-desc-box">
               <div className="title-hero">
-                Federal contracting intelligence
+                Federal business development
                 <br />
-                and strategic business development
+                for HVAC and IT firms
               </div>
               <div className="small-txt-basic hero">
                 We help established businesses that are underperforming

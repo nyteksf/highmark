@@ -2,11 +2,12 @@ import {
   Component,
   Suspense,
   useEffect,
+  useId,
   useMemo,
   useRef,
   useState,
 } from "react";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Canvas, useFrame } from "@react-three/fiber";
 import {
   Bounds,
   Center,
@@ -15,12 +16,39 @@ import {
   useGLTF,
 } from "@react-three/drei";
 import * as THREE from "three";
+import "../styles/sculpture.css";
 
 const MODEL = "/models/checkmark.glb";
 const SPIN = 0.22; // radians per second: one full turn about every 29 seconds
 const SIZE = 1.8; // bigger number = smaller gem on screen
 const GLINT = 1.9; // brightness of the flashes: higher = brighter glints
+const MAX_RESTARTS = 2; // how many times to rebuild the scene if the browser drops it
 useGLTF.preload(MODEL);
+
+// Every gem on the page reports its status here ("loading", "ready" or
+// "failed"). The loading screen reads it and stays up until every gem is ready.
+function report(id, status) {
+  const all = (window.__hmSculptures ||= {});
+  if (status === null) delete all[id];
+  else if (all[id] === status) return;
+  else all[id] = status;
+  window.dispatchEvent(new Event("hm:sculpture-change"));
+}
+
+// Always start a fresh visit at the top of the page. Without this, reopening or
+// reloading a tab can drop the visitor halfway down, past the hero gem.
+if (typeof window !== "undefined" && "scrollRestoration" in window.history) {
+  window.history.scrollRestoration = "manual";
+}
+
+function webglAvailable() {
+  try {
+    const c = document.createElement("canvas");
+    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
 
 // A black room with a few small, hard lights. As the gem turns, individual
 // facets line up with them and flash, then fall back into the dark.
@@ -62,17 +90,21 @@ function Checkmark({ onReady, still }) {
   const model = useMemo(() => scene.clone(true), [scene]);
   const group = useRef();
 
+  // The gem keeps its own clock, so it picks up exactly where it left off after
+  // being paused off screen instead of jumping ahead.
+  const t = useRef(0);
+
   // Ready = the first frame with the gem has actually been drawn.
   const drawn = useRef(false);
-  useFrame((state) => {
+  useFrame((_, delta) => {
     if (!drawn.current) {
       drawn.current = true;
       onReady(true);
     }
     if (!group.current || still) return;
-    const t = state.clock.elapsedTime;
-    group.current.rotation.y = t * SPIN;
-    group.current.rotation.x = Math.sin(t * 0.2) * 0.06;
+    t.current += Math.min(delta, 0.1);
+    group.current.rotation.y = t.current * SPIN;
+    group.current.rotation.x = Math.sin(t.current * 0.2) * 0.06;
   });
 
   return (
@@ -85,7 +117,7 @@ function Checkmark({ onReady, still }) {
   );
 }
 
-// If the model ever fails to load, show nothing and leave the fallback PNG visible.
+// If the model ever fails to load, report it.
 class SculptureBoundary extends Component {
   state = { failed: false };
   static getDerivedStateFromError() {
@@ -93,9 +125,7 @@ class SculptureBoundary extends Component {
   }
   componentDidCatch(err) {
     console.warn("Sculpture failed to load:", err);
-    // Let the loading screen know it can stop waiting.
-    window.__hmSculpture = "failed";
-    window.dispatchEvent(new Event("hm:sculpture-failed"));
+    this.props.onFail();
   }
   render() {
     return this.state.failed ? null : this.props.children;
@@ -103,55 +133,95 @@ class SculptureBoundary extends Component {
 }
 
 export default function Sculpture() {
+  const id = useId();
+  const box = useRef(null);
   const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [onScreen, setOnScreen] = useState(false);
+  const [generation, setGeneration] = useState(0); // bumps to rebuild the scene
+  const restarts = useRef(0);
 
-  // Tell the loading screen once the gem is on screen.
-  useEffect(() => {
-    if (!ready || window.__hmSculpture === "ready") return;
-    window.__hmSculpture = "ready";
-    window.dispatchEvent(new Event("hm:sculpture-ready"));
-  }, [ready]);
   const [still] = useState(
     () =>
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
 
-  // Only run the 3D scene while it's on (or near) the screen. The hero and the
-  // footer are never visible together, so only one copy of the gem is ever
-  // loaded on the graphics card.
-  const box = useRef(null);
-  const [onScreen, setOnScreen] = useState(false);
+  function fail() {
+    setFailed(true);
+  }
+
+  // No WebGL at all (old device, blocked GPU): go straight to the PNG.
+  useEffect(() => {
+    if (!webglAvailable()) fail();
+  }, []);
+
+  // Keep the loading screen informed, and take this gem off the list when it
+  // leaves the page.
+  useEffect(() => {
+    report(id, failed ? "failed" : ready ? "ready" : "loading");
+  }, [id, ready, failed]);
+  useEffect(() => () => report(id, null), [id]);
+
+  // Let the CSS know where things stand. The PNG stand-in only shows on
+  // "failed"; while loading, the space stays dark instead of flashing the PNG.
+  useEffect(() => {
+    const stage = box.current?.parentElement;
+    if (!stage) return;
+    stage.dataset.sculpture = failed ? "failed" : ready ? "ready" : "loading";
+  }, [ready, failed]);
+
+  // Every gem is built right away, behind the loading screen, and then kept.
+  // Off screen it only draws when something changes (which is never, once it's
+  // built); on screen it animates. Nothing is ever torn down by scrolling.
   useEffect(() => {
     const el = box.current;
     if (!el) return;
     const io = new IntersectionObserver(
-      ([entry]) => {
-        setOnScreen(entry.isIntersecting);
-        if (!entry.isIntersecting) setReady(false);
-      },
-      { rootMargin: "200px 0px" },
+      ([entry]) => setOnScreen(entry.isIntersecting),
+      { rootMargin: "100% 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
+  // If the browser drops the 3D context (it can, for background tabs or when
+  // the graphics card is busy), rebuild the scene. Reporting "loading" brings
+  // the loading screen back until it's rebuilt. After MAX_RESTARTS it reports
+  // "failed".
+  function watchContext({ gl }) {
+    gl.toneMapping = THREE.ACESFilmicToneMapping;
+    gl.toneMappingExposure = 0.9;
+    gl.domElement.addEventListener(
+      "webglcontextlost",
+      (e) => {
+        e.preventDefault();
+        if (restarts.current >= MAX_RESTARTS) {
+          fail();
+          return;
+        }
+        restarts.current += 1;
+        setReady(false);
+        setGeneration((g) => g + 1);
+      },
+      { once: true },
+    );
+  }
+
   return (
     <div
       ref={box}
-      className={`sculpture-3d${ready ? " is-ready" : ""}`}
+      className={`sculpture-3d${ready && !failed ? " is-ready" : ""}`}
       aria-hidden="true"
     >
-      {onScreen && (
-        <SculptureBoundary>
+      {!failed && (
+        <SculptureBoundary key={generation} onFail={fail}>
           <Canvas
+            frameloop={onScreen ? "always" : "demand"}
             dpr={[1, 1.5]}
             gl={{ antialias: true, alpha: true }}
             camera={{ position: [0, 0, 6], fov: 30 }}
-            onCreated={({ gl }) => {
-              gl.toneMapping = THREE.ACESFilmicToneMapping;
-              gl.toneMappingExposure = 0.9;
-            }}
+            onCreated={watchContext}
           >
             <GlintRoom />
             <spotLight

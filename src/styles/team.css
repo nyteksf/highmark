@@ -78,6 +78,7 @@
   filter: grayscale(1) contrast(1.05);
   background: #1a1a1a;
   display: block;
+  border: 1px solid #444;
 }
 
 .hm-team-copy h3 {
@@ -129,19 +130,38 @@
 }
 
 @media (max-width: 991px) {
-  .hm-team { padding: 72px 28px; }
-  .hm-team-heading h2 { font-size: 44px; letter-spacing: -1.8px; }
-  .hm-team-grid { grid-template-columns: 1fr; }
+  .hm-team {
+    padding: 72px 28px;
+  }
+  .hm-team-heading h2 {
+    font-size: 44px;
+    letter-spacing: -1.8px;
+  }
+  .hm-team-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 600px) {
-  .hm-team { padding: 56px 20px; }
-  .hm-team-heading h2 { font-size: 34px; letter-spacing: -1.2px; }
-  .hm-team-body { flex-direction: column; gap: 20px; }
-  .hm-team-photo { width: 100%; max-width: 320px; }
-  .hm-team-member { padding-right: 0; }
+  .hm-team {
+    padding: 56px 20px;
+  }
+  .hm-team-heading h2 {
+    font-size: 34px;
+    letter-spacing: -1.2px;
+  }
+  .hm-team-body {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .hm-team-photo {
+    width: 100%;
+    max-width: 320px;
+  }
+  .hm-team-member {
+    padding-right: 0;
+  }
 }
-
 
 /* ---------- Hover and focus effects ---------- */
 
@@ -189,18 +209,28 @@
 /* Contact links: the underline wipes in from the left. */
 .hm-team-contact a {
   border-bottom: none;
-  background-image: linear-gradient(#d34b32, #d34b32), linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.22));
-  background-size: 0% 1px, 100% 1px;
-  background-position: 0 100%, 0 100%;
+  background-image:
+    linear-gradient(#d34b32, #d34b32),
+    linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.22));
+  background-size:
+    0% 1px,
+    100% 1px;
+  background-position:
+    0 100%,
+    0 100%;
   background-repeat: no-repeat;
   padding-bottom: 2px;
-  transition: background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+  transition:
+    background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.3s ease;
 }
 
 .hm-team-contact a:hover,
 .hm-team-contact a:focus-visible {
   color: #fff;
-  background-size: 100% 1px, 100% 1px;
+  background-size:
+    100% 1px,
+    100% 1px;
   outline: none;
 }
 
@@ -250,5 +280,4 @@
   .hm-team-contact a {
     transition: none;
   }
-
 }

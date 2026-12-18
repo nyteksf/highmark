@@ -32,11 +32,11 @@ const TEAM = [
   },
   {
     name: "Israell Isaac",
-    role: "Partner",
+    role: "Partner, Client Relations",
     bio: [
-      "Two or three lines on his background and what he handles for clients.",
+      "Israell is the first person most clients, just like yourself, get to talk to at Highmark. He handles new inquiries and most day-to-day questions, so nothing waits on a callback, and he makes sure every request is seen same day. He's finishing training across Highmark's research and pricing work as the firm grows. He's fluent in English and French, works from Montreal, and he is a musician outside the office.",
     ],
-    photo: null,
+    photo: "/images/israellportrait2.png",
     email: "israell@highmarkservice.com",
     phone: "(666) 123-4567",
     location: "Montreal (Quebec, Canada)",

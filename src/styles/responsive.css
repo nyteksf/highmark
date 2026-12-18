@@ -1,0 +1,238 @@
+/* =========================================================================
+   HIGHMARK: SMALL-SCREEN LAYOUT (tablets and phones, upright and sideways)
+   Imported last in App.jsx so it applies to every page and wins over the
+   older rules it corrects.
+
+   Breakpoints used here (the same ones the rest of the site already uses):
+     992px to 1279px  small laptops and tablets held sideways (iPad landscape)
+     991px and below  tablets upright and large phones sideways: menu button
+     767px and below  phones, upright or sideways
+     479px and below  phones held upright
+     sideways phones  (orientation: landscape) and (max-height: 500px)
+
+   Why so much of this is about text size: the original template sizes most
+   text from the screen width (1vw), so text that looks right on a laptop
+   shrinks to 4 to 9px on a phone or tablet. The rules below set a floor.
+   ========================================================================= */
+
+/* ---------- Every size ------------------------------------------------- */
+
+/* Home intro heading had a fixed 860px width, wider than any phone or
+   tablet, which made the whole page scroll sideways below about 900px. */
+#home .highmark-intro h2 {
+  width: auto;
+  max-width: 860px;
+}
+
+/* Industry pages, "Discover your competitive..." button: its text took the
+   template's screen-width size, about 4px on a phone. */
+.industry-detail .hm-intel-cta a {
+  font-size: clamp(13px, 1vw, 16px);
+}
+
+/* Industry pages, carousel tabs ("Market data" etc.): 10px is hard to read
+   and hard to tap. */
+.industry-detail .hm-intel-tabs button {
+  font-size: 12px;
+}
+
+/* ---------- 1279px and below ------------------------------------------- */
+
+@media (max-width: 1279px) {
+  /* Home intro heading: its line breaks are placed for a wide screen and
+     stranded one word ("mission") on its own line on anything narrower.
+     Below 1280px the heading wraps naturally instead (SubHero.jsx marks
+     those breaks). */
+  #home .highmark-intro h2 br.hm-br-wide {
+    display: none;
+  }
+}
+
+/* ---------- 992px to 1279px: small laptops, tablets sideways ----------- */
+
+@media (min-width: 992px) and (max-width: 1279px) {
+  /* Freeze the template's text scale at its 1280px size so body text,
+     buttons and footer links stop shrinking (they were 8 to 9px at 1024).
+     Headings set in vw keep scaling as before. */
+  body {
+    font-size: 12.8px;
+  }
+
+  /* The nav would no longer fit at that size, so it gets its own compact
+     size: 10px text instead of 7.7px, a little less padding. */
+  .header .header-link {
+    font-size: 10px;
+    padding-left: 11px;
+    padding-right: 11px;
+  }
+}
+
+/* ---------- 991px and below: tablets upright, phones sideways ---------- */
+
+@media (max-width: 991px) {
+  /* Navigation: show only the Menu button. Before, tablets upright and
+     phones sideways showed the full row of nav buttons AND the Menu
+     button. */
+  .header .rg-flex {
+    display: none !important;
+  }
+
+  /* Menu button and its panel: site font, a proper tap size (44px rows),
+     full width under the header instead of a small box in the corner. */
+  .static-menu {
+    margin-left: auto;
+    font-family: "Q-R", sans-serif !important;
+    font-size: 15px !important;
+    letter-spacing: 0.04em;
+  }
+  .static-menu summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid #777;
+    border-radius: 5px;
+    background: #050505;
+    color: #fff;
+  }
+  .static-menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .static-menu[open] summary {
+    border-color: #fff;
+  }
+  .static-menu nav {
+    position: absolute;
+    left: var(--hm-gutter);
+    right: var(--hm-gutter);
+    top: calc(100% + 8px);
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 20px;
+    background: #0b0b0b;
+    border: 1px solid #333;
+    border-radius: 8px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+    max-height: calc(100svh - 96px);
+    overflow-y: auto;
+  }
+  .static-menu nav a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    border-bottom: 1px solid #222;
+    color: #eee;
+    font-size: 17px;
+    text-decoration: none;
+  }
+  .static-menu nav a:last-child {
+    border-bottom: 0;
+  }
+  .static-menu nav a.active {
+    color: #d34b32;
+  }
+
+  /* Home hero: "Gov't." and "Services" were squeezed down to "G" and "S"
+     by a leftover letter-spacing of -120em. Normal spacing restored. */
+  .home-hero .h1.hero-home {
+    letter-spacing: -0.02em !important;
+  }
+
+  /* Home hero text and button: readable floor on tablets. */
+  .home-hero .small-txt-basic.hero {
+    font-size: 14px;
+  }
+  .home-hero .hero-cta .text-block-3 {
+    font-size: 13px;
+  }
+
+  /* Industry pages, history chart: dollar figures and years were 9px. */
+  .industry-detail .hm-intel-column strong,
+  .industry-detail .hm-intel-column span {
+    font-size: 10px;
+  }
+
+  /* "Who we are": the "Right now..." line and its box were sized from the
+     tiny template scale (about 6px on a phone). */
+  #home .ch-box {
+    width: auto;
+    max-width: 52ch;
+    font-size: 16px;
+  }
+  #home .ch-box .text-block {
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  #home .cta-section .text-block-3,
+  #home .cta-section .text-block-4 {
+    font-size: 13px;
+  }
+
+}
+
+/* ---------- 768px to 991px: tablets upright ---------------------------- */
+
+@media (min-width: 768px) and (max-width: 991px) {
+  /* Footer links, "Back to top" and the copyright line were about 11px. */
+  .footer-link,
+  .text-block-6 {
+    font-size: 13px;
+  }
+}
+
+/* ---------- 767px and below: phones ------------------------------------ */
+
+@media (max-width: 767px) {
+  /* Home hero button: "Explore capabilities" wrapped onto two lines. */
+  .home-hero .hero-cta .text-block-3 {
+    white-space: nowrap;
+    letter-spacing: 0.04em;
+  }
+
+  /* Industry pages: the intro paragraph was capped at 75 characters of the
+     template's tiny base size, which made it a narrow strip about 180px
+     wide on a phone. */
+  .industry-detail .hm-intel-intro {
+    max-width: none;
+  }
+
+  /* Home hero words: a bit larger on phones so they read as a headline. */
+  .home-hero .h1.hero-home {
+    font-size: 9vw;
+  }
+}
+
+/* ---------- Phones held sideways --------------------------------------- */
+
+@media (orientation: landscape) and (max-height: 500px) {
+  /* Home hero: "Gov't." and "Services" filled the whole short screen. */
+  .home-hero .h1.hero-home {
+    font-size: 6vw;
+  }
+  .home-hero .headings-middle {
+    padding-top: 3vw;
+    padding-bottom: 3vw;
+  }
+
+  /* The 3D gem was sized from the screen width (60vw), taller than a
+     sideways phone. */
+  #home .hero-sculpture-stage > .sculpture-3d {
+    height: 80svh;
+  }
+
+  /* Menu panel: two columns so all eight links fit a short screen. */
+  .static-menu nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+    max-height: calc(100svh - 72px);
+  }
+  .static-menu nav a {
+    min-height: 44px;
+  }
+  .static-menu nav a:nth-last-child(2) {
+    border-bottom: 0;
+  }
+}

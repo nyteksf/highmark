@@ -3,10 +3,10 @@ export default function SubHero() {
     <section className="highmark-intro" id="introduction">
       <div className="highmark-intro-content">
         <h2>
-          Behind every public mission
-          <br />
-          is an opportunity to deliver
-          <br />
+          Behind every public mission{" "}
+          <br className="hm-br-wide" />
+          is an opportunity to deliver{" "}
+          <br className="hm-br-wide" />
           something essential.
         </h2>
 

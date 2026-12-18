@@ -8,6 +8,7 @@ import Solutions from "./pages/Solutions.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
 import "./styles/highmark.css";
+import "./styles/responsive.css"; // keep last: tablet and phone layout fixes
 
 function RouteScroll() {
   const { pathname, hash, key } = useLocation();

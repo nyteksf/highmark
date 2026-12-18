@@ -11,7 +11,7 @@ const PLACEHOLDER =
 
 const HEADING = {
   eyebrow: "HIGHMARK / PEOPLE",
-  title: "Who you'll be working with.",
+  title: "Who you are working with.",
   intro:
     "Highmark is a two-person firm. Every client works with both of us directly, and we've got your back from the first market review to the final proposal.",
 };

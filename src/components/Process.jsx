@@ -2,9 +2,9 @@ import { useLayoutEffect, useRef } from "react";
 
 const benefits = [
   {
-    title: "Growth without overhead",
+    title: "Your team stays on the work",
     description:
-      "Develop a federal sales channel without the expense and commitment of building an internal business development department.",
+      "Develop a federal sales channel while keeping your own team focused on existing customers, service delivery and day-to-day operations.",
   },
   {
     title: "A credible federal presence",
@@ -14,22 +14,22 @@ const benefits = [
   {
     title: "Greater market visibility",
     description:
-      "Know where to look, which agencies buy what you sell, how they procure it and which upcoming requirements deserve your attention. Opportunity begins well before a solicitation appears.",
+      "Know which agencies buy what you sell, how they procure it and which contracts are approaching recompete, often months before a solicitation is published.",
   },
   {
     title: "Early competitive positioning",
     description:
-      "Identify relevant government decision-makers and engage through appropriate procurement channels, Sources Sought notices and industry events. Your bid should not be the government's first introduction to your business.",
+      "Identify relevant government decision-makers and engage through appropriate procurement channels, Sources Sought notices and industry events. Those responses feed the market research a contracting officer relies on. If it shows a reasonable expectation of competitive offers from at least two qualified small businesses at fair market prices, the contract is generally set aside for small businesses. If it doesn't, you may find yourself bidding against firms many times your size.",
   },
   {
     title: "Intelligent pricing and pursuit",
     description:
-      "Know what to pursue, what to decline and how to price competitively. Make decisions informed by historical awards, incumbent analysis, competitive conditions and your own operating costs. Winning at the expense of profitability is not a winning strategy.",
+      "Know what to pursue, what to decline and how to price competitively. Make decisions informed by historical awards, incumbent analysis, competitive conditions and your own operating costs.",
   },
   {
     title: "Cumulative competitive advantage",
     description:
-      "Every pursuit should leave your business better informed, better connected and better positioned for the next. Build upon each engagement and contract award to pursue larger, more profitable opportunities over time.",
+      "Every contract you perform adds to the past performance record evaluators weigh on the next award. Build that record deliberately, and each award becomes the qualification for a larger, more complex one.",
   },
 ];
 

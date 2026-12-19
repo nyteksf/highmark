@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 export default function About() {
   return (
     <section className="cta-section" id="about">
@@ -22,17 +24,19 @@ export default function About() {
           <div className="percentage">
             <div className="ch-box">
               <div className="text-block">
-                Right now, your very first or next federal opportunity may be
-                closer within reach than assumed. See for yourself.
+                Your first or next federal opportunity may be closer than you
+                think. See how much the government spends in your industry,
+                which agencies buy your services and how awards are distributed
+                among competing firms today.
               </div>
             </div>
 
-            <a
+            <Link
               className="button-cta border_not_fill w-inline-block"
-              href="#capabilities"
+              to="/industries"
             >
               <div className="txt-box">
-                <div className="text-block-4">Explore capabilities</div>
+                <div className="text-block-4">Explore your industry with us</div>
               </div>
 
               <div className="arrow-box">
@@ -42,7 +46,7 @@ export default function About() {
                   src="/images/b773f4789d1d.svg"
                 />
               </div>
-            </a>
+            </Link>
           </div>
         </div>
       </div>

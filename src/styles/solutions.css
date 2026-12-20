@@ -1,0 +1,119 @@
+/* =========================================
+   HIGHMARK — SOLUTIONS
+   Uses the Industries page shell (industries.css) for the background,
+   label, intro and inquiry prompt. This file styles the three paths.
+   ========================================= */
+
+.solution-paths {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each path: title on the left, explanation on the right, a rule above */
+.solution-path {
+  display: grid;
+  grid-template-columns: 42% minmax(0, 1fr);
+  gap: var(--hm-column-gap);
+  padding: var(--hm-block-space) 0;
+  border-top: 1px solid #333;
+}
+
+.solution-path-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.solution-num {
+  flex: 0 0 auto;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  color: #d34b32;
+}
+
+.solution-path-head h2 {
+  margin: 0;
+  font-size: clamp(26px, 2.4vw, 40px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: #eee;
+}
+
+/* The site's base font size scales with the window, so set one here;
+   otherwise the 64ch line length would shrink with it */
+.solution-path-body {
+  max-width: 64ch;
+  font-size: 16px;
+}
+
+.solution-path-body p {
+  margin: 0 0 1.1em;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #a8a8a8;
+}
+
+.solution-path-body .solution-lead {
+  font-size: clamp(18px, 1.3vw, 21px);
+  line-height: 1.5;
+  color: #ddd;
+}
+
+/* "This sounds like us" — outlined like the nav buttons */
+.solutions-page .solution-path-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 12px 18px;
+  border: 1px solid #555;
+  border-radius: 4px;
+  background: transparent;
+  color: #ddd;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    border-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.solutions-page .solution-path-button:hover,
+.solutions-page .solution-path-button:focus-visible {
+  border-color: #d34b32;
+  color: #fff;
+  outline: none;
+}
+
+/* "How it starts": same grid, one paragraph */
+.solution-start .solution-lead {
+  margin-bottom: 0;
+}
+
+/* The Industries prompt has no rule above it there; here it follows a
+   section, so it gets one */
+.solutions-page .industry-index-cta {
+  margin-top: 0;
+  padding-top: var(--hm-block-space);
+  border-top: 1px solid #333;
+}
+
+@media (max-width: 991px) {
+  .solution-path {
+    grid-template-columns: 1fr;
+    gap: var(--hm-space-24);
+  }
+}
+
+@media (max-width: 767px) {
+  .solution-path-head {
+    gap: 12px;
+  }
+
+  .solutions-page .solution-path-button {
+    width: 100%;
+    justify-content: center;
+  }
+}

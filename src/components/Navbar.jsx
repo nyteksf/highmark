@@ -32,9 +32,12 @@ export default function Navbar() {
 
   const sectionClass = (hash) => location.pathname === "/" && location.hash === hash ? " is-active" : "";
   // Home and the IT/HVAC pages have their own inquiry footer, and the
-  // Industries page has a compact inquiry prompt, so Inquiries scrolls there
-  // instead of leaving the page. Elsewhere it goes home.
-  const hasFooter = location.pathname === "/" || location.pathname.startsWith("/industries");
+  // Industries and Solutions pages have a compact inquiry prompt, so
+  // Inquiries scrolls there instead of leaving the page. Elsewhere it goes home.
+  const hasFooter =
+    location.pathname === "/" ||
+    location.pathname.startsWith("/industries") ||
+    location.pathname === "/solutions";
   const inquiriesTo = hasFooter ? `${location.pathname}#inquiries` : "/#inquiries";
   const inquiriesClass = hasFooter && location.hash === "#inquiries" ? " is-active" : "";
   const pageClass = ({ isActive }) => `header-link w-inline-block${isActive ? " is-active" : ""}`;
@@ -61,9 +64,9 @@ export default function Navbar() {
                   <div>Capabilities</div>
                 </div>
               </Link>
-              <Link className={`header-link surf-link w-inline-block${sectionClass("#process")}`} to="/#process">
+              <Link className={`header-link surf-link w-inline-block${location.pathname === "/solutions" ? " is-active" : ""}`} to="/solutions">
                 <div className="dropdown-menu surf">
-                  <div>Benefits</div>
+                  <div>Solutions</div>
                 </div>
               </Link>
             </div>
@@ -94,6 +97,7 @@ export default function Navbar() {
             <summary>Menu</summary>
             <nav aria-label="Mobile navigation">
               <Link to="/#capabilities">Capabilities</Link>
+              <NavLink to="/solutions" end>Solutions</NavLink>
               <Link to="/#process">Benefits</Link>
               <NavLink to="/industries" end>Industries</NavLink>
               <NavLink to="/industries/it" end>IT</NavLink>

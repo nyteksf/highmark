@@ -42,6 +42,7 @@ export default function Footer() {
                   <Link className="footer-link" to="/industries/hvac">HVAC</Link>
                 </div>
                 <div className="second-menu-footer">
+                  <Link className="footer-link" to="/solutions">Solutions</Link>
                   <Link className="footer-link" to="/#process">Benefits</Link>
                   <Link className="footer-link" to="/#about">About</Link>
                   <Link className="footer-link" to={inquiriesTo}>Inquiries</Link>

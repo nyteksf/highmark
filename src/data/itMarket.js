@@ -89,4 +89,18 @@ export const itMarket = {
     potential: 5.49,
     end: 2030,
   },
+
+  // Industries page and homepage IT card: small firms winning set-aside IT
+  // services work (NAICS 541511, 541512, 541513, 541519).
+  // Small-business set-aside types counted: small business (total and partial),
+  // 8(a) competed and sole source, HUBZone, SDVOSB, WOSB/EDWOSB, veteran and
+  // related small-business set-asides. Method: USAspending API,
+  // spending_by_category/recipient, contract award types A-D, FY2025-FY2026
+  // (Oct. 1, 2024 to Sept. 30, 2026), all obligations in the period, totaled
+  // per firm. Retrieved Dec. 19, 2026. FY2026 is preliminary.
+  setAsideFirms: {
+    firms: 2593,
+    bottomHalfSharePct: 1.9,
+    medianPerFirm: 1732301,
+  },
 };

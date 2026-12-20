@@ -10,16 +10,15 @@ import "../styles/industries.css";
 // One hard number per industry, shown under its name. Keys must match each
 // industry's `id` in src/data/industries.js. Leave a key out to show no line.
 //
-// SOURCE NOT YET RECORDED: the firm counts (1,233 and 1,417), the IT
-// bottom-half share (about 3%) and the HVAC median ($107,000) need their
-// USAspending query written down in itMarket.js / hvacIntelligence.js, like
-// the rest of the data, before launch. The offer figures in the last sentences
-// are documented there (competition.medianOffers, threeOrFewerShare).
+// Sources: firm counts, the IT bottom-half share and the HVAC median are
+// setAsideFirms in src/data/itMarket.js and src/data/hvacIntelligence.js,
+// with the query method written there. The offer figures in the last
+// sentences are competition.medianOffers / threeOrFewerShare in the same files.
 // The homepage IT/HVAC cards (components/Services.jsx) repeat the first
 // sentence of each; update both together.
 const STATS = {
-  it: "1,233 small firms won set-aside IT services contracts in FY2025 and FY2026, and the bottom half of them shared about 3% of the money. Every one of them qualified for the set-aside, so the certification didn't separate them. And most competed IT awards drew three offers or fewer, so a well-prepared bid faces a small field.",
-  hvac: "1,417 small firms won set-aside HVAC contracts in FY2025 and FY2026, and half of them won less than $107,000 across both years. The median competed HVAC award drew just three offers. These are small fields, where a well-prepared bid stands out.",
+  it: "2,593 small firms won set-aside IT services contracts in FY2025 and FY2026, and the bottom half of them shared less than 2% of the money. Every one of them qualified for the set-aside, so the certification didn't separate them. And most competed IT awards drew three offers or fewer, so a well-prepared bid faces a small field.",
+  hvac: "1,403 small firms won set-aside HVAC contracts in FY2025 and FY2026, and half of them won less than $93,000 across both years. The median competed HVAC award drew just three offers. These are small fields, where a well-prepared bid stands out.",
 };
 
 export default function Industries() {
@@ -48,10 +47,10 @@ export default function Industries() {
           </Link>
         </div>
 
-        <p className="industry-intro">
+        <h1 className="industry-intro">
           <span>Federal contracts go to the firms that know how their own market buys.</span>{" "}
           <span>Highmark works in two: information technology, and HVAC &amp; mechanical.</span>
-        </p>
+        </h1>
 
         <div className="industry-index-grid">
           <div className="industry-image-stage">
@@ -59,7 +58,7 @@ export default function Industries() {
               <img
                 key={industry.id}
                 src={industry.image}
-                alt={industry.id}
+                alt=""
                 className={`industry-preview ${
                   activeIndustry === index ? "active" : ""
                 }`}
@@ -104,6 +103,9 @@ export default function Industries() {
             <p className="industry-cta-text">
               Tell us about your business and where you'd like to take it.
             </p>
+            <Link className="industry-cta-link" to="/solutions">
+              Or find your starting point <span aria-hidden="true">↗</span>
+            </Link>
           </div>
           <button
             ref={startRef}

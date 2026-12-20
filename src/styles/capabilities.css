@@ -232,3 +232,20 @@
 .highmark-intro-content p {
   width: 850px;
 }
+
+/* "Find your starting point" link to the Solutions page */
+.capabilities-link {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 14px;
+  color: #ddd;
+  text-decoration: underline;
+  text-decoration-color: rgba(211, 75, 50, 0.7);
+  text-underline-offset: 4px;
+  transition: color 0.3s ease;
+}
+
+.capabilities-link:hover,
+.capabilities-link:focus-visible {
+  color: #fff;
+}

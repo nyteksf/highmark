@@ -705,21 +705,19 @@ export default function HvacIntelligence({ industry }) {
           Different results.
         </h2>
         <div className="hm-intel-position-grid">
-          {/* SOURCE NOT YET RECORDED: the SDVOSB figures below (262 firms,
-              $14.6M to $29.4M for the top five, $282,000 median) need their
-              USAspending query written down in data/hvacIntelligence.js before
-              launch, like the rest of this page's data. */}
           <div className="hm-intel-position-lead">
             <p>
               Public contract records tell the story plainly. In FY2025 and
-              FY2026, 262 different firms in total won federal HVAC and
+              FY2026, {d.sdvosb.firms} different firms in total won federal HVAC and
               mechanical contracts set aside for service-disabled veteran-owned
               small businesses. On paper, many of those firms look nearly
               interchangeable: doing the same kind of work, having the same
               certifications, the same size standard, competing for the same
               set-asides. Yet their federal results couldn't be more different.
-              The top five each won between $14.6 million and $29.4 million in
-              new awards. Around half, conversely, had won less than $282,000.
+              The top five each won between ${d.sdvosb.top5LowM.toFixed(1)}{" "}
+              million and ${d.sdvosb.top5HighM.toFixed(1)} million in new awards.
+              Around half, conversely, had won less than $
+              {d.sdvosb.medianPerFirm.toLocaleString()}.
               And those are only the firms that won anything at all. According
               to{" "}
               <a

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "../styles/capabilities.css";
 
 const capabilities = [
@@ -132,6 +133,10 @@ export default function Capabilities() {
           Strategic federal business development. From market discovery to
           proposal submission.
         </p>
+
+        <Link className="capabilities-link" to="/solutions">
+          Find your starting point <span aria-hidden="true">↗</span>
+        </Link>
       </div>
 
       <div className="capabilities-grid">

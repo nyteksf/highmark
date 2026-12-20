@@ -6,7 +6,8 @@ import "../styles/footer-inquiry.css";
 // Its styles are scoped to #inquiries, so render it inside an element with
 // that id.
 //
-// Open it through the ref: ref.current.open(). Pass `email` and
+// Open it through the ref: ref.current.open(). To open it with an experience
+// option already chosen, pass it: ref.current.open({ experience: "..." }). Pass `email` and
 // `onEmailChange` to share an email field that sits outside the dialog (the
 // footer's email-first box); leave them out and the dialog keeps its own.
 // `returnFocusRef` is the button focus goes back to when the dialog closes.
@@ -22,6 +23,7 @@ export default function InquiryDialog({ ref, email, onEmailChange, returnFocusRe
   const setEmailValue = onEmailChange ?? setOwnEmail;
 
   const [status, setStatus] = useState("");
+  const [experience, setExperience] = useState("");
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -40,10 +42,11 @@ export default function InquiryDialog({ ref, email, onEmailChange, returnFocusRe
   }, []);
 
   useImperativeHandle(ref, () => ({
-    open() {
+    open({ experience: preset = "" } = {}) {
       setStatus("");
       setFailed(false);
       setSent(false);
+      setExperience(preset);
       dialogRef.current.showModal();
     },
   }));
@@ -82,6 +85,7 @@ export default function InquiryDialog({ ref, email, onEmailChange, returnFocusRe
       if (!response.ok || !result.success) throw new Error(result.message || "Submission failed");
       form.reset();
       setEmailValue("");
+      setExperience("");
       setSent(true);
     } catch {
       setFailed(true);
@@ -123,7 +127,7 @@ export default function InquiryDialog({ ref, email, onEmailChange, returnFocusRe
             <input name="industry" required />
           )}</label>
         </div>
-        <label>Federal contracting experience<select name="experience" required defaultValue=""><option value="" disabled>Select your experience</option><option>Exploring federal contracting</option><option>Registered or bidding, but underperforming</option><option>Established contractor seeking growth</option></select></label>
+        <label>Federal contracting experience<select name="experience" required value={experience} onChange={(e) => setExperience(e.target.value)}><option value="" disabled>Select your experience</option><option>Exploring federal contracting</option><option>Registered or bidding, but underperforming</option><option>Established contractor seeking growth</option></select></label>
         <label>What would you like to achieve? (Optional)<textarea name="objectives" rows={3} aria-describedby="inquiry-note" /></label>
         <p className="inquiry-note" id="inquiry-note">We use your details only to respond to your inquiry. Please don't include confidential or procurement-sensitive information.</p>
         <button className="inquiry-submit" type="submit" disabled={sending}>{sending ? "Submitting…" : "Send inquiry"}<span aria-hidden="true">↗</span></button>

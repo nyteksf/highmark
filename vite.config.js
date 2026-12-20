@@ -36,6 +36,12 @@ const PAGES = {
     description:
       'Federal market intelligence for IT and HVAC & mechanical firms: who buys, how they buy, and where small businesses win.',
   },
+  '/solutions': {
+    gem: false,
+    title: 'Solutions | Highmark Government Services',
+    description:
+      "Where Highmark starts depends on your firm's federal history: no awards yet, bidding without winning enough, or winning steadily and ready for larger contracts.",
+  },
   '/industries/it': {
     title: 'Information Technology | Highmark Government Services',
     description:

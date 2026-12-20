@@ -141,4 +141,31 @@ export const hvacIntelligence = {
     ["Nevada", 12.66, 99],
     ["Utah", 2.87, 96],
   ],
+
+  // Industries page and homepage HVAC card: small firms winning set-aside
+  // work under NAICS 238220 (plumbing, heating and air-conditioning).
+  // Small-business set-aside types counted: small business (total and partial),
+  // 8(a) competed and sole source, HUBZone, SDVOSB, WOSB/EDWOSB, veteran and
+  // related small-business set-asides. Method: USAspending API,
+  // spending_by_category/recipient, contract award types A-D, FY2025-FY2026
+  // (Oct. 1, 2024 to Sept. 30, 2026), all obligations in the period, totaled
+  // per firm. Retrieved Dec. 19, 2026. FY2026 is preliminary.
+  setAsideFirms: {
+    firms: 1403,
+    bottomHalfSharePct: 2.2,
+    medianPerFirm: 93190,
+  },
+
+  // "Same certification. Same program. Different results." section:
+  // firms winning new SDVOSB set-aside awards (set-aside codes SDVOSBC and
+  // SDVOSBS) under NAICS 238220. Method: USAspending API, spending_by_award,
+  // contract award types A-D, awards with a start date in FY2025-FY2026,
+  // each award's obligations to date, totaled per firm (by UEI). Retrieved
+  // Dec. 19, 2026.
+  sdvosb: {
+    firms: 239,
+    top5LowM: 16.1,
+    top5HighM: 36.1,
+    medianPerFirm: 312000,
+  },
 };

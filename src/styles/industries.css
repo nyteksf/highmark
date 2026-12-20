@@ -601,3 +601,19 @@
     width: 100%;
   }
 }
+
+/* "Or find your starting point" link to the Solutions page */
+.industry-cta-link {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 14px;
+  color: #ccc;
+  text-decoration: underline;
+  text-decoration-color: rgba(211, 75, 50, 0.7);
+  text-underline-offset: 4px;
+}
+
+.industry-cta-link:hover,
+.industry-cta-link:focus-visible {
+  color: #fff;
+}

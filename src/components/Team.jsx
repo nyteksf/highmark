@@ -14,7 +14,7 @@ const HEADING = {
   eyebrow: "HIGHMARK / PEOPLE",
   title: "Who you are working with.",
   intro:
-    "Highmark is a two-person firm. Every client works with both of us directly, and we've got your back from the first market review to the final proposal.",
+    "Highmark is a two-person firm. Every client works with both of us directly, and we've got your back from the first market review through to the final proposal.",
 };
 
 const TEAM = [

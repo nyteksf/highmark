@@ -1,10 +1,11 @@
 import { useLayoutEffect } from "react";
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 
 import Home from "./pages/Home.jsx";
 import Industries from "./pages/Industries.jsx";
 import IndustryDetail from "./pages/IndustryDetail.jsx";
 import NotFound from "./pages/NotFound.jsx";
+import Solutions from "./pages/Solutions.jsx";
 
 import "./styles/highmark.css";
 import "./styles/responsive.css"; // keep last: tablet and phone layout fixes
@@ -37,10 +38,7 @@ export default function App() {
 
         <Route path="/industries/:industry" element={<IndustryDetail />} />
 
-        {/* Solutions page isn't built yet. pages/Solutions.jsx and the
-            interchange image are kept for when it is; until then the old
-            address goes to Industries. */}
-        <Route path="/solutions" element={<Navigate to="/industries" replace />} />
+        <Route path="/solutions" element={<Solutions />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>

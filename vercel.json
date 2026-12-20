@@ -1,3 +1,21 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/industries",
+      "destination": "/industries/index.html"
+    },
+    {
+      "source": "/industries/:slug(it|hvac)",
+      "destination": "/industries/:slug/index.html"
+    },
+    {
+      "source": "/solutions",
+      "destination": "/solutions/index.html"
+    }
+  ]
 }

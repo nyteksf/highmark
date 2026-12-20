@@ -4,10 +4,10 @@ export default function Facilities() {
       <div className="wrapper-special">
         <div className="filled-heading">
           <div className="heading_wrap">
-            <h1 className="split-lines">
+            <h2 className="split-lines">
               A federal business development department without the overhead of
               one.
-            </h1>
+            </h2>
           </div>
         </div>
 

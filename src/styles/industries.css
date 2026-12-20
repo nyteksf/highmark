@@ -538,3 +538,66 @@
     transform: none;
   }
 }
+
+/* Phones can't hover, so the preview image only ever showed IT and pushed
+   both industries down a screen. Desktop keeps the hover swap. */
+@media (max-width: 767px) {
+  .industry-image-stage {
+    display: none;
+  }
+}
+
+/* Compact inquiry prompt under the industry list */
+.industry-index-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hm-column-gap);
+  /* The list's last row already draws a rule above this */
+  margin-top: var(--hm-block-space);
+}
+
+.industry-cta-copy p {
+  margin: 0;
+}
+
+.industry-cta-title {
+  font-size: clamp(20px, 1.6vw, 28px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #e6e6e6;
+}
+
+.industry-cta-text {
+  margin-top: 8px !important;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #999;
+}
+
+/* Same button as the footer's "Start a conversation" */
+#inquiries.industry-index-cta .industry-cta-button {
+  display: flex;
+  align-items: stretch;
+  flex: 0 0 auto;
+  gap: 6px;
+  width: auto;
+  min-width: 340px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+@media (max-width: 767px) {
+  .industry-index-cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #inquiries.industry-index-cta .industry-cta-button {
+    min-width: 0;
+    width: 100%;
+  }
+}

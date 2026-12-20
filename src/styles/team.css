@@ -276,3 +276,32 @@
     transition: none;
   }
 }
+
+/* Links inside a bio (Joe's IT and HVAC links) get the same underline
+   wipe as the email links, so they read as links. */
+.hm-team-bio a {
+  color: #ddd;
+  background-image:
+    linear-gradient(#d34b32, #d34b32),
+    linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.22));
+  background-size:
+    0% 1px,
+    100% 1px;
+  background-position:
+    0 100%,
+    0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 1px;
+  transition:
+    background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.3s ease;
+}
+
+.hm-team-bio a:hover,
+.hm-team-bio a:focus-visible {
+  color: #fff;
+  background-size:
+    100% 1px,
+    100% 1px;
+  outline: none;
+}

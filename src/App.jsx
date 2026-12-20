@@ -1,10 +1,9 @@
 import { useLayoutEffect } from "react";
-import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 
 import Home from "./pages/Home.jsx";
 import Industries from "./pages/Industries.jsx";
 import IndustryDetail from "./pages/IndustryDetail.jsx";
-import Solutions from "./pages/Solutions.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
 import "./styles/highmark.css";
@@ -23,8 +22,6 @@ function RouteScroll() {
   }, [pathname, hash, key]);
   useLayoutEffect(() => {
     if (pathname === "/") document.title = "Highmark Government Services";
-    if (pathname === "/solutions")
-      document.title = "Solutions | Highmark Government Services";
   }, [pathname]);
   return null;
 }
@@ -40,7 +37,10 @@ export default function App() {
 
         <Route path="/industries/:industry" element={<IndustryDetail />} />
 
-        <Route path="/solutions" element={<Solutions />} />
+        {/* Solutions page isn't built yet. pages/Solutions.jsx and the
+            interchange image are kept for when it is; until then the old
+            address goes to Industries. */}
+        <Route path="/solutions" element={<Navigate to="/industries" replace />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>

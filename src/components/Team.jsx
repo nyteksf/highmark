@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import "../styles/team.css";
 
 // Built-in placeholder portrait, so nothing has to be uploaded until the real
@@ -21,24 +22,31 @@ const TEAM = [
     name: "Joe Coviello",
     role: "Founder",
     bio: [
-      "Joe built Highmark's market intelligence from the ground up. He pulls and analyzes the federal award data himself, tracking who wins IT and HVAC work across Nevada, Arizona, Southern California and Utah, what they win it for and which contract vehicles they win it through, then turns it into a pursuit plan an owner, just like yourself, can act upon.",
+      <>
+        Joe built Highmark's market intelligence from the ground up. He pulls
+        and analyzes the federal award data himself, tracking who wins IT and
+        HVAC work across Nevada, Arizona, Southern California and Utah, what
+        they win it for and which contract vehicles they win it through, then
+        turns it into a pursuit plan an owner, just like yourself, can act
+        upon. You can see that work on our{" "}
+        <Link to="/industries/it">IT</Link> and{" "}
+        <Link to="/industries/hvac">HVAC</Link> pages.
+      </>,
       "With that in mind, before Highmark, Joe worked in off-market real estate acquisitions: digging through public records for distressed and overlooked properties, valuing them, writing the outreach, cold calling owners and negotiating offers directly. Federal contracting rewards the same discipline. Find the opportunity before the crowd does, know what it's worth, and go after it with a plan.",
       "He spent a little over two years studying federal acquisition before founding Highmark, and as an owner-operator of his own Nevada businesses, he measures every pursuit the way a client does: simply by whether it pays.",
     ],
     photo: "/images/joeproportrait.jpg",
     email: "joe@highmarkservice.com",
-    phone: "(702) 000-0000",
     location: "Las Vegas, NV",
   },
   {
     name: "Israell Isaac",
     role: "Partner, Client Relations",
     bio: [
-      "Israell is the first person most clients, just like yourself, get to talk to at Highmark. He handles new inquiries and most day-to-day questions, so nothing waits on a callback, and he makes sure every request is seen same day. He's finishing training across Highmark's research and pricing work as the firm grows. He's fluent in English and French, works from Montreal, and he is a musician outside the office.",
+      "Israell is the first person you're likely to speak with at Highmark. He handles new inquiries and most day-to-day questions, with a commitment to acknowledging every request within one business day. He's finishing training across Highmark's research and pricing work as the firm grows. He's fluent in English and French, works from Montreal, and he is a musician outside the office.",
     ],
     photo: "/images/israellportrait2.png",
     email: "israell@highmarkservice.com",
-    phone: "(666) 123-4567",
     location: "Montreal (Quebec, Canada)",
   },
 ];
@@ -74,8 +82,8 @@ export default function Team() {
               <div className="hm-team-copy">
                 <h3>{person.name}</h3>
                 <p className="hm-team-role">{person.role}</p>
-                {person.bio.map((para) => (
-                  <p className="hm-team-bio" key={para.slice(0, 24)}>
+                {person.bio.map((para, j) => (
+                  <p className="hm-team-bio" key={j}>
                     {para}
                   </p>
                 ))}

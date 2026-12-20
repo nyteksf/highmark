@@ -1,47 +1,26 @@
+import { Link } from "react-router-dom";
+
+// Pre-footer panels: one per industry, each going straight to its
+// intelligence page. The stat lines are short versions of the ones on the
+// Industries index (STATS in src/pages/Industries.jsx); update both together.
 export default function Services() {
   return (
     <section className="industries-surfaces" id="services">
       <div className="pre-footer-wrapper">
         <div className="flex-prefooter">
-          <a
+          <Link
             className="industries-box tabl-mob w-inline-block"
-            href="/industries"
+            to="/industries/it"
           >
             <div className="content-wrapper">
               <div>
-                <div className="industries-headline">Industries</div>
+                <div className="industries-headline">IT</div>
               </div>
 
               <div className="small-txt-basic">
                 <div className="last-texts">
-                  Explore the federal marketplace specific to your industry,
-                  your capabilities and your commercial ambitions.
-                </div>
-              </div>
-            </div>
-
-            <div className="overlay-background pre-footer"></div>
-
-            <div className="background-box-pre">
-              <img
-                alt="Office building from below."
-                className="image"
-                sizes="100vw"
-                src="/images/officebuilding.jpg"
-              />
-            </div>
-          </a>
-
-          <a className="surfaces-box tabl-mob w-inline-block" href="/solutions">
-            <div className="content-wrapper">
-              <div>
-                <div className="industries-headline">Solutions</div>
-              </div>
-
-              <div className="small-txt-basic">
-                <div className="last-texts">
-                  From securing your first federal contract to expanding an
-                  established government portfolio.
+                  2,593 small firms won set-aside IT contracts in FY2025 and
+                  FY2026. The bottom half shared less than 2% of the money.
                 </div>
               </div>
             </div>
@@ -52,11 +31,42 @@ export default function Services() {
               <img
                 alt="Illuminated highway interchange viewed from above."
                 className="image"
-                sizes="100vw"
-                src="/images/solutions-interchange.png"
+                sizes="(max-width: 767px) 100vw, 50vw"
+                src="/images/it-interchange.webp"
               />
             </div>
-          </a>
+          </Link>
+
+          <Link
+            className="surfaces-box tabl-mob w-inline-block"
+            to="/industries/hvac"
+          >
+            <div className="content-wrapper">
+              <div>
+                <div className="industries-headline">HVAC</div>
+              </div>
+
+              <div className="small-txt-basic">
+                <div className="last-texts">
+                  1,403 small firms won set-aside HVAC contracts in FY2025 and
+                  FY2026, in a trade the government spends over $1 billion a
+                  year on. Half of them won less than $93,000 across both
+                  years.
+                </div>
+              </div>
+            </div>
+
+            <div className="overlay-background pre-footer"></div>
+
+            <div className="background-box-pre">
+              <img
+                alt="Office building from below."
+                className="image"
+                sizes="(max-width: 767px) 100vw, 50vw"
+                src="/images/officebuilding.webp"
+              />
+            </div>
+          </Link>
         </div>
       </div>
     </section>

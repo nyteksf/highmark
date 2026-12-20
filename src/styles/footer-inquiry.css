@@ -294,3 +294,19 @@ body:has(.hm-inquiry-dialog[open]) {
   height: auto;
   flex-shrink: 0;
 }
+
+/* Small print under the objectives field: privacy and confidentiality.
+   Pulled up toward the field so it reads as belonging to it. */
+#inquiries .inquiry-note {
+  margin: -10px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #8a8a8a;
+}
+
+/* Email fallback link inside a failed-send message. */
+#inquiries .inquiry-status a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

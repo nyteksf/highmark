@@ -3,7 +3,7 @@ export const industries = [
     id: "it",
     number: "01.",
     name: "Information Technology",
-    image: "/images/industry-it.jpg",
+    image: "/images/industry-it-v2.jpg",
     description:
       "Federal business development for established technology companies.",
   },

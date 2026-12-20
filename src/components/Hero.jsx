@@ -6,12 +6,12 @@ export default function Hero() {
           <div className="flex-home">
             <div>
               <div>
-                <h1 className="h1 hero-home">Gov’t.</h1>
+                <div className="h1 hero-home">Gov’t.</div>
               </div>
             </div>
             <div>
               <div>
-                <h1 className="h1 hero-home">Services</h1>
+                <div className="h1 hero-home">Services</div>
               </div>
             </div>
           </div>
@@ -19,11 +19,15 @@ export default function Hero() {
         <div className="left-box">
           <div className="left-box-wrap">
             <div className="title-desc-box">
-              <div className="title-hero">
+              {/* The page's one H1, so search engines read what Highmark
+                  does. "Gov't." and "Services" above are large display text,
+                  not headings. Their look comes from their classes, so
+                  swapping the tags changed nothing on screen. */}
+              <h1 className="title-hero">
                 Federal business development
                 <br />
                 for HVAC and IT firms
-              </div>
+              </h1>
               <div className="small-txt-basic hero">
                 We help established businesses that are underperforming
                 federally to identify, pursue and compete for government
@@ -40,7 +44,7 @@ export default function Hero() {
               </div>
               <div className="arrow-box red">
                 <img
-                  alt="Arrow Diagonal, svg, white"
+                  alt=""
                   src="/images/b773f4789d1d.svg"
                 />
               </div>

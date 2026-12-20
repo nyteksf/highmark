@@ -12,6 +12,57 @@
       type="model/gltf-binary"
       crossorigin="anonymous"
     />
+    <!-- Tells search engines who Highmark is. When the site moves to its
+         own domain, change highmark-beta.vercel.app here, in
+         public/robots.txt and in public/sitemap.xml. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Highmark Government Services",
+        "url": "https://highmark-beta.vercel.app/",
+        "logo": "https://highmark-beta.vercel.app/images/logo.png",
+        "email": "joe@highmarkservice.com",
+        "description": "Federal business development for established HVAC and IT firms: market intelligence, marketing, capture strategy and proposal development.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Las Vegas",
+          "addressRegion": "NV",
+          "addressCountry": "US"
+        },
+        "areaServed": [
+          {
+            "@type": "State",
+            "name": "Nevada"
+          },
+          {
+            "@type": "State",
+            "name": "Arizona"
+          },
+          {
+            "@type": "AdministrativeArea",
+            "name": "Southern California"
+          },
+          {
+            "@type": "State",
+            "name": "Utah"
+          }
+        ],
+        "founder": {
+          "@type": "Person",
+          "name": "Joe Coviello"
+        },
+        "knowsAbout": [
+          "Federal contracting",
+          "Government contracting business development",
+          "Capture management",
+          "Proposal development",
+          "Small business set-asides",
+          "HVAC federal contracts",
+          "IT services federal contracts"
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

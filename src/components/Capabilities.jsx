@@ -38,9 +38,9 @@ const capabilities = [
   },
   {
     number: "06",
-    title: "Business Development",
+    title: "Marketing & Pipeline",
     description:
-      "Continuous identification and cultivation of federal contracting opportunities aligned with your capabilities. Each pursuit should generate intelligence, develop relationships and strengthen your competitive position. Building tomorrow’s pipeline through today’s engagements.",
+      "Capability statements, agency outreach and continuous cultivation of opportunities aligned with your capabilities. Each pursuit should generate intelligence, develop relationships and strengthen your competitive position. Building tomorrow’s pipeline through today’s engagements.",
     icon: "growth",
   },
 ];

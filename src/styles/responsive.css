@@ -36,6 +36,22 @@
   font-size: 12px;
 }
 
+/* Home hero paragraph ("We help established businesses..."): it was about
+   11px, 45% opacity (below the 4.5:1 contrast minimum) with 1.2 line
+   height. 60% opacity measures about 6:1 and still sits quieter than the
+   subtitle. The width is set in ch, so it keeps the same line count as the
+   text grows. The smaller-screen sizes further down still take over. */
+.home-hero .small-txt-basic.hero {
+  font-size: clamp(13px, 1.05vw, 15px);
+  line-height: 1.45;
+  color: rgba(230, 230, 230, 0.6);
+}
+
+/* Home hero button label: 10.5px on a 410px-wide button. */
+.home-hero .hero-cta .text-block-3 {
+  font-size: 13px;
+}
+
 /* ---------- 1279px and below ------------------------------------------- */
 
 @media (max-width: 1279px) {

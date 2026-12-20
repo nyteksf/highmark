@@ -164,6 +164,24 @@
   padding: 4px 10px;
 }
 
+/* Link to the award's public USAspending record */
+.hm-awards-record {
+  display: block;
+  width: fit-content;
+  margin-top: 12px;
+  font-size: 12px;
+  color: #aaa;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #555;
+}
+
+.hm-awards-record:hover,
+.hm-awards-record:focus-visible {
+  color: #fff;
+  text-decoration-color: #d34b32;
+}
+
 /* Timer bar under the card */
 .hm-awards-progress {
   display: block;

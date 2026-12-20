@@ -147,7 +147,7 @@ What's considered a mere crumb in the federal marketplace could represent the fi
     focus:
       "Put your existing technical expertise to work in a more focused federal pursuit strategy right now, today. Highmark evaluates security requirements against your qualifications, capacity and solicitation terms to surface and identify those pursuits most worth your resources. Looking at the future ahead, when someone like yourself thinks about it in these terms, why not begin forming a business relationship with the most reliable and deeply budgeted customer you'd ever be able to earn the business thereof?",
     scope:
-      "Headline: all reporting civilian agencies (Table 5-5). Bars: FY2027 civilian CFO Act agencies only, NIST functions (Table 5-6). Do not add cyber totals to IT totals.",
+      "Headline: all reporting civilian agencies (Table 5-5). Bars: FY2027 civilian CFO Act agencies only, NIST functions (Table 5-6). These figures overlap the IT totals above, so the two shouldn't be added together.",
   },
 ];
 
@@ -389,14 +389,14 @@ export default function IndustryIntelligence({ industry }) {
             <p>Change from FY2026 budget figure</p>
             <p className="hm-intel-meaning">
               Preparation in govcon is not just smart work, it's critical.
-              Regarding FY2027 budget's proposed 11.4% increase, Highmark tracks
+              Regarding the FY2027 budget's proposed 11.4% increase, Highmark tracks
               relevant agency acquisition plans well before any related
               solicitations post. This is important because by the time a given
               solicitation goes public, the window to get in front of it
               successfully has usually closed, and plenty of firms have learned
-              that lesson the hard way. That's 11.4% more civilian IT money on
-              the table in 2027, and firms that prepare early, such as those
-              just like yours, are the ones best positioned to claim it.
+              that lesson the hard way. If enacted, the proposed FY2027 budget
+              would increase civilian IT investment by 11.4% over FY2026,
+              bringing it back to approximately FY2025 levels.
             </p>
           </div>
           <div>
@@ -420,7 +420,8 @@ export default function IndustryIntelligence({ industry }) {
             Sometimes it isn't until one begins looking at figures of this
             magnitude... perhaps just like right now... right here... with us...
             that one really begins to appreciate what earning even a remarkably
-            tiny fraction of $75.7 billion dollars could mean to one's own
+            tiny fraction of the $45.57 billion federal agencies obligated on IT
+            services contracts in FY2025 could mean to one's own
             business and bottom line. It's no exaggeration to suggest that even
             a sliver of a thin slice of the Federal IT marketplace could
             represent a life-changing amount of revenue for most small
@@ -452,7 +453,7 @@ export default function IndustryIntelligence({ industry }) {
             every 10 new-award dollars went out as orders under contracts that
             were already in place, and only the holders of those contracts get
             to bid. Some of the smallest fields are small precisely because the
-            field was set years earlier. Highmark knowing which corners are
+            field was set years earlier. Knowing which corners are
             genuinely open to your business, and which only look that way, and
             moreover how to approach them, is where the real advantage lies.
           </p>
@@ -480,7 +481,7 @@ export default function IndustryIntelligence({ industry }) {
             find opportunities like these could mean for your business, the more
             and more you can allow yourself to continue imagining a brighter,
             more lucrative future waiting in government contracting... now... as
-            I invite you to begin to recognize, this is precisely the kind of
+            we invite you to begin to recognize, this is precisely the kind of
             intelligence Highmark exists to put to work for your organization's
             benefit.
           </p>
@@ -742,17 +743,23 @@ export default function IndustryIntelligence({ industry }) {
               each won between {mil(s.top5Low)} and {mil(s.top5High)} in new
               awards, and together took more than half the money. Around half
               had won less than ${s.medianPerFirm.toFixed(1)} million. And those
-              are only the firms that won anything at all. According to GAO, in
-              a typical year about 60% of 8(a) participants weren't awarded a{" "}
-              <em>single</em> 8(a) contract.
+              are only the firms that won anything at all. According to{" "}
+              <a
+                href="https://www.gao.gov/assets/gao-22-104512.pdf#page=22"
+                target="_blank"
+                rel="noreferrer"
+              >
+                GAO (2022)
+              </a>
+              , in a typical year about 60% of 8(a) participants weren't awarded
+              a <em>single</em> 8(a) contract.
             </p>
             <p>
               So what are the firms at the top doing that the rest aren't? It
               isn't secret handshakes, or something else we can find "on paper".
-              Again, on paper a good amount match well enough in most ways as
-              stated. What separates them, however, is the positioning and
-              preparation that happens (or doesn't) long before the bid, out of
-              view, in the places most firms never think to look.
+              Look instead at the positioning and preparation that happens (or
+              doesn't) long before the bid, out of view, in the places most firms
+              never think to look.
             </p>
             <p>
               Perhaps you then, as well, can say you've registered in SAM and

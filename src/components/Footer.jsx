@@ -1,68 +1,24 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useRef, useState } from "react";
 import Sculpture from "./Sculpture.jsx";
-import LogoMark from "./LogoMark.jsx";
-import "../styles/footer-inquiry.css";
-
-// Inquiries are sent through Web3Forms, which emails each one to the address
-// the access key is registered to. The key is public by design.
-const ENDPOINT = "https://api.web3forms.com/submit";
-const ACCESS_KEY = "53a0cbd0-92ca-4a60-a769-fd429531099a";
+import InquiryDialog from "./InquiryDialog.jsx";
 
 export default function Footer() {
+  // The email typed in the footer box carries into the dialog's email field.
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState("");
-  const [sending, setSending] = useState(false);
-  const [sent, setSent] = useState(false);
-  const dialogRef = useRef(null);
+  const { pathname } = useLocation();
+  // Pages with this footer (home and the IT/HVAC pages) keep visitors on the
+  // page they're reading; anywhere else falls back to the homepage's footer.
+  const inquiriesTo =
+    pathname === "/" || pathname.startsWith("/industries/")
+      ? `${pathname}#inquiries`
+      : "/#inquiries";
+  const inquiryRef = useRef(null);
   const startRef = useRef(null);
 
   function openInquiry(event) {
     event.preventDefault();
-    setStatus("");
-    setSent(false);
-    dialogRef.current.showModal();
-  }
-
-  async function submitInquiry(event) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const fields = Object.fromEntries(new FormData(form));
-    // Trim everything, and stop if a required field is only spaces.
-    for (const key of Object.keys(fields)) fields[key] = String(fields[key]).trim();
-    if (!fields.name || !fields.company || !fields.email || !fields.industry) {
-      setStatus("Please fill in every required field.");
-      return;
-    }
-    // Spam trap: real visitors never see or tick this box.
-    if (fields.botcheck) return;
-    delete fields.botcheck;
-
-    setSending(true);
-    setStatus("");
-    try {
-      const response = await fetch(ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: ACCESS_KEY,
-          subject: `New Highmark inquiry: ${fields.company}`,
-          from_name: "Highmark website",
-          replyto: fields.email,
-          ...fields,
-          page: window.location.href,
-        }),
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok || !result.success) throw new Error(result.message || "Submission failed");
-      form.reset();
-      setEmail("");
-      setSent(true);
-    } catch {
-      setStatus("We couldn't send your inquiry just now. Please check your connection and try again in a moment.");
-    } finally {
-      setSending(false);
-    }
+    inquiryRef.current.open();
   }
 
   return (
@@ -86,10 +42,9 @@ export default function Footer() {
                   <Link className="footer-link" to="/industries/hvac">HVAC</Link>
                 </div>
                 <div className="second-menu-footer">
-                  <Link className="footer-link" to="/solutions">Solutions</Link>
                   <Link className="footer-link" to="/#process">Benefits</Link>
                   <Link className="footer-link" to="/#about">About</Link>
-                  <Link className="footer-link" to="/#inquiries">Inquiries</Link>
+                  <Link className="footer-link" to={inquiriesTo}>Inquiries</Link>
                 </div>
               </div>
             </div>
@@ -130,35 +85,12 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      <dialog ref={dialogRef} className="hm-inquiry-dialog" aria-labelledby="inquiry-title" onClose={() => startRef.current?.focus()} onClick={(e) => { if (e.target === e.currentTarget) { const r = e.currentTarget.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.currentTarget.close(); } }}>
-        <button className="inquiry-close" type="button" aria-label="Close inquiry" onClick={() => dialogRef.current.close()}>×</button>
-        <div className="inquiry-eyebrow"><LogoMark className="inquiry-logo" />HIGHMARK / BUSINESS INQUIRIES</div>
-        {sent ? (
-          <div className="inquiry-success" role="status">
-            <h2 id="inquiry-title">Thank you. Your inquiry is in.</h2>
-            <p className="inquiry-intro">We'll review the details and reply to the email address you provided.</p>
-            <button className="inquiry-submit" type="button" autoFocus onClick={() => dialogRef.current.close()}>Close<span aria-hidden="true">×</span></button>
-          </div>
-        ) : (
-        <>
-        <h2 id="inquiry-title">Let's talk about your business.</h2>
-        <p className="inquiry-intro">A few details will help us understand where to begin.</p>
-        <form className="inquiry-details" onSubmit={submitInquiry}>
-          <input className="inquiry-trap" type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-          <div className="inquiry-fields">
-            <label>Your name<input name="name" autoComplete="name" required autoFocus /></label>
-            <label>Company<input name="company" autoComplete="organization" required /></label>
-            <label>Business email<input name="email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></label>
-            <label>Industry<input name="industry" required /></label>
-          </div>
-          <label>Federal contracting experience<select name="experience" required defaultValue=""><option value="" disabled>Select your experience</option><option>Exploring federal contracting</option><option>Registered or bidding, but underperforming</option><option>Established contractor seeking growth</option></select></label>
-          <label>What would you like to achieve? (Optional)<textarea name="objectives" rows={3} /></label>
-          <button className="inquiry-submit" type="submit" disabled={sending}>{sending ? "Submitting…" : "Send inquiry"}<span aria-hidden="true">↗</span></button>
-          {status && <p className="inquiry-status" role="alert">{status}</p>}
-        </form>
-        </>
-        )}
-      </dialog>
+      <InquiryDialog
+        ref={inquiryRef}
+        email={email}
+        onEmailChange={setEmail}
+        returnFocusRef={startRef}
+      />
     </section>
   );
 }

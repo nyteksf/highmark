@@ -102,7 +102,7 @@ The value shows up when that eligibility is pointed at the right buyers, in the 
     Put simply, most of this money pays for the work your service techs already do every week, not ground-up builds that require you to go monkeying around with a general contractor-sized balance sheet. And most of the dollars land in contract sizes an established HVAC firm can realistically take on.`,
     overview: `Federal HVAC isn't mainly a market of giant one-time construction projects. It's a market of chillers, boilers, air handlers and cooling towers that have to keep running, and the contracts that keep them running over a period of time.
 
-    Many of those contracts are written as a base year plus four option years. And unless your company does something wrong, chances are the government uses all given option years almost every time. That aside, one VA San Diego preventive maintenance contract covering 80 air handlers, for example, has about $2.15 million obligated so far against $4.41 million in potential value through 2029.
+    Many of those contracts are written as a base year plus four option years. A single successful pursuit can therefore position your company for several years of recurring work, provided those options are exercised. That aside, [one VA San Diego preventive maintenance contract](https://www.usaspending.gov/award/CONT_AWD_36C26225C0002_3600_-NONE-_-NONE-) covering 80 air handlers, for example, has about $2.15 million obligated so far against $4.41 million in potential value through 2029.
 
     A five-year service contract has a five-year clock. Its incumbent, end date and value all sit in public records long before the next solicitation appears, which makes the next recompete something together we can see coming and prepare for, as long as you know what to do and when.`,
     focus:
@@ -122,10 +122,10 @@ The value shows up when that eligibility is pointed at the right buyers, in the 
     sourceUrl: d.sources.gao,
     dataContext: `GAO reports that federal deferred maintenance and repair grew from $${d.backlog.governmentwideFY2017B}B in FY2017 to $${d.backlog.governmentwideFY2024B}B in FY2024. The bars show the Department of Defense alone, which rose from $127.5B in FY2022 to $278.4B in FY2025 according to CRS. These are estimates of unmet need. They are not appropriations, and they are not HVAC-specific.
     
-    Behind those numbers are real buildings, with however many likely inside your service area, running chillers, boilers and air handlers that have waited years for repair or replacement. When funding comes through, that backlog turns into work orders targeted on your behalf. We'll be ready. So can your company.`,
-    overview: `We all know mechanical systems don't stop aging when budgets get tight. GAO found failed air conditioning led soldiers at Fort Benning to sleep outdoors during extreme heat. The Justice Department's inspector general measured housing units at FCI Terre Haute between 79 and 89 degrees, with only 2 of 10 units air-conditioned.
+    Behind those numbers are real buildings, with however many likely inside your service area, running chillers, boilers and air handlers that have waited years for repair or replacement. When funding comes through, some of that backlog becomes contract work. We'll be ready. Your company can be too.`,
+    overview: `We all know mechanical systems don't stop aging when budgets get tight. [GAO found](https://www.gao.gov/products/gao-26-107255) failed air conditioning led soldiers at Fort Benning to sleep outdoors during extreme heat. [The Justice Department's inspector general](https://oig.justice.gov/news/doj-oig-releases-management-alert-identifying-concerns-federal-correctional-institution-terre) measured housing units at FCI Terre Haute between 79 and 89 degrees, with only 2 of 10 units air-conditioned.
 
-    At the same time, the government's own maintenance workforce is stretched thin. GAO found that every DoD joint base with workforce data was short on facility maintenance staff, some with as few as 68% of their positions filled, and those staffing targets haven't been updated even as the bases have grown. The Bureau of Prisons reports it cannot attract employees with specialized HVAC skills.
+    At the same time, the government's own maintenance workforce is stretched thin. [GAO found](https://www.gao.gov/products/gao-26-106832) that every DoD joint base with workforce data was short on facility maintenance staff, some with as few as 68% of their positions filled, and those staffing targets haven't been updated even as the bases have grown. The Bureau of Prisons [reports](https://www.oversight.gov/sites/default/files/documents/reports/2026-09/26-100.pdf) it cannot attract employees with specialized HVAC skills.
 
     A backlog is not a purchase order. But when the money does arrive, a stretched in-house workforce means more of that work is likely to flow to known contractors already positioned to take it, perhaps just like your own company soon enough.`,
     focus:
@@ -377,8 +377,7 @@ export default function HvacIntelligence({ industry }) {
             <p className="hm-intel-meaning">
               Federal obligations for HVAC maintenance, repair, installation and
               plant work grew from {mil(firstYear.amount)} to at least{" "}
-              {mil(lastFull.amount)} in nine years, a 9.3% annual pace against
-              5.9% for federal contracting overall.
+              {mil(lastFull.amount)} in nine years, a 9.3% annual pace.
             </p>
             <p className="hm-intel-meaning">
               With the above facts kept firmly in mind: preparation in govcon is
@@ -400,13 +399,46 @@ export default function HvacIntelligence({ industry }) {
               More than half of all competed new HVAC awards drew three offers
               or fewer, and about 1 in 5 drew just one. These aren't crowded
               auctions. They're small fields, where preparation and positioning
-              count for far more than they would anywhere near a commercial bid
-              board.
+              count for a great deal.
             </p>
           </div>
         </div>
 
-        <CompetitionEditorial>
+        <CompetitionEditorial
+          metrics={[
+            [
+              "3.62",
+              "Average bidders per competed federal contract over $25,000",
+              "All industries",
+            ],
+            [
+              String(c.medianOffers),
+              "Median offers on competed new federal HVAC awards",
+              "FY2025–FY2026",
+            ],
+            [
+              "1 in 5",
+              "Competed new federal HVAC awards that drew a single offer",
+              "FY2025–FY2026",
+            ],
+          ]}
+          note={
+            <>
+              The all-industries figure is HigherGov's FY2024 average of
+              bidders per competed solicitation, sole-source awards excluded (
+              <a
+                href="https://www.highergov.com/news/the-lowest-competition-federal-contracts-6063344/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                HigherGov, December 31, 2024 ↗
+              </a>
+              ). The HVAC figures are Highmark's FY2025 and FY2026 research,
+              which counts offers received per award from USAspending (PSC
+              J041 and NAICS 238220, n = {c.n.toLocaleString()}).
+            </>
+          }
+        >
           <p className="hm-intel-meaning">
             Sometimes it isn't until one sees these figures laid out that the
             size of the opportunity really comes into focus. Across{" "}
@@ -425,15 +457,16 @@ export default function HvacIntelligence({ industry }) {
           <p className="hm-intel-meaning">
             The market itself is wide open in another sense, too.{" "}
             {c.distinctJ041Winners.toLocaleString()} different firms won new
-            federal HVAC repair awards in FY2025 and FY2026, and the ten largest
-            took only {pct(c.top10J041Share)} of the money. No small circle of
-            incumbents owns this market unlike certain others.
+            federal HVAC maintenance and repair awards in FY2025 and FY2026, and
+            the ten largest took only {pct(c.top10J041Share)} of the money.
+            Unlike some federal markets, no small circle of incumbents owns this
+            one.
           </p>
           <p className="hm-intel-meaning">
             Some of the thinnest fields, though, can easily sit where entry is
             hardest: such as task orders reserved only for existing contract
             holders, equipment maker service work and urgent small repairs.
-            Highmark knowing which corners are genuinely open to your business,
+            Knowing which corners are genuinely open to your business,
             and which only look that way, and moreover how to approach them, is
             where the real advantage lies.
           </p>
@@ -472,9 +505,8 @@ export default function HvacIntelligence({ industry }) {
           <p className="hm-intel-chart-context">
             Put the past decade in visual perspective below. HVAC-specific
             federal service obligations more than doubled between FY
-            {firstYear.year} and FY{lastFull.year}, while the number of awards
-            stayed roughly flat. Fewer, larger contracts mean each win carries
-            more weight than ever.
+            {firstYear.year} and FY{lastFull.year}. Larger contracts mean each win
+            carries more weight than ever.
           </p>
 
           <p className="hm-intel-chart-context">
@@ -613,8 +645,8 @@ export default function HvacIntelligence({ industry }) {
                 requirements match your licenses, service radius, capacity and
                 certifications. And we form relationships with those facilities
                 and buyers on your behalf. That intersection is where your most
-                commercially attractive opportunities tend to emerge, perhaps as
-                one can imagine by now as they begin to understand.
+                commercially attractive opportunities tend to emerge, as you may be
+                beginning to see.
               </p>
             </div>
           </div>
@@ -673,6 +705,10 @@ export default function HvacIntelligence({ industry }) {
           Different results.
         </h2>
         <div className="hm-intel-position-grid">
+          {/* SOURCE NOT YET RECORDED: the SDVOSB figures below (262 firms,
+              $14.6M to $29.4M for the top five, $282,000 median) need their
+              USAspending query written down in data/hvacIntelligence.js before
+              launch, like the rest of this page's data. */}
           <div className="hm-intel-position-lead">
             <p>
               Public contract records tell the story plainly. In FY2025 and
@@ -683,23 +719,30 @@ export default function HvacIntelligence({ industry }) {
               certifications, the same size standard, competing for the same
               set-asides. Yet their federal results couldn't be more different.
               The top five each won between $14.6 million and $29.4 million in
-              new awards. Around half, conversely, had won less than $282,000 by
-              contrast. And those are only the firms that won anything at all.
-              According to GAO, in a typical year about 60% of 8(a) participants
-              weren't awarded a <em>single</em> 8(a) contract.
+              new awards. Around half, conversely, had won less than $282,000.
+              And those are only the firms that won anything at all. According
+              to{" "}
+              <a
+                href="https://www.gao.gov/assets/gao-22-104512.pdf#page=22"
+                target="_blank"
+                rel="noreferrer"
+              >
+                GAO (2022)
+              </a>
+              , in a typical year about 60% of 8(a) participants weren't awarded
+              a <em>single</em> 8(a) contract.
             </p>
             <p>
               So what are the firms at the top doing that the rest aren't? It
               isn't secret handshakes, or something else we can find "on paper".
-              Again, on paper a good amount match well enough in most ways as
-              stated. What separates them, however, is the positioning and
-              preparation that happens (or doesn't) long before the bid, out of
-              view, in the places most firms never think to look.
+              Look instead at the positioning and preparation that happens (or
+              doesn't) long before the bid, out of view, in the places most firms
+              never think to look.
             </p>
             <p>
-              Perhaps you, too, then, are someone that's registered their
+              Perhaps you, too, then, are someone who has registered their
               business in SAM.gov and eagerly earned an 8(a), WOSB, HUBZone or
-              SDVOSB certification, and yet were surprised to not be winning
+              SDVOSB certification, and yet was surprised to not be winning
               much more than before, if not nearly at all in some cases. To be
               frank, one's eligibility alone doesn't build their pipeline or
               make a proposal competitive. A strategy designed to identify and
@@ -710,10 +753,9 @@ export default function HvacIntelligence({ industry }) {
               want it to be may not lie in having more technicians, more trucks
               or another certification. It may lie in what your business does
               with the advantages it already has, and how; such as, for example,
-              by winning any of the hundreds of service related contracts put
-              forth literally every day for bidding by the government, while the
-              right opportunities continue to surface unseen; as if emerging
-              right under your proverbial nose. Highmark keeps our eyes on the
+              by winning the right federal service contracts while those
+              opportunities continue to surface unseen; as if emerging right
+              under your proverbial nose. Highmark keeps our eyes on the
               market for you, and helps position not only your bids, but your
               company itself in the eyes of the contracting officer and other
               key figures.

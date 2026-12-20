@@ -85,7 +85,7 @@ export default function Navbar() {
               </NavLink>
             </div>
             <div className="additional-menu">
-              <Link className={`header-link w-inline-block${sectionClass("#about")}`} to="/#about">
+              <Link className={`header-link w-inline-block${sectionClass("#team")}`} to="/#team">
                 <div>About</div>
               </Link>
               <Link className={`header-link w-inline-block${inquiriesClass}`} to={inquiriesTo}>
@@ -102,7 +102,7 @@ export default function Navbar() {
               <NavLink to="/industries" end>Industries</NavLink>
               <NavLink to="/industries/it" end>IT</NavLink>
               <NavLink to="/industries/hvac" end>HVAC</NavLink>
-              <Link to="/#about">About</Link>
+              <Link to="/#team">About</Link>
               <Link to={inquiriesTo}>Inquiries</Link>
             </nav>
           </details>

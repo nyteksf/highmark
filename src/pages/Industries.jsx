@@ -18,7 +18,7 @@ import "../styles/industries.css";
 // sentence of each; update both together.
 const STATS = {
   it: "2,593 small firms won set-aside IT services contracts in FY2025 and FY2026, and the bottom half of them shared less than 2% of the money. Every one of them qualified for the set-aside, so the certification didn't separate them. And most competed IT awards drew three offers or fewer, so a well-prepared bid faces a small field.",
-  hvac: "1,403 small firms won set-aside HVAC contracts in FY2025 and FY2026, and half of them won less than $93,000 across both years. The median competed HVAC award drew just three offers. These are small fields, where a well-prepared bid stands out.",
+  hvac: "1,403 small firms won set-aside HVAC and plumbing contracts in FY2025 and FY2026, and half of them won less than $93,000 across both years. The median competed HVAC award drew just three offers. These are small fields, where a well-prepared bid stands out.",
 };
 
 export default function Industries() {

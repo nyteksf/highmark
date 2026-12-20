@@ -888,3 +888,26 @@
 .hm-inline-link:hover {
   text-decoration-color: #d34b32;
 }
+
+/* "Or find your starting point" under the closing button: a text link to
+   the Solutions page, not a second button */
+.industry-detail .hm-intel-cta a.hm-intel-cta-secondary {
+  display: block;
+  width: fit-content;
+  margin-top: 16px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 14px !important;
+  color: #ccc;
+  text-decoration: underline;
+  text-decoration-color: rgba(211, 75, 50, 0.7);
+  text-underline-offset: 4px;
+}
+
+.industry-detail .hm-intel-cta a.hm-intel-cta-secondary:hover,
+.industry-detail .hm-intel-cta a.hm-intel-cta-secondary:focus-visible {
+  color: #fff;
+  background: none;
+  transform: none;
+}

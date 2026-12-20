@@ -48,7 +48,7 @@ export default function Services() {
 
               <div className="small-txt-basic">
                 <div className="last-texts">
-                  1,403 small firms won set-aside HVAC contracts in FY2025 and
+                  1,403 small firms won set-aside HVAC and plumbing contracts in FY2025 and
                   FY2026, in a trade the government spends over $1 billion a
                   year on. Half of them won less than $93,000 across both
                   years.

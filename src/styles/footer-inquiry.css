@@ -310,3 +310,35 @@ body:has(.hm-inquiry-dialog[open]) {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+/* Inquiry form on phones: tighter spacing so "Send inquiry" is reachable
+   without scrolling inside the form on a typical phone (390 x 844). Smaller
+   phones still scroll within the form. */
+@media (max-width: 767px) {
+  #inquiries .hm-inquiry-dialog {
+    max-height: calc(100dvh - 24px);
+    padding: 20px;
+  }
+  #inquiries .hm-inquiry-dialog h2 {
+    font-size: 24px;
+    margin: 12px 0 6px;
+  }
+  #inquiries .inquiry-intro {
+    margin-bottom: 18px;
+    font-size: 15px;
+  }
+  #inquiries .inquiry-details,
+  #inquiries .inquiry-fields {
+    gap: 12px;
+  }
+  #inquiries .inquiry-details label {
+    gap: 6px;
+  }
+  #inquiries .inquiry-details :is(input, select) {
+    padding: 10px 12px;
+  }
+  #inquiries .inquiry-details textarea {
+    height: 64px;
+    padding: 10px 12px;
+  }
+}

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { hvacIntelligence as d } from "../data/hvacIntelligence.js";
 import { useRef, useState, useId, useEffect } from "react";
 import CompetitionEditorial from "./CompetitionEditorial";
@@ -718,8 +719,8 @@ export default function HvacIntelligence({ industry }) {
               million and ${d.sdvosb.top5HighM.toFixed(1)} million in new awards.
               Around half, conversely, had won less than $
               {d.sdvosb.medianPerFirm.toLocaleString()}.
-              And those are only the firms that won anything at all. According
-              to{" "}
+              And those are only the firms that won anything at all. Other
+              set-aside programs show how many never do. According to{" "}
               <a
                 href="https://www.gao.gov/assets/gao-22-104512.pdf#page=22"
                 target="_blank"
@@ -819,6 +820,9 @@ export default function HvacIntelligence({ industry }) {
             Discover your competitive potential{" "}
             <span aria-hidden="true">↗</span>
           </a>
+          <Link className="hm-intel-cta-secondary" to="/solutions">
+            Or find your starting point <span aria-hidden="true">↗</span>
+          </Link>
         </div>
       </section>
     </>

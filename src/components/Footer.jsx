@@ -44,7 +44,7 @@ export default function Footer() {
                 <div className="second-menu-footer">
                   <Link className="footer-link" to="/solutions">Solutions</Link>
                   <Link className="footer-link" to="/#process">Benefits</Link>
-                  <Link className="footer-link" to="/#about">About</Link>
+                  <Link className="footer-link" to="/#team">About</Link>
                   <Link className="footer-link" to={inquiriesTo}>Inquiries</Link>
                 </div>
               </div>
@@ -65,7 +65,7 @@ export default function Footer() {
                 <div className="footer-supporting-text">Tell us about your business and where you'd like to take it.</div>
                 <form className="footer-email-form" onSubmit={openInquiry}>
                   <label className="inquiry-sr-only" htmlFor="footer-business-email">Your business email</label>
-                  <input id="footer-business-email" type="email" autoComplete="email" placeholder="Your business email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+                  <input id="footer-business-email" type="email" autoComplete="email" placeholder="Your business email" value={email} onChange={(e) => setEmail(e.target.value)} />
                   <button ref={startRef} type="submit" className="button-cta filled_button footer-cta" aria-haspopup="dialog">
                     <span className="txt-box red"><span className="text-block-5">Start a conversation</span></span>
                     <span className="arrow-box red"><img alt="" src="/images/b773f4789d1d.svg" /></span>

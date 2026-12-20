@@ -264,6 +264,22 @@ function OpportunitySlide({ slide, index }) {
   );
 }
 
+// Objections IT firm owners raise before pursuing federal work.
+const OBJECTIONS = [
+  [
+    "“CMMC will cost more than the work is worth.”",
+    "It can, if you pursue the wrong contracts. CMMC is a Defense Department requirement, and the level a contract calls for depends on the information it handles. The lowest level is an annual self-assessment, and civilian agencies don't require CMMC at all. We qualify each opportunity against your current certification status, so you invest in compliance only where the contracts justify it.",
+  ],
+  [
+    "“The big integrators win everything.”",
+    "Not on set-asides, which exclude them by design, and most competed IT awards draw three offers or fewer. Large primes also need capable small businesses to meet their subcontracting goals. We find the set-aside pursuits worth your effort and the primes that need what you do, then decide with you whether to prime, team or subcontract.",
+  ],
+  [
+    "“Federal sales cycles take too long.”",
+    "They're long, but they're also predictable. Forecasts, sources sought notices and contract end dates are published months or years ahead, so the work you'll compete for next year is visible now. We build a pipeline that matches that calendar, so there's always a pursuit maturing while you deliver on the last one.",
+  ],
+];
+
 export default function IndustryIntelligence({ industry }) {
   const track = useRef(null);
   const [active, setActive] = useState(0);
@@ -820,13 +836,30 @@ export default function IndustryIntelligence({ industry }) {
         </p>
       </section>
       <section
+        className="hm-intel-objections"
+        aria-labelledby="hm-intel-objections-title"
+      >
+        <div className="hm-intel-kicker">04. / Before you decide</div>
+        <h2 id="hm-intel-objections-title">
+          What keeps capable IT firms out.
+        </h2>
+        <div className="hm-intel-objection-grid">
+          {OBJECTIONS.map(([title, body]) => (
+            <div className="hm-intel-objection" key={title}>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section
         className="hm-intel-cta"
         style={{
           backgroundImage: `linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.88)),url("/images/it-image-3.webp")`,
         }}
       >
         <div>
-          <div className="hm-intel-kicker">04. / Your next opportunity</div>
+          <div className="hm-intel-kicker">05. / Your next opportunity</div>
           <h2>
             Imagine your federal results finally reflecting the capabilities of
             the business you have built.

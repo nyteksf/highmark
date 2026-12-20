@@ -911,3 +911,50 @@
   background: none;
   transform: none;
 }
+
+/* Owner objections (HVAC page): light band between the dark positioning
+   section and the dark call to action. */
+.hm-intel-objections {
+  background: #e5e5e5;
+  color: #111;
+  padding: var(--hm-section-space) var(--hm-gutter);
+  box-sizing: border-box;
+}
+.hm-intel-objections h2 {
+  font-size: var(--hm-title-size);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  margin: 0 0 var(--hm-heading-space);
+  color: inherit;
+}
+.hm-intel-objection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--hm-column-gap);
+}
+.hm-intel-objection {
+  border-top: 1px solid #999;
+  padding-top: var(--hm-space-24);
+}
+.hm-intel-objection h3 {
+  font-size: clamp(21px, 1.9vw, 34px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin: 0 0 var(--hm-space-16);
+  color: #111;
+}
+.hm-intel-objection p {
+  font-size: clamp(15px, 1.1vw, 19px);
+  line-height: 1.55;
+  color: #333;
+  margin: 0;
+  max-width: 48ch;
+}
+@media (max-width: 1023px) {
+  .hm-intel-objection-grid {
+    grid-template-columns: 1fr;
+    gap: var(--hm-space-32);
+  }
+}

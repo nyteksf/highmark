@@ -248,6 +248,22 @@ function OpportunitySlide({ slide, index }) {
   );
 }
 
+// Objections HVAC owners raise before considering federal work.
+const OBJECTIONS = [
+  [
+    "“We don't have the crews.”",
+    "More work isn't necessarily good news when skilled labor is already difficult to find. But your next federal contract doesn't have to require a larger workforce. With the scope, schedule, location and potential duration established before bidding, we can identify contracts suited to your existing crews and available capacity.",
+  ],
+  [
+    "“The paperwork will bury us.”",
+    "Federal contracting comes with its own administrative demands, but they don't have to become expensive surprises. Wage rates, reporting and invoicing requirements are all set out in the solicitation. We examine them with you before you commit to a bid, so you can account for them in your pricing and protect your margins.",
+  ],
+  [
+    "“We've never done federal work.”",
+    "You may have been building a relevant past performance record for years without ever serving a federal customer. The hospitals, campuses and commercial facilities your crews already maintain can provide compelling evidence of your capabilities. We identify where that experience matches what federal evaluators score and position it to your competitive advantage.",
+  ],
+];
+
 export default function HvacIntelligence({ industry }) {
   const track = useRef(null);
   const [active, setActive] = useState(0);
@@ -800,13 +816,30 @@ export default function HvacIntelligence({ industry }) {
         </p>
       </section>
       <section
+        className="hm-intel-objections"
+        aria-labelledby="hm-intel-objections-title"
+      >
+        <div className="hm-intel-kicker">04. / Before you decide</div>
+        <h2 id="hm-intel-objections-title">
+          What keeps capable HVAC firms out.
+        </h2>
+        <div className="hm-intel-objection-grid">
+          {OBJECTIONS.map(([title, body]) => (
+            <div className="hm-intel-objection" key={title}>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section
         className="hm-intel-cta"
         style={{
           backgroundImage: `linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.88)),url("/images/hvac-image-3.webp")`,
         }}
       >
         <div>
-          <div className="hm-intel-kicker">04. / Your next opportunity</div>
+          <div className="hm-intel-kicker">05. / Your next opportunity</div>
           <h2>
             Imagine your federal results finally reflecting the capabilities of
             the business you have built.

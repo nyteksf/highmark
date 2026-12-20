@@ -23,7 +23,22 @@ const SPIN = 0.22; // radians per second: one full turn about every 29 seconds
 const SIZE = 1.8; // bigger number = smaller gem on screen
 const GLINT = 1.9; // brightness of the flashes: higher = brighter glints
 const MAX_RESTARTS = 2; // how many times to rebuild the scene if the browser drops it
-useGLTF.preload(MODEL);
+// The gem model is large, so only pages that show it (home, IT, HVAC) start
+// downloading it right away. Other pages fetch it after they've finished
+// loading, so it's already cached if the visitor moves on to a gem page.
+if (typeof window !== "undefined") {
+  const path = window.location.pathname.replace(/\/+$/, "") || "/";
+  const showsGem = path === "/" || /^\/industries\/[^/]+$/.test(path);
+  if (showsGem) {
+    useGLTF.preload(MODEL);
+  } else {
+    const whenIdle =
+      window.requestIdleCallback || ((fn) => window.setTimeout(fn, 2000));
+    const fetchLater = () => whenIdle(() => useGLTF.preload(MODEL));
+    if (document.readyState === "complete") fetchLater();
+    else window.addEventListener("load", fetchLater, { once: true });
+  }
+}
 
 // Every gem on the page reports its status here ("loading", "ready" or
 // "failed"). The loading screen reads it and stays up until every gem is ready.

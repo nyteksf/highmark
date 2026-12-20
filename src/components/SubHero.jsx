@@ -11,12 +11,12 @@ export default function SubHero() {
         </h2>
 
         <p>
-          Every one of them depends on an extensive network of private
+          Every federal mission depends on an extensive network of private
           enterprise, specialized expertise and government procurement. Highmark
           operates at that intersection, helping capable businesses navigate the
           federal marketplace, cultivate strategic relationships and position
           themselves for the right opportunities, at the right time, with the
-          right strategy.
+          right strategy for your situation.
         </p>
 
         <p>

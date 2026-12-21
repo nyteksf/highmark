@@ -342,3 +342,9 @@ body:has(.hm-inquiry-dialog[open]) {
     padding: 10px 12px;
   }
 }
+
+/* Privacy link beside "All Rights Reserved." on desktop */
+.footer .website-by {
+  display: flex;
+  align-items: baseline;
+}

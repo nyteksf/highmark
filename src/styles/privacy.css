@@ -1,0 +1,16 @@
+/* =========================================
+   HIGHMARK — PRIVACY
+   Uses the Solutions layout (industries.css + solutions.css).
+   ========================================= */
+
+.privacy-page .privacy-contact {
+  color: #eee;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.3s ease;
+}
+
+.privacy-page .privacy-contact:hover,
+.privacy-page .privacy-contact:focus-visible {
+  color: #d34b32;
+}

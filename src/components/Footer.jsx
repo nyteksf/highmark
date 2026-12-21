@@ -77,10 +77,10 @@ export default function Footer() {
           <div className="footer-line last-captions">
             <div className="desktop-last-line">
               <div className="footer-link">© {new Date().getFullYear()} Highmark Government Services</div>
-              <div className="right-side-footer"><div className="flex-right-footer"><div className="website-by"><div className="footer-link">All Rights Reserved.</div></div></div></div>
+              <div className="right-side-footer"><div className="flex-right-footer"><div className="website-by"><Link className="footer-link privacy" to="/privacy">Privacy</Link><div className="footer-link">All Rights Reserved.</div></div></div></div>
             </div>
             <div className="last-mobile-links">
-              <div className="flex-last-mobile"></div>
+              <div className="flex-last-mobile"><Link className="footer-link" to="/privacy">Privacy</Link></div>
               <div className="flex-last-mobile"><span className="footer-link">© {new Date().getFullYear()} Highmark Government Services</span><span className="footer-link right-mobile">All Rights Reserved.</span></div>
             </div>
           </div>

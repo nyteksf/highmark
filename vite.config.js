@@ -42,6 +42,12 @@ const PAGES = {
     description:
       "Where Highmark starts depends on your firm's federal history: no awards yet, bidding without winning enough, or winning steadily and ready for larger contracts.",
   },
+  '/privacy': {
+    gem: false,
+    title: 'Privacy | Highmark Government Services',
+    description:
+      'What Highmark Government Services collects through this site, how it is used, and how to have it corrected or deleted.',
+  },
   '/industries/it': {
     title: 'Information Technology | Highmark Government Services',
     description:

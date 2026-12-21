@@ -16,6 +16,10 @@
     {
       "source": "/solutions",
       "destination": "/solutions/index.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy/index.html"
     }
   ]
 }

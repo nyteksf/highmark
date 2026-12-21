@@ -6,6 +6,8 @@ import Industries from "./pages/Industries.jsx";
 import IndustryDetail from "./pages/IndustryDetail.jsx";
 import NotFound from "./pages/NotFound.jsx";
 import Solutions from "./pages/Solutions.jsx";
+import Privacy from "./pages/Privacy.jsx";
+import { Analytics } from "@vercel/analytics/react";
 
 import "./styles/highmark.css";
 import "./styles/responsive.css"; // keep last: tablet and phone layout fixes
@@ -39,8 +41,10 @@ export default function App() {
         <Route path="/industries/:industry" element={<IndustryDetail />} />
 
         <Route path="/solutions" element={<Solutions />} />
+        <Route path="/privacy" element={<Privacy />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <Analytics />
     </BrowserRouter>
   );
 }

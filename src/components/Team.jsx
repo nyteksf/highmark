@@ -45,7 +45,7 @@ const TEAM = [
     bio: [
       "Israell is the first person you're likely to speak with at Highmark. He handles new inquiries and most day-to-day questions, with a commitment to acknowledging every request within one business day. He's finishing training across Highmark's research and pricing work as the firm grows. He's fluent in English and French, works from Montreal, and he is a musician outside the office.",
     ],
-    photo: "/images/israellportrait2.png",
+    photo: "/images/israellportrait2.webp",
     email: "israell@highmarkservice.com",
     location: "Montreal (Quebec, Canada)",
   },

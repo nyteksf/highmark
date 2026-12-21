@@ -59,7 +59,7 @@ export default function About() {
             alt="Washington, D.C., skyline at sunset."
             className="image"
             sizes="(max-width: 3200px) 100vw, 3200px"
-            src="/images/washington-sunset-02.png"
+            src="/images/washington-sunset-02.webp"
           />
         </div>
       </div>

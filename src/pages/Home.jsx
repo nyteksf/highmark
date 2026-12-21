@@ -82,7 +82,7 @@ export default function Home() {
   return (
     <>
       <LoadingScreen pageRef={homeRef} />
-      <div id="home" ref={homeRef}>
+      <main id="home" ref={homeRef}>
         <Navbar />
         <div className="hero-scroll-sequence" ref={sequenceRef}>
           <div className="hero-sculpture-stage" aria-hidden="true">
@@ -99,7 +99,7 @@ export default function Home() {
         <Process />
         <Services />
         <Footer />
-      </div>
+      </main>
     </>
   );
 }

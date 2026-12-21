@@ -109,7 +109,7 @@ export default function InquiryDialog({ ref, email, onEmailChange, returnFocusRe
       ) : (
       <>
       <h2 id="inquiry-title">Let's talk about your business.</h2>
-      <p className="inquiry-intro">A few details will help us understand where to begin.</p>
+      <p className="inquiry-intro">A few details will help us prepare your free market snapshot.</p>
       <form className="inquiry-details" onSubmit={submitInquiry}>
         <input className="inquiry-trap" type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" aria-hidden="true" />
         <div className="inquiry-fields">

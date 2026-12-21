@@ -4,6 +4,7 @@ import { useRef, useState, useId, useEffect } from "react";
 import CompetitionEditorial from "./CompetitionEditorial";
 import "../styles/industry-intelligence.css";
 import SouthwestMap from "./SouthwestMap";
+import ShortVersion from "./ShortVersion";
 
 // Formatters. Source data is in millions unless noted.
 const mil = (m) =>
@@ -248,6 +249,25 @@ function OpportunitySlide({ slide, index }) {
   );
 }
 
+// "The short version" band under the hero. Figures come from the audited
+// data file, so they stay in step with the rest of the page.
+const SHORT_VERSION = [
+  [
+    `$${(d.trade.fy2025 / 1000).toFixed(2)} billion`,
+    `Federal contract obligations to plumbing, heating and air-conditioning contractors in FY2025. Small businesses received ${Math.round(d.trade.fy2025SmallShare)}% of that total.`,
+  ],
+  [
+    `${Math.round(d.maintenanceRepairShare)}%`,
+    "Spent on maintenance and repair rather than new construction.",
+  ],
+  [
+    "Three",
+    "Median offers on competed HVAC and mechanical-trade awards. Highmark identifies contracts that fit your crews, capabilities and service area.",
+  ],
+];
+const SHORT_NOTE =
+  "USAspending, FY2025 (FY2025 to FY2026 for offers). Details below.";
+
 // Objections HVAC owners raise before considering federal work.
 const OBJECTIONS = [
   [
@@ -341,6 +361,7 @@ export default function HvacIntelligence({ industry }) {
   const c = d.competition;
   return (
     <>
+      <ShortVersion items={SHORT_VERSION} note={SHORT_NOTE} />
       <section
         id="industry-market-intelligence"
         className="hm-intel-overview"
@@ -522,8 +543,7 @@ export default function HvacIntelligence({ industry }) {
           <p className="hm-intel-chart-context">
             Put the past decade in visual perspective below. HVAC-specific
             federal service obligations more than doubled between FY
-            {firstYear.year} and FY{lastFull.year}. Larger contracts mean each win
-            carries more weight than ever.
+            {firstYear.year} and FY{lastFull.year}, and FY2026 set a new high.
           </p>
 
           <p className="hm-intel-chart-context">
@@ -770,7 +790,7 @@ export default function HvacIntelligence({ industry }) {
               with the advantages it already has, and how; such as, for example,
               by winning the right federal service contracts while those
               opportunities continue to surface unseen; as if emerging right
-              under your proverbial nose. Highmark keeps our eyes on the
+              under your proverbial nose. Highmark keeps its eyes on the
               market for you, and helps position not only your bids, but your
               company itself in the eyes of the contracting officer and other
               key figures.
@@ -848,6 +868,9 @@ export default function HvacIntelligence({ industry }) {
             Whether you have yet to win your first federal award or your
             existing federal portfolio falls short of your ambitions, discover
             how much of your competitive potential may already be within reach.
+            Start with a free snapshot of your federal market: the agencies
+            buying your services in your region, how they buy them, and who has
+            been winning that work at what prices.
           </p>
           <a href="#inquiries">
             Discover your competitive potential{" "}

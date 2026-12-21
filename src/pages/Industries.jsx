@@ -101,7 +101,8 @@ export default function Industries() {
           <div className="industry-cta-copy">
             <p className="industry-cta-title">Not sure where to begin?</p>
             <p className="industry-cta-text">
-              Tell us about your business and where you'd like to take it.
+              Tell us about your business, and we'll start with a free snapshot
+              of your federal market.
             </p>
             <Link className="industry-cta-link" to="/solutions">
               Or find your starting point <span aria-hidden="true">↗</span>

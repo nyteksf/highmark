@@ -62,7 +62,7 @@ export default function Footer() {
               <div className="lets-work">
                 <div className="subscription-text footer-inquiry-label">Business inquiries</div>
                 <div className="contact-footer">Your first or next federal opportunity. Let's find it.</div>
-                <div className="footer-supporting-text">Tell us about your business and where you'd like to take it.</div>
+                <div className="footer-supporting-text">Tell us about your business, and we'll start with a free snapshot of your federal market.</div>
                 <form className="footer-email-form" onSubmit={openInquiry}>
                   <label className="inquiry-sr-only" htmlFor="footer-business-email">Your business email</label>
                   <input id="footer-business-email" type="email" autoComplete="email" placeholder="Your business email" value={email} onChange={(e) => setEmail(e.target.value)} />

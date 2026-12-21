@@ -48,13 +48,14 @@ We also track contracts in your trade coming up for recompete. Their end dates a
 
 const HOW_IT_STARTS = {
   title: "How it starts",
-  body: "Each engagement starts with a conversation and a review of your market: which agencies buy your services in your region, how they buy them, and who has been winning that work and at what prices. You'll have that before you decide anything. If federal work doesn't look like a good fit for your business right now, we'll tell you.",
+  body: "Each engagement starts with a conversation and a snapshot of your federal market: which agencies buy your services in your region, how they buy them, and who has been winning that work and at what prices. For established firms in Nevada, Arizona, Southern California and Utah, that snapshot is free and arrives within three business days of our first conversation, before you decide anything. If federal work doesn't look like a good fit for your business right now, we'll tell you.",
+  fee: "No retainer. Each pursuit is priced on its own: a fixed fee for the proposal work, and a success fee if you win. Because we win when you win.",
 };
 
 const PATH_BUTTON = "This sounds like us";
 const CTA = {
   title: "Not sure which describes your firm?",
-  text: "Tell us about your business and where you'd like to take it.",
+  text: "Tell us about your business, and we'll start with a free snapshot of your federal market.",
   button: "Start a conversation",
 };
 // ---------------------------------------------------------------------------
@@ -135,6 +136,7 @@ export default function Solutions() {
           </div>
           <div className="solution-path-body">
             <p className="solution-lead">{HOW_IT_STARTS.body}</p>
+            <p className="solution-lead">{HOW_IT_STARTS.fee}</p>
           </div>
         </section>
 

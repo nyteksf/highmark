@@ -4,6 +4,7 @@ import { itMarket as m } from "../data/itMarket.js";
 import CompetitionEditorial from "./CompetitionEditorial";
 import HvacIntelligence from "./HvacIntelligence";
 import RecentAwards from "./RecentAwards";
+import ShortVersion from "./ShortVersion";
 import { useRef, useState, useId, useEffect } from "react";
 import "../styles/industry-intelligence.css";
 
@@ -264,6 +265,25 @@ function OpportunitySlide({ slide, index }) {
   );
 }
 
+// "The short version" band under the hero. Figures come from the audited
+// data file, so they stay in step with the rest of the page.
+const SHORT_VERSION = [
+  [
+    `$${(m.fy2025 / 1000).toFixed(1)} billion`,
+    `Federal IT services contract obligations in FY2025. Small businesses received ${Math.round(m.fy2025SmallShare)}% of that total.`,
+  ],
+  [
+    "Three or fewer",
+    "Offers received on most competed new federal IT awards. These are small fields.",
+  ],
+  [
+    "Nearly 9 in 10",
+    "New IT award dollars went through existing contract vehicles or purchasing agreements. Highmark identifies where your firm can compete and the best route in.",
+  ],
+];
+const SHORT_NOTE =
+  "USAspending, FY2025 (FY2025 to FY2026 for offers and award routes). Details below.";
+
 // Objections IT firm owners raise before pursuing federal work.
 const OBJECTIONS = [
   [
@@ -358,6 +378,7 @@ export default function IndustryIntelligence({ industry }) {
   }
   return (
     <>
+      <ShortVersion items={SHORT_VERSION} note={SHORT_NOTE} />
       <section
         id="industry-market-intelligence"
         className="hm-intel-overview"
@@ -669,7 +690,7 @@ export default function IndustryIntelligence({ industry }) {
               <Bars rows={m.agencies} format={(v) => money(v, 2)} />
               <p>
                 Defense, Veterans Affairs and GSA together accounted for about
-                57% of FY2025 federal IT services obligations. But the biggest
+                56% of FY2025 federal IT services obligations. But the biggest
                 buyers aren't always the most open to smaller firms: GSA's
                 Federal Acquisition Service sent only about 12% of its IT
                 services dollars to small businesses in FY2025 and FY2026, and
@@ -677,7 +698,7 @@ export default function IndustryIntelligence({ industry }) {
                 buyers ran the other way. U.S. Citizenship and Immigration
                 Services, USDA's Office of the Chief Financial Officer, the
                 Department of Labor, the Justice Department's Offices, Boards
-                and Divisions and the FDA each sent between 62% and 72% of
+                and Divisions and the FDA each sent between 61% and 72% of
                 theirs to small businesses.
               </p>
               <p>
@@ -868,6 +889,9 @@ export default function IndustryIntelligence({ industry }) {
             Whether you have yet to win your first award or your existing
             federal portfolio falls short of your ambitions, discover how much
             of your competitive potential may already be within reach.
+            Start with a free snapshot of your federal market: the agencies
+            buying your services in your region, how they buy them, and who has
+            been winning that work at what prices.
           </p>
           <a href="#inquiries">
             Discover your competitive potential{" "}

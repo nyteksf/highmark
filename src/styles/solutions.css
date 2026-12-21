@@ -87,8 +87,8 @@
   outline: none;
 }
 
-/* "How it starts": same grid, one paragraph */
-.solution-start .solution-lead {
+/* "How it starts": same grid; no gap under the last paragraph */
+.solution-start .solution-lead:last-child {
   margin-bottom: 0;
 }
 

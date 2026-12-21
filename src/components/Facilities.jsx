@@ -17,7 +17,7 @@ export default function Facilities() {
             <div className="overlay-video"></div>
 
             <div className="video-embed w-embed">
-              <img src="/images/facilities-technician.jpg" alt="" className="still" />
+              <img src="/images/facilities-technician.webp" alt="" className="still" />
             </div>
           </div>
         </div>

@@ -35,7 +35,7 @@ const TEAM = [
       "With that in mind, before Highmark, Joe worked in off-market real estate acquisitions: digging through public records for distressed and overlooked properties, valuing them, writing the outreach, cold calling owners and negotiating offers directly. Federal contracting rewards the same discipline. Find the opportunity before the crowd does, know what it's worth, and go after it with a plan.",
       "He spent a little over two years studying federal acquisition before founding Highmark, and as an owner-operator of his own Nevada businesses, he measures every pursuit the way a client does: simply by whether it pays.",
     ],
-    photo: "/images/joeproportrait.jpg",
+    photo: "/images/joeproportrait.webp",
     email: "joe@highmarkservice.com",
     location: "Las Vegas, NV",
   },

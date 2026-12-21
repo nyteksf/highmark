@@ -86,7 +86,13 @@ export default function Home() {
         <Navbar />
         <div className="hero-scroll-sequence" ref={sequenceRef}>
           <div className="hero-sculpture-stage" aria-hidden="true">
-            <img src="/images/checkmark-fallback.webp" alt="" className="sculpture" />
+            <img
+              src="/images/checkmark-fallback.webp"
+              srcSet="/images/checkmark-fallback-400.webp 400w, /images/checkmark-fallback.webp 765w"
+              sizes="(max-width: 991px) 36vw, min(44.5vw, 70vh)"
+              alt=""
+              className="sculpture"
+            />
             <Sculpture />
           </div>
           <Hero />

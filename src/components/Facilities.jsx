@@ -17,7 +17,14 @@ export default function Facilities() {
             <div className="overlay-video"></div>
 
             <div className="video-embed w-embed">
-              <img src="/images/facilities-technician.webp" alt="" className="still" />
+              <img
+                src="/images/facilities-technician.webp"
+                srcSet="/images/facilities-technician-560.webp 560w, /images/facilities-technician.webp 1020w"
+                sizes="auto, (max-width: 767px) 300px, 100vw"
+                loading="lazy"
+                alt=""
+                className="still"
+              />
             </div>
           </div>
         </div>

@@ -55,7 +55,7 @@ export default function Footer() {
           <div className="footer-line last-line">
             <div className="animation-box">
               <div className="embed-footer w-embed footer-sculpture-stage" aria-hidden="true">
-                <Sculpture />
+                <Sculpture background />
               </div>
             </div>
             <div className="right-side-footer cta-box-footer">

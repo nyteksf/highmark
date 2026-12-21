@@ -42,6 +42,7 @@ if (typeof window !== "undefined") {
 
 // Every gem on the page reports its status here ("loading", "ready" or
 // "failed"). The loading screen reads it and stays up until every gem is ready.
+// Background gems (see below) don't report, so they never hold it up.
 function report(id, status) {
   const all = (window.__hmSculptures ||= {});
   if (status === null) delete all[id];
@@ -147,8 +148,18 @@ class SculptureBoundary extends Component {
   }
 }
 
-export default function Sculpture() {
+// A "background" gem (the footer's) doesn't hold up the loading screen, and
+// doesn't start building until every main gem on the page is ready, so the
+// hero gem gets the phone's full attention first. On pages with no main gem,
+// it starts right away.
+function mainGemsReady() {
+  const all = Object.values(window.__hmSculptures || {});
+  return all.length === 0 || all.every((s) => s === "ready");
+}
+
+export default function Sculpture({ background = false }) {
   const id = useId();
+  const [allowed, setAllowed] = useState(!background);
   const box = useRef(null);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -174,9 +185,41 @@ export default function Sculpture() {
   // Keep the loading screen informed, and take this gem off the list when it
   // leaves the page.
   useEffect(() => {
+    if (background) return;
     report(id, failed ? "failed" : ready ? "ready" : "loading");
-  }, [id, ready, failed]);
-  useEffect(() => () => report(id, null), [id]);
+  }, [id, ready, failed, background]);
+  useEffect(() => {
+    if (background) return;
+    return () => report(id, null);
+  }, [id, background]);
+
+  // Background gem: wait for the main gems, then for the loading screen to
+  // finish fading out (about 1.5 s), then for a quiet moment, and build.
+  // Building it any sooner slows the fade on phones. Checked one frame after
+  // mounting so the hero gem has registered first.
+  useEffect(() => {
+    if (allowed) return;
+    let timer = null;
+    let idle = null;
+    const start = () => setAllowed(true);
+    const check = () => {
+      if (timer || !mainGemsReady()) return;
+      const hadMain = Object.keys(window.__hmSculptures || {}).length > 0;
+      timer = window.setTimeout(() => {
+        idle = window.requestIdleCallback
+          ? window.requestIdleCallback(start, { timeout: 2000 })
+          : window.setTimeout(start, 0);
+      }, hadMain ? 1600 : 0);
+    };
+    const frame = requestAnimationFrame(check);
+    window.addEventListener("hm:sculpture-change", check);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hm:sculpture-change", check);
+      window.clearTimeout(timer);
+      if (idle && window.cancelIdleCallback) window.cancelIdleCallback(idle);
+    };
+  }, [allowed]);
 
   // Let the CSS know where things stand. The PNG stand-in only shows on
   // "failed"; while loading, the space stays dark instead of flashing the PNG.
@@ -229,7 +272,7 @@ export default function Sculpture() {
       className={`sculpture-3d${ready && !failed ? " is-ready" : ""}`}
       aria-hidden="true"
     >
-      {!failed && (
+      {!failed && allowed && (
         <SculptureBoundary key={generation} onFail={fail}>
           <Canvas
             frameloop={onScreen ? "always" : "demand"}

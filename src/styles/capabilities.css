@@ -76,7 +76,7 @@
   display: block;
   font-size: 12px;
   letter-spacing: 0.12em;
-  color: #777;
+  color: #858585;
   margin-bottom: var(--hm-space-24);
 
   transition: color 350ms ease;
@@ -174,7 +174,7 @@
   padding-top: var(--hm-space-24);
   margin-top: var(--hm-space-16);
 
-  color: #777;
+  color: #858585;
   font-size: 10px;
   letter-spacing: 0.14em;
 }

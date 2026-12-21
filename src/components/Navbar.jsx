@@ -51,7 +51,7 @@ export default function Navbar() {
             to="/"
           >
             <div className="logotype">
-              <img alt="Highmark Government Services" src="/images/logo.png" />
+              <img alt="Highmark Government Services" src="/images/logo.png" width="365" height="37" />
             </div>
           </Link>
           <div className="rg-flex">

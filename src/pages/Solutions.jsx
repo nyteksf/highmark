@@ -156,7 +156,7 @@ export default function Solutions() {
               <span className="text-block-5">{CTA.button}</span>
             </span>
             <span className="arrow-box red">
-              <img alt="" src="/images/b773f4789d1d.svg" />
+              <img alt="" src="/images/b773f4789d1d.svg" width="25" height="25" />
             </span>
           </button>
           <InquiryDialog ref={inquiryRef} returnFocusRef={lastButton} />

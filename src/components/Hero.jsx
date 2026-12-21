@@ -45,7 +45,7 @@ export default function Hero() {
               <div className="arrow-box red">
                 <img
                   alt=""
-                  src="/images/b773f4789d1d.svg"
+                  src="/images/b773f4789d1d.svg" width="25" height="25"
                 />
               </div>
             </a>

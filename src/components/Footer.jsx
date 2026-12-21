@@ -28,7 +28,7 @@ export default function Footer() {
         <div className="footer-line">
           <a className="top-link w-inline-block" href="#" id="to-top" onClick={(event) => { event.preventDefault(); window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }); }}>
             <div className="social-link to-top">
-              <div className="social-icon"><img alt="" src="/images/b4ed68376d6c.svg" /></div>
+              <div className="social-icon"><img alt="" src="/images/b4ed68376d6c.svg" width="25" height="25" /></div>
             </div>
             <div className="text-block-6">Back to top</div>
           </a>
@@ -68,7 +68,7 @@ export default function Footer() {
                   <input id="footer-business-email" type="email" autoComplete="email" placeholder="Your business email" value={email} onChange={(e) => setEmail(e.target.value)} />
                   <button ref={startRef} type="submit" className="button-cta filled_button footer-cta" aria-haspopup="dialog">
                     <span className="txt-box red"><span className="text-block-5">Start a conversation</span></span>
-                    <span className="arrow-box red"><img alt="" src="/images/b773f4789d1d.svg" /></span>
+                    <span className="arrow-box red"><img alt="" src="/images/b773f4789d1d.svg" width="25" height="25" /></span>
                   </button>
                 </form>
               </div>

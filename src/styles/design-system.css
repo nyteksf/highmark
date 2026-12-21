@@ -27,3 +27,10 @@
     --hm-column-gap: 24px;
   }
 }
+
+/* Images carry width and height attributes so the browser reserves their
+   space before they load. Their displayed size still comes from the CSS;
+   this keeps the height in proportion instead of fixed at the attribute. */
+img[width][height] {
+  height: auto;
+}

@@ -116,7 +116,7 @@ export default function Industries() {
             onClick={() => inquiryRef.current.open()}
           >
             <span className="txt-box red"><span className="text-block-5">Start a conversation</span></span>
-            <span className="arrow-box red"><img alt="" src="/images/b773f4789d1d.svg" /></span>
+            <span className="arrow-box red"><img alt="" src="/images/b773f4789d1d.svg" width="25" height="25" /></span>
           </button>
           <InquiryDialog ref={inquiryRef} returnFocusRef={startRef} />
         </div>
